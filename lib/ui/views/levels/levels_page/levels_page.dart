@@ -138,7 +138,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final doCalibration =
         context.watch<PreferencesService>().calibrationEnabled;
     final intakes = intakeProvider.intakes;
-    final bloodTests = bloodTestProvider.bloodTestsSortedDesc;
+    final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
     final now = clock.now();
     final factor = calculateFactor(bloodTests, intakes, doCalibration);
     final lastWeekSpots = GraphCalculator().generateLevelsSpots(intakes, unit,

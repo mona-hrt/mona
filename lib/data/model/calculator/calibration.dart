@@ -17,9 +17,11 @@ class RatioCalibration {
 }
 
 RatioCalibration fitRatio(
-    List<BloodTest> labs, double Function(DateTime t) level, // pg/mL
+    List<BloodTest> bloodTests, double Function(DateTime t) level, // pg/mL
     {required double minModel,
     double lambda = 0.2}) {
+  final labs =
+      bloodTests.where((test) => test.estradiolLevels != null).toList();
   var rSum = 0.0;
 
   for (final lab in usableLabs(labs, level, minModel)) {
@@ -38,18 +40,15 @@ bool isUsable(BloodTest test, double model, double minModel) =>
     model >= minModel &&
     test.estradiolLevels!.comparison == ValueComparison.equal;
 
-LabExclusion labExclusion(BloodTest test, double model, double minModel) {
-  if (test.estradiolLevels == null) {
+LabExclusion labExclusion(BloodTest test) {
+  final estradiol = test.estradiolLevels!;
+  if (estradiol.comparison != ValueComparison.equal) {
     return LabExclusion.notExact;
   }
-  final value = test.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble();
-  if (model < minModel) {
-    return LabExclusion.lowModel;
-  }
-  if (value <= 0.0) {
+  if (estradiol.inUnit(EstradiolUnit.pg_mL).toDouble() <= 0.0) {
     return LabExclusion.notPositive;
   }
-  return LabExclusion.notExact;
+  return LabExclusion.lowModel;
 }
 
 List<BloodTest> usableLabs(List<BloodTest> bloodTests,
@@ -62,8 +61,7 @@ List<(BloodTest, LabExclusion)> excludedLabs(List<BloodTest> bloodTests,
         double Function(DateTime t) level, double minModel) =>
     bloodTests
         .where((test) => !isUsable(test, level(test.dateTime), minModel))
-        .map((test) =>
-            (test, labExclusion(test, level(test.dateTime), minModel)))
+        .map((test) => (test, labExclusion(test)))
         .toList();
 
 int usableLabsCount(List<BloodTest> bloodTests,
