@@ -31,12 +31,21 @@
         "https://i.imgur.com/vuSqW2l.png",
         "https://i.imgur.com/5cjzlB0.png"
       ],
-      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.25.3/mona-1.25.3.ipa",
-      "size": 11956975,
-      "version": "1.25.3",
-      "versionDate": "2026-11-22T17:36:38Z",
-      "versionDescription": "New:\n\n- New languages: Northern Kurdish, Pashto, Tajik, Turkish.\n\n\nFix:\n\n- The estradiol graph now shows all blood tests.",
+      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.26.0/mona-1.26.0.ipa",
+      "size": 11957537,
+      "version": "1.26.0",
+      "versionDate": "2026-11-29T15:47:48Z",
+      "versionDescription": "New:\n\n- Calibration is coming to Mona! The estradiol simulator now uses blood tests to give you a more accurate estimation.\n- Daily and weekly schedules now don't send notifications when they're already taken.",
       "versions": [
+        {
+          "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.26.0/mona-1.26.0.ipa",
+          "size": 11957537,
+          "version": "1.26.0",
+          "buildVersion": "37",
+          "date": "2026-11-29T15:47:48Z",
+          "localizedDescription": "New:\n\n- Calibration is coming to Mona! The estradiol simulator now uses blood tests to give you a more accurate estimation.\n- Daily and weekly schedules now don't send notifications when they're already taken.",
+          "minOSVersion": "13.0"
+        },
         {
           "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.25.3/mona-1.25.3.ipa",
           "size": 11956975,
