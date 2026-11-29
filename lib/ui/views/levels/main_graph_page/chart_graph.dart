@@ -60,8 +60,7 @@ class _MainGraphState extends State<MainGraph> {
   Widget build(BuildContext context) {
     final medicationIntakeProvider = context.watch<MedicationIntakeProvider>();
     final preferencesProvider = context.watch<PreferencesService>();
-    final doCalibration =
-        context.watch<PreferencesService>().calibrationEnabled;
+    final doCalibration = preferencesProvider.calibrationEnabled;
     final bloodTestProvider = context.watch<BloodTestProvider>();
     final theme = Theme.of(context);
     final unit = preferencesProvider.estradiolUnit;

@@ -134,9 +134,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final colorScheme = theme.colorScheme;
     final intakeProvider = context.watch<MedicationIntakeProvider>();
     final bloodTestProvider = context.watch<BloodTestProvider>();
-    final unit = context.watch<PreferencesService>().estradiolUnit;
-    final doCalibration =
-        context.watch<PreferencesService>().calibrationEnabled;
+    final preferencesProvider = context.watch<PreferencesService>();
+    final unit = preferencesProvider.estradiolUnit;
+    final doCalibration = preferencesProvider.calibrationEnabled;
     final intakes = intakeProvider.intakes;
     final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
     final now = clock.now();
