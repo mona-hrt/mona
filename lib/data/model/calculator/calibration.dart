@@ -20,50 +20,36 @@ RatioCalibration fitRatio(
     List<BloodTest> bloodTests, double Function(DateTime t) level, // pg/mL
     {required double minModel,
     double lambda = 0.2}) {
-  final labs =
-      bloodTests.where((test) => test.estradiolLevels != null).toList();
+  final used = <BloodTest>[];
+  final excluded = <(BloodTest, LabExclusion)>[];
   var rSum = 0.0;
 
-  for (final lab in usableLabs(labs, level, minModel)) {
-    final value = lab.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble();
-    rSum += math.log(value / level(lab.dateTime));
+  for (final lab in bloodTests) {
+    final estradiol = lab.estradiolLevels;
+    if (estradiol == null) continue;
+
+    final value = estradiol.inUnit(EstradiolUnit.pg_mL).toDouble();
+    final model = level(lab.dateTime);
+
+    final exclusion = _exclusion(estradiol.comparison, value, model, minModel);
+    if (exclusion != null) {
+      excluded.add((lab, exclusion));
+      continue;
+    }
+
+    used.add(lab);
+    rSum += math.log(value / model);
   }
-  final lnfactor = rSum / (usableLabsCount(labs, level, minModel) + lambda);
+
+  final lnfactor = rSum / (used.length + lambda);
   final factor = math.exp(lnfactor).clamp(0.1, 10.0);
-  return RatioCalibration(factor, usableLabs(labs, level, minModel),
-      excludedLabs(labs, level, minModel));
+  return RatioCalibration(factor, used, excluded);
 }
 
-bool isUsable(BloodTest test, double model, double minModel) =>
-    test.estradiolLevels != null &&
-    test.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble() > 0.0 &&
-    model >= minModel &&
-    test.estradiolLevels!.comparison == ValueComparison.equal;
-
-LabExclusion labExclusion(BloodTest test) {
-  final estradiol = test.estradiolLevels!;
-  if (estradiol.comparison != ValueComparison.equal) {
-    return LabExclusion.notExact;
-  }
-  if (estradiol.inUnit(EstradiolUnit.pg_mL).toDouble() <= 0.0) {
-    return LabExclusion.notPositive;
-  }
-  return LabExclusion.lowModel;
+LabExclusion? _exclusion(
+    ValueComparison comparison, double value, double model, double minModel) {
+  if (comparison != ValueComparison.equal) return LabExclusion.notExact;
+  if (value <= 0.0) return LabExclusion.notPositive;
+  if (model < minModel) return LabExclusion.lowModel;
+  return null;
 }
-
-List<BloodTest> usableLabs(List<BloodTest> bloodTests,
-        double Function(DateTime t) level, double minModel) =>
-    bloodTests
-        .where((test) => isUsable(test, level(test.dateTime), minModel))
-        .toList();
-
-List<(BloodTest, LabExclusion)> excludedLabs(List<BloodTest> bloodTests,
-        double Function(DateTime t) level, double minModel) =>
-    bloodTests
-        .where((test) => !isUsable(test, level(test.dateTime), minModel))
-        .map((test) => (test, labExclusion(test)))
-        .toList();
-
-int usableLabsCount(List<BloodTest> bloodTests,
-        double Function(DateTime t) level, double minModel) =>
-    usableLabs(bloodTests, level, minModel).length;
