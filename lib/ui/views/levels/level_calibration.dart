@@ -15,6 +15,6 @@ double calculateFactor(
 
   if (labs.isEmpty || !doCalibration) return 1.0;
   return fitRatio(labs, (t) => simulation.levelAt(Hormone.estradiol, t),
-          minModel: 0.0)
+          minModel: 10.0)
       .factor;
 }
