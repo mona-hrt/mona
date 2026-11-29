@@ -36,7 +36,7 @@ bool isUsable(BloodTest test, double minModel) =>
     test.estradiolLevels != null &&
     test.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble() > minModel &&
     test.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble() >= 0.0 &&
-    test.estradiolLevels!.comparison != ValueComparison.equal;
+    test.estradiolLevels!.comparison == ValueComparison.equal;
 
 LabExclusion labExclusion(BloodTest test, double minModel) {
   if (test.estradiolLevels == null) {
