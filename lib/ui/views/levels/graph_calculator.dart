@@ -26,8 +26,9 @@ extension BloodTestLookup on List<BloodTest> {
 }
 
 class GraphCalculator {
-  double totalConcentrationAtTime(DateTime t, List<MedicationIntake> intakes,
-      EstradiolUnit unit, double factor) {
+  double totalConcentrationAtTime(
+      DateTime t, List<MedicationIntake> intakes, EstradiolUnit unit,
+      {double factor = 1.0}) {
     if (intakes.isEmpty) return 0.0;
 
     return _levelAt(

@@ -24,7 +24,7 @@ void main() {
     test('is zero before the injection', () {
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(-1.0), [intakeAt(0.0)], unit, 1);
+          simulationDay(-1.0), [intakeAt(0.0)], unit);
 
       // Assert
       expect(concentration, 0.0);
@@ -33,7 +33,7 @@ void main() {
     test('returns zero for an empty intake list', () {
       // Act
       final concentration =
-          calculator.totalConcentrationAtTime(simulationDay(2.0), [], unit, 1);
+          calculator.totalConcentrationAtTime(simulationDay(2.0), [], unit);
 
       // Assert
       expect(concentration, 0.0);
@@ -42,9 +42,9 @@ void main() {
     test('sums the contribution of multiple injections', () {
       // Act
       final single = calculator.totalConcentrationAtTime(
-          simulationDay(2.0), [intakeAt(0.0)], unit, 1);
+          simulationDay(2.0), [intakeAt(0.0)], unit);
       final two = calculator.totalConcentrationAtTime(
-          simulationDay(2.0), [intakeAt(0.0), intakeAt(0.0)], unit, 1);
+          simulationDay(2.0), [intakeAt(0.0), intakeAt(0.0)], unit);
 
       // Assert
       expect(two, closeTo(2 * single, 1e-6));
@@ -75,7 +75,7 @@ void main() {
 
         // Act
         final concentration = calculator.totalConcentrationAtTime(
-            simulationDay(c.day), [intake], unit, 1);
+            simulationDay(c.day), [intake], unit);
 
         // Assert
         expect(concentration, closeTo(c.level, 1e-3));
@@ -88,7 +88,7 @@ void main() {
 
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(1.6922), [intake], EstradiolUnit.pmol_L, 1);
+          simulationDay(1.6922), [intake], EstradiolUnit.pmol_L);
 
       // Assert
       expect(concentration, closeTo(269.852, 1e-3));

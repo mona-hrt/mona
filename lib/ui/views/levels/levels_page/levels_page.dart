@@ -145,8 +145,8 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
         factor: factor,
         tMin: now.subtract(const Duration(days: 9)),
         tMax: now.add(const Duration(days: 5)));
-    final nowLevel =
-        GraphCalculator().totalConcentrationAtTime(now, intakes, unit, factor);
+    final nowLevel = GraphCalculator()
+        .totalConcentrationAtTime(now, intakes, unit, factor: factor);
     final showPreview =
         lastWeekSpots.peakY >= 10; // value meaningless under 10 whatever unit
 

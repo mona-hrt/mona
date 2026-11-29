@@ -95,7 +95,7 @@ class _MainGraphState extends State<MainGraph> {
 
     if (tNow >= tMin && tNow <= tMax) {
       final todayConcentration = GraphCalculator()
-          .totalConcentrationAtTime(now, intakes, unit, factor);
+          .totalConcentrationAtTime(now, intakes, unit, factor: factor);
       todaySpot = FlSpot(tNow, todayConcentration);
     }
 
