@@ -11,9 +11,9 @@ import 'package:mona/data/model/medication_intake.dart';
 
 double calculateFactor(
     List<BloodTest> labs, List<MedicationIntake> intakes, bool doCalibration) {
-  final simulation = HormoneSimulation(intakes, defaultInjectionParams);
-
   if (labs.isEmpty || !doCalibration) return 1.0;
+
+  final simulation = HormoneSimulation(intakes, defaultInjectionParams);
   return fitRatio(labs, (t) => simulation.levelAt(Hormone.estradiol, t),
           minModel: 10.0)
       .factor;
