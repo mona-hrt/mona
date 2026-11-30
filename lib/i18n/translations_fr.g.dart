@@ -345,6 +345,8 @@ class TranslationsFr extends Translations
   @override
   String get wastedAmount => 'Quantité perdue';
   @override
+  String get addWastedAmount => 'Ajouter une quantité perdue';
+  @override
   String get none => 'Aucun';
   @override
   String get supplyItem => 'Consommable';
@@ -1063,6 +1065,7 @@ extension on TranslationsFr {
       'amount' => 'Quantité',
       'takenAmount' => 'Quantité prise',
       'wastedAmount' => 'Quantité perdue',
+      'addWastedAmount' => 'Ajouter une quantité perdue',
       'none' => 'Aucun',
       'supplyItem' => 'Consommable',
       'chooseItem' => 'Choisir un consommable',

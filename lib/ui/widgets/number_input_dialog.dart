@@ -14,6 +14,7 @@ class NumberInputDialog extends StatefulWidget {
   final String suffix;
   final Decimal? initialValue;
   final String? Function(String?) validator;
+  final bool allowEmpty;
 
   const NumberInputDialog({
     super.key,
@@ -21,6 +22,7 @@ class NumberInputDialog extends StatefulWidget {
     required this.suffix,
     required this.initialValue,
     required this.validator,
+    this.allowEmpty = false,
   });
 
   @override
@@ -33,8 +35,11 @@ class _NumberInputDialogState extends State<NumberInputDialog> {
 
   String? get _error => widget.validator(_controller.text);
 
-  Decimal? get _value =>
-      _error == null ? _controller.text.toDecimalOrNull : null;
+  Decimal? get _value {
+    if (_error != null) return null;
+    if (widget.allowEmpty && _controller.text.isEmpty) return Decimal.zero;
+    return _controller.text.toDecimalOrNull;
+  }
 
   void _submit() {
     final value = _value;

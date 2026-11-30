@@ -464,6 +464,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Wasted amount'
   String get wastedAmount => 'Wasted amount';
 
+  /// en: 'Add wasted amount'
+  String get addWastedAmount => 'Add wasted amount';
+
   /// en: 'None'
   String get none => 'None';
 
@@ -1340,6 +1343,7 @@ extension on Translations {
       'amount' => 'Amount',
       'takenAmount' => 'Taken amount',
       'wastedAmount' => 'Wasted amount',
+      'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',

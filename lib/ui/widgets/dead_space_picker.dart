@@ -4,7 +4,6 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/medication_intake.dart';
@@ -100,18 +99,12 @@ class DeadSpacePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return M3ESegmentedColumn(
-      padding: EdgeInsets.zero,
-      margin: EdgeInsets.symmetric(vertical: 8),
-      children: [
-        TappableListTile(
-          key: const ValueKey('deadSpacePicker'),
-          title: t.deadSpace,
-          subtitle: _subtitle,
-          trailing: const Icon(Symbols.edit_rounded),
-          onTap: () => _openChoiceSheet(context),
-        ),
-      ],
+    return TappableListTile(
+      key: const ValueKey('deadSpacePicker'),
+      title: t.deadSpace,
+      subtitle: _subtitle,
+      trailing: const Icon(Symbols.edit_rounded),
+      onTap: () => _openChoiceSheet(context),
     );
   }
 }

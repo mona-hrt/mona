@@ -160,6 +160,7 @@
   "amount": "Quantité",
   "takenAmount": "Quantité prise",
   "wastedAmount": "Quantité perdue",
+  "addWastedAmount": "Ajouter une quantité perdue",
   "none": "Aucun",
   "supplyItem": "Consommable",
   "chooseItem": "Choisir un consommable",

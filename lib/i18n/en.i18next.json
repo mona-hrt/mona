@@ -150,6 +150,7 @@
   "amount": "Amount",
   "takenAmount": "Taken amount",
   "wastedAmount": "Wasted amount",
+  "addWastedAmount": "Add wasted amount",
   "none": "None",
   "supplyItem": "Supply item",
   "chooseItem": "Choose an item",

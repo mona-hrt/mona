@@ -9,6 +9,7 @@ import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
@@ -35,6 +36,7 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
+import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
@@ -54,7 +56,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   late DateTime _takenDate;
   late TextEditingController _takenDoseController;
   late Decimal _takenDose;
-  late TextEditingController _wastedAmountController;
   late Decimal _wastedAmount;
   List<Placement> _selectedPlacements = [];
   List<Placement> _orderedPlacements = [];
@@ -71,9 +72,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
-
-  String? get _wastedAmountError =>
-      MedicationIntake.validateWastedAmount(_wastedAmountController.text);
 
   bool get _isFormValid => _takenDoseError == null;
 
@@ -159,16 +157,10 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     }
   }
 
-  void _onWastedAmountChanged() {
-    final wasted = _wastedAmountController.text.toDecimalOrNull;
-
-    if (wasted != null) {
-      setState(() {
-        _wastedAmount = wasted;
-      });
-    } else {
-      setState(() {});
-    }
+  void _onWastedAmountChanged(Decimal wastedAmount) {
+    setState(() {
+      _wastedAmount = wastedAmount;
+    });
   }
 
   void _onDeadSpaceChanged(DeadSpaceChoice choice, Decimal? customValue) {
@@ -194,14 +186,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     _wastedAmount = Decimal.zero;
     _takenDoseController =
         TextEditingController(text: widget.schedule.dose.toString());
-    _wastedAmountController = TextEditingController(text: '0');
     _notesController = TextEditingController();
   }
 
   @override
   void dispose() {
     _takenDoseController.dispose();
-    _wastedAmountController.dispose();
     _notesController.dispose();
     super.dispose();
   }
@@ -332,20 +322,22 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             ),
             FormSpacer(),
             if (isInjection) ...[
-              FormTextField(
-                  controller: _wastedAmountController,
-                  label: t.wastedAmount,
-                  onChanged: _onWastedAmountChanged,
-                  inputType: TextInputType.numberWithOptions(decimal: true),
-                  suffixText: t.milliliters,
-                  errorText: _wastedAmountError,
-                  regexFormatter: RegexPatterns.floatNumber),
-              DeadSpacePicker(
-                choice: _deadSpaceChoice,
-                value: _deadSpace,
-                deducedValue: _deadSpaceFromConsumables,
-                customValue: _customDeadSpace,
-                onChanged: _onDeadSpaceChanged,
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  DeadSpacePicker(
+                    choice: _deadSpaceChoice,
+                    value: _deadSpace,
+                    deducedValue: _deadSpaceFromConsumables,
+                    customValue: _customDeadSpace,
+                    onChanged: _onDeadSpaceChanged,
+                  ),
+                  WastedAmountTile(
+                    value: _wastedAmount,
+                    onChanged: _onWastedAmountChanged,
+                  ),
+                ],
               ),
               FormSpacer(),
             ],

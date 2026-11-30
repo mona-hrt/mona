@@ -336,6 +336,8 @@ class TranslationsEnGb extends Translations
   @override
   String get wastedAmount => 'Wasted amount';
   @override
+  String get addWastedAmount => 'Add wasted amount';
+  @override
   String get none => 'None';
   @override
   String get supplyItem => 'Supply item';
@@ -1019,6 +1021,7 @@ extension on TranslationsEnGb {
       'amount' => 'Amount',
       'takenAmount' => 'Taken amount',
       'wastedAmount' => 'Wasted amount',
+      'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',
