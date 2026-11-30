@@ -12,15 +12,23 @@ import 'package:mona/ui/views/supplies/new_medication_item_specifics_page.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
+import 'package:mona/ui/widgets/nested_navigator.dart';
 
 enum _ItemType { medication, consumable }
 
-class NewItemPage extends StatefulWidget {
+class NewItemPage extends StatelessWidget {
   @override
-  State<NewItemPage> createState() => _NewItemPageState();
+  Widget build(BuildContext context) {
+    return NestedNavigator(initialPage: _NewItemNamePage());
+  }
 }
 
-class _NewItemPageState extends State<NewItemPage> {
+class _NewItemNamePage extends StatefulWidget {
+  @override
+  State<_NewItemNamePage> createState() => _NewItemNamePageState();
+}
+
+class _NewItemNamePageState extends State<_NewItemNamePage> {
   late TextEditingController _nameController;
   _ItemType _type = _ItemType.medication;
 
@@ -65,6 +73,7 @@ class _NewItemPageState extends State<NewItemPage> {
       submitButtonKey: const ValueKey('newItemNext'),
       isFormValid: _isFormValid,
       saveChanges: _next,
+      closeAll: () => Navigator.of(context, rootNavigator: true).pop(),
       fields: [
         FormTextField(
           controller: _nameController,
