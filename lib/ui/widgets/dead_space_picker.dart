@@ -4,16 +4,14 @@
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/i18n/helpers/dead_space_choice_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/ui/widgets/number_input_dialog.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
-import 'package:mona/util/regex_patterns.dart';
-import 'package:mona/util/string_parsing.dart';
 
 class DeadSpacePicker extends StatelessWidget {
   final DeadSpaceChoice choice;
@@ -90,7 +88,12 @@ class DeadSpacePicker extends StatelessWidget {
 
     final value = await showDialog<Decimal>(
       context: context,
-      builder: (_) => _CustomDeadSpaceDialog(initialValue: customValue),
+      builder: (_) => NumberInputDialog(
+        title: t.enterDeadSpace,
+        suffix: t.microliters,
+        initialValue: customValue,
+        validator: MedicationIntake.validateDeadSpace,
+      ),
     );
     if (value != null) onChanged(DeadSpaceChoice.custom, value);
   }
@@ -107,67 +110,6 @@ class DeadSpacePicker extends StatelessWidget {
           subtitle: _subtitle,
           trailing: const Icon(Symbols.edit_rounded),
           onTap: () => _openChoiceSheet(context),
-        ),
-      ],
-    );
-  }
-}
-
-class _CustomDeadSpaceDialog extends StatefulWidget {
-  final Decimal? initialValue;
-
-  const _CustomDeadSpaceDialog({required this.initialValue});
-
-  @override
-  State<_CustomDeadSpaceDialog> createState() => _CustomDeadSpaceDialogState();
-}
-
-class _CustomDeadSpaceDialogState extends State<_CustomDeadSpaceDialog> {
-  late final _controller =
-      TextEditingController(text: widget.initialValue?.toString() ?? '');
-
-  String? get _error => MedicationIntake.validateDeadSpace(_controller.text);
-
-  Decimal? get _value =>
-      _error == null ? _controller.text.toDecimalOrNull : null;
-
-  void _submit() {
-    final value = _value;
-    if (value != null) Navigator.of(context).pop(value);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(t.enterDeadSpace),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        keyboardType: TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(RegexPatterns.floatNumber)),
-        ],
-        decoration: InputDecoration(
-          suffixText: t.microliters,
-          errorText: _error,
-        ),
-        onChanged: (_) => setState(() {}),
-        onSubmitted: (_) => _submit(),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(t.cancel),
-        ),
-        TextButton(
-          onPressed: _value == null ? null : _submit,
-          child: Text(t.ok),
         ),
       ],
     );
