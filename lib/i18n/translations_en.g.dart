@@ -495,6 +495,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Needle dead space'
   String get needleDeadSpace => 'Needle dead space';
 
+  /// en: 'Dead space'
+  String get deadSpace => 'Dead space';
+
+  /// en: 'Deduce from items'
+  String get deadSpaceDeduced => 'Deduce from items';
+
+  /// en: 'Standard'
+  String get deadSpaceStandard => 'Standard';
+
+  /// en: 'Low dead space syringe'
+  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+
+  /// en: 'Low dead space needle'
+  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+
+  /// en: 'Fixed needle syringe'
+  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+
+  /// en: 'Custom'
+  String get deadSpaceCustom => 'Custom';
+
+  /// en: 'Enter a dead space'
+  String get enterDeadSpace => 'Enter a dead space';
+
   /// en: 'Notes'
   String get notes => 'Notes';
 
@@ -670,6 +694,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Cancel'
   String get cancel => 'Cancel';
+
+  /// en: 'OK'
+  String get ok => 'OK';
 
   /// en: 'Next'
   String get next => 'Next';
@@ -1327,6 +1354,14 @@ extension on Translations {
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
       'needleDeadSpace' => 'Needle dead space',
+      'deadSpace' => 'Dead space',
+      'deadSpaceDeduced' => 'Deduce from items',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
+      'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
+      'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+      'deadSpaceCustom' => 'Custom',
+      'enterDeadSpace' => 'Enter a dead space',
       'notes' => 'Notes',
       'injectionType' => 'Injection type',
       'intramuscular' => 'Intramuscular',
@@ -1388,6 +1423,7 @@ extension on Translations {
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',
+      'ok' => 'OK',
       'next' => 'Next',
       'delete' => 'Delete',
       'deleteElement' => 'Delete this item?',

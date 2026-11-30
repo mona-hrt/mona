@@ -366,6 +366,22 @@ class TranslationsFr extends Translations
   @override
   String get needleDeadSpace => 'Espace mort de l\'aiguille';
   @override
+  String get deadSpace => 'Espace mort';
+  @override
+  String get deadSpaceDeduced => 'Déduire du matériel';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Seringue à faible espace mort';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Aiguille à faible espace mort';
+  @override
+  String get deadSpaceFixedNeedle => 'Seringue à aiguille sertie';
+  @override
+  String get deadSpaceCustom => 'Personnalisé';
+  @override
+  String get enterDeadSpace => 'Saisir un espace mort';
+  @override
   String get notes => 'Notes';
   @override
   String get injectionType => 'Type d\'injection';
@@ -486,6 +502,8 @@ class TranslationsFr extends Translations
   String get save => 'Enregistrer';
   @override
   String get cancel => 'Annuler';
+  @override
+  String get ok => 'OK';
   @override
   String get next => 'Suivant';
   @override
@@ -1058,6 +1076,14 @@ extension on TranslationsFr {
       'takeIntake' => 'Prendre',
       'intakeRecorded' => 'Prise enregistrée',
       'needleDeadSpace' => 'Espace mort de l\'aiguille',
+      'deadSpace' => 'Espace mort',
+      'deadSpaceDeduced' => 'Déduire du matériel',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Seringue à faible espace mort',
+      'deadSpaceLowDeadSpaceNeedle' => 'Aiguille à faible espace mort',
+      'deadSpaceFixedNeedle' => 'Seringue à aiguille sertie',
+      'deadSpaceCustom' => 'Personnalisé',
+      'enterDeadSpace' => 'Saisir un espace mort',
       'notes' => 'Notes',
       'injectionType' => 'Type d\'injection',
       'intramuscular' => 'Intramusculaire',
@@ -1121,6 +1147,7 @@ extension on TranslationsFr {
       'add' => 'Ajouter',
       'save' => 'Enregistrer',
       'cancel' => 'Annuler',
+      'ok' => 'OK',
       'next' => 'Suivant',
       'delete' => 'Supprimer',
       'deleteElement' => 'Supprimer cet élément ?',

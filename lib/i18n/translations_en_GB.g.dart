@@ -357,6 +357,22 @@ class TranslationsEnGb extends Translations
   @override
   String get needleDeadSpace => 'Needle dead space';
   @override
+  String get deadSpace => 'Dead space';
+  @override
+  String get deadSpaceDeduced => 'Deduce from items';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+  @override
+  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+  @override
+  String get deadSpaceCustom => 'Custom';
+  @override
+  String get enterDeadSpace => 'Enter a dead space';
+  @override
   String get notes => 'Notes';
   @override
   String get injectionType => 'Injection type';
@@ -475,6 +491,8 @@ class TranslationsEnGb extends Translations
   String get save => 'Save';
   @override
   String get cancel => 'Cancel';
+  @override
+  String get ok => 'OK';
   @override
   String get next => 'Next';
   @override
@@ -1014,6 +1032,14 @@ extension on TranslationsEnGb {
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
       'needleDeadSpace' => 'Needle dead space',
+      'deadSpace' => 'Dead space',
+      'deadSpaceDeduced' => 'Deduce from items',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
+      'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
+      'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+      'deadSpaceCustom' => 'Custom',
+      'enterDeadSpace' => 'Enter a dead space',
       'notes' => 'Notes',
       'injectionType' => 'Injection type',
       'intramuscular' => 'Intramuscular',
@@ -1075,6 +1101,7 @@ extension on TranslationsEnGb {
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',
+      'ok' => 'OK',
       'next' => 'Next',
       'delete' => 'Delete',
       'deleteElement' => 'Delete this item?',

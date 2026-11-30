@@ -250,7 +250,8 @@ class MedicationIntakeManager {
     );
   }
 
-  static Decimal? suggestDeadSpace(List<ConsumableSupplyItem> consumables) {
+  static Decimal? deadSpaceFromConsumables(
+      List<ConsumableSupplyItem> consumables) {
     final needleTypes = [
       null,
       for (final needle in consumables.whereType<Needle>()) needle.needleType,

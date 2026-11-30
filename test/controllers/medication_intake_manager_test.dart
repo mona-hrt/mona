@@ -1665,7 +1665,8 @@ void main() {
           // Arrange
 
           // Act
-          final result = MedicationIntakeManager.suggestDeadSpace(consumables);
+          final result =
+              MedicationIntakeManager.deadSpaceFromConsumables(consumables);
 
           // Assert
           expect(result, expected);
