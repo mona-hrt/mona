@@ -264,8 +264,6 @@ class TranslationsSk extends Translations
   @override
   String get intakeRecorded => 'Dávka zaznamenaná';
   @override
-  String get needleDeadSpace => 'Mŕtvy priestor ihly';
-  @override
   String get notes => 'Poznámky';
   @override
   String get microliters => 'μL';
@@ -906,7 +904,6 @@ extension on TranslationsSk {
           'Vezmi ${scheduleName}',
       'takeIntake' => 'Vezmi dávku',
       'intakeRecorded' => 'Dávka zaznamenaná',
-      'needleDeadSpace' => 'Mŕtvy priestor ihly',
       'notes' => 'Poznámky',
       'microliters' => 'μL',
       'milliliters' => 'mL',

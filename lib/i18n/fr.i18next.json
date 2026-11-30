@@ -169,7 +169,6 @@
   "takeMedication": "Prendre {{scheduleName}}",
   "takeIntake": "Prendre",
   "intakeRecorded": "Prise enregistrée",
-  "needleDeadSpace": "Espace mort de l'aiguille",
   "deadSpace": "Espace mort",
   "deadSpaceDeduced": "Déduire du matériel",
   "deadSpaceStandard": "Standard",

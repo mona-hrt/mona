@@ -543,8 +543,6 @@ class TranslationsNl extends Translations
   @override
   String get supplyItem => 'Voorraaditem';
   @override
-  String get needleDeadSpace => 'Dode ruimte van de naald';
-  @override
   String get adminRoute => 'Toedieningsweg';
   @override
   String dosePerUnitLabel({required Object unit}) => 'Dosis per ${unit}';
@@ -1087,7 +1085,6 @@ extension on TranslationsNl {
       'hrtWidgetPreviewSample' => '8 maanden op HRT',
       'hrtWidgetPreviewIntakeSample' => '16 innames geregistreerd',
       'supplyItem' => 'Voorraaditem',
-      'needleDeadSpace' => 'Dode ruimte van de naald',
       'adminRoute' => 'Toedieningsweg',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dosis per ${unit}',
       'medicationTestosteroneEnanthate' => 'Testosteron-enanthaat',

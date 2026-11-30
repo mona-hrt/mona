@@ -157,7 +157,6 @@
   "takeMedication": "ثبت مصرف {{scheduleName}}",
   "takeIntake": "ثبت نوبت مصرف",
   "intakeRecorded": "مصرف دوا ثبت بی",
-  "needleDeadSpace": "حجم فضای مردهٔ سوزن",
   "notes": "یادداشت‌ها",
   "injectionType": "جور تزریق",
   "intramuscular": "تو ماهیچه",

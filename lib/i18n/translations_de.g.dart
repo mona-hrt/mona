@@ -269,8 +269,6 @@ class TranslationsDe extends Translations
   @override
   String get intakeRecorded => 'Einnahme erfasst';
   @override
-  String get needleDeadSpace => 'Totraum der Nadel';
-  @override
   String get notes => 'Notizen';
   @override
   String get microliters => 'μL';
@@ -959,7 +957,6 @@ extension on TranslationsDe {
           '${scheduleName} einnehmen',
       'takeIntake' => 'Einnahme erfassen',
       'intakeRecorded' => 'Einnahme erfasst',
-      'needleDeadSpace' => 'Totraum der Nadel',
       'notes' => 'Notizen',
       'microliters' => 'μL',
       'milliliters' => 'mL',

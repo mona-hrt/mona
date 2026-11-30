@@ -154,7 +154,6 @@
   "takeMedication": "רישום נטילת {{scheduleName}}",
   "takeIntake": "רישום נטילה",
   "intakeRecorded": "הנטילה נרשמה",
-  "needleDeadSpace": "נפח החלל המת של המחט",
   "notes": "הערות",
   "injectionType": "סוג ההזרקה",
   "intramuscular": "תוך-שרירי",

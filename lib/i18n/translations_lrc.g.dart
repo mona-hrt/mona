@@ -347,8 +347,6 @@ class TranslationsLrc extends Translations
   @override
   String get intakeRecorded => 'مصرف دوا ثبت بی';
   @override
-  String get needleDeadSpace => 'حجم فضای مردهٔ سوزن';
-  @override
   String get notes => 'یادداشت‌ها';
   @override
   String get injectionType => 'جور تزریق';
@@ -985,7 +983,6 @@ extension on TranslationsLrc {
           'ثبت مصرف ${scheduleName}',
       'takeIntake' => 'ثبت نوبت مصرف',
       'intakeRecorded' => 'مصرف دوا ثبت بی',
-      'needleDeadSpace' => 'حجم فضای مردهٔ سوزن',
       'notes' => 'یادداشت‌ها',
       'injectionType' => 'جور تزریق',
       'intramuscular' => 'تو ماهیچه',

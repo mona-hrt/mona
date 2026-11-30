@@ -364,8 +364,6 @@ class TranslationsFr extends Translations
   @override
   String get intakeRecorded => 'Prise enregistrée';
   @override
-  String get needleDeadSpace => 'Espace mort de l\'aiguille';
-  @override
   String get deadSpace => 'Espace mort';
   @override
   String get deadSpaceDeduced => 'Déduire du matériel';
@@ -1075,7 +1073,6 @@ extension on TranslationsFr {
           'Prendre ${scheduleName}',
       'takeIntake' => 'Prendre',
       'intakeRecorded' => 'Prise enregistrée',
-      'needleDeadSpace' => 'Espace mort de l\'aiguille',
       'deadSpace' => 'Espace mort',
       'deadSpaceDeduced' => 'Déduire du matériel',
       'deadSpaceStandard' => 'Standard',

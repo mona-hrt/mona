@@ -355,8 +355,6 @@ class TranslationsHu extends Translations
   @override
   String get intakeRecorded => 'Bevitel feljegyezve';
   @override
-  String get needleDeadSpace => 'Tű holttér';
-  @override
   String get notes => 'Megjegyzés';
   @override
   String get injectionType => 'Injekció típusa';
@@ -987,7 +985,6 @@ extension on TranslationsHu {
           'Vedd be ${scheduleName}-t',
       'takeIntake' => 'Bevevés',
       'intakeRecorded' => 'Bevitel feljegyezve',
-      'needleDeadSpace' => 'Tű holttér',
       'notes' => 'Megjegyzés',
       'injectionType' => 'Injekció típusa',
       'intramuscular' => 'Izomba adott',

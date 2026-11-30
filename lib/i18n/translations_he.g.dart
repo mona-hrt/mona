@@ -315,8 +315,6 @@ class TranslationsHe extends Translations
   @override
   String get intakeRecorded => 'הנטילה נרשמה';
   @override
-  String get needleDeadSpace => 'נפח החלל המת של המחט';
-  @override
   String get notes => 'הערות';
   @override
   String get injectionType => 'סוג ההזרקה';
@@ -991,7 +989,6 @@ extension on TranslationsHe {
           'רישום נטילת ${scheduleName}',
       'takeIntake' => 'רישום נטילה',
       'intakeRecorded' => 'הנטילה נרשמה',
-      'needleDeadSpace' => 'נפח החלל המת של המחט',
       'notes' => 'הערות',
       'injectionType' => 'סוג ההזרקה',
       'intramuscular' => 'תוך-שרירי',

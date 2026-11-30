@@ -159,7 +159,6 @@
   "takeMedication": "Take {{scheduleName}}",
   "takeIntake": "Take intake",
   "intakeRecorded": "Intake recorded",
-  "needleDeadSpace": "Needle dead space",
   "deadSpace": "Dead space",
   "deadSpaceDeduced": "Deduce from items",
   "deadSpaceStandard": "Standard",

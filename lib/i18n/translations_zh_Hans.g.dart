@@ -314,8 +314,6 @@ class TranslationsZhHans extends Translations
   @override
   String get intakeRecorded => '已记录服用';
   @override
-  String get needleDeadSpace => '针头死腔';
-  @override
   String get notes => '备注';
   @override
   String get microliters => 'μL';
@@ -888,7 +886,6 @@ extension on TranslationsZhHans {
           '服用 ${scheduleName}',
       'takeIntake' => '记录服用',
       'intakeRecorded' => '已记录服用',
-      'needleDeadSpace' => '针头死腔',
       'notes' => '备注',
       'microliters' => 'μL',
       'milliliters' => 'mL',

@@ -355,8 +355,6 @@ class TranslationsEnGb extends Translations
   @override
   String get intakeRecorded => 'Intake recorded';
   @override
-  String get needleDeadSpace => 'Needle dead space';
-  @override
   String get deadSpace => 'Dead space';
   @override
   String get deadSpaceDeduced => 'Deduce from items';
@@ -1031,7 +1029,6 @@ extension on TranslationsEnGb {
           'Take ${scheduleName}',
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
-      'needleDeadSpace' => 'Needle dead space',
       'deadSpace' => 'Dead space',
       'deadSpaceDeduced' => 'Deduce from items',
       'deadSpaceStandard' => 'Standard',

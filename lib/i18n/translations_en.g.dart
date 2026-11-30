@@ -492,9 +492,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Intake recorded'
   String get intakeRecorded => 'Intake recorded';
 
-  /// en: 'Needle dead space'
-  String get needleDeadSpace => 'Needle dead space';
-
   /// en: 'Dead space'
   String get deadSpace => 'Dead space';
 
@@ -1353,7 +1350,6 @@ extension on Translations {
           'Take ${scheduleName}',
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
-      'needleDeadSpace' => 'Needle dead space',
       'deadSpace' => 'Dead space',
       'deadSpaceDeduced' => 'Deduce from items',
       'deadSpaceStandard' => 'Standard',

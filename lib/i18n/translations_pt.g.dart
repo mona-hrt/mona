@@ -263,8 +263,6 @@ class TranslationsPt extends Translations
   @override
   String get intakeRecorded => 'Dose registrada';
   @override
-  String get needleDeadSpace => 'Espaço morto da agulha';
-  @override
   String get notes => 'Notas';
   @override
   String get microliters => 'μL';
@@ -871,7 +869,6 @@ extension on TranslationsPt {
           'Tomar ${scheduleName}',
       'takeIntake' => 'Registrar dose',
       'intakeRecorded' => 'Dose registrada',
-      'needleDeadSpace' => 'Espaço morto da agulha',
       'notes' => 'Notas',
       'microliters' => 'μL',
       'milliliters' => 'mL',

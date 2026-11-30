@@ -153,8 +153,6 @@ class TranslationsKo extends Translations
   @override
   String get takeIntake => '투여 기록';
   @override
-  String get needleDeadSpace => '주사바늘 잔여 공간(사강)';
-  @override
   String get microliters => 'μL';
   @override
   String get empty_supplies => '보유 중인 약품이 없습니다. 항목을 추가하여 시작하세요.';
@@ -804,7 +802,6 @@ extension on TranslationsKo {
       'takeMedication' => ({required Object scheduleName}) =>
           '${scheduleName} 투여',
       'takeIntake' => '투여 기록',
-      'needleDeadSpace' => '주사바늘 잔여 공간(사강)',
       'microliters' => 'μL',
       'empty_supplies' => '보유 중인 약품이 없습니다. 항목을 추가하여 시작하세요.',
       'newItem' => '새 항목',

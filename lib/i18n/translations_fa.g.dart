@@ -588,8 +588,6 @@ class TranslationsFa extends Translations
   String chartLevelTooltip({required Object date, required Object level}) =>
       '${date}: ${level}';
   @override
-  String get needleDeadSpace => 'حجم فضای مردهٔ سوزن';
-  @override
   String get notes => 'یادداشت‌‌ها';
   @override
   String get intakeRecorded => 'مصرف دارو ثبت شد';
@@ -1122,7 +1120,6 @@ extension on TranslationsFa {
         ({required Object date, required Object level}) => '${date}: ${level}',
       'chartLevelTooltip' => ({required Object date, required Object level}) =>
           '${date}: ${level}',
-      'needleDeadSpace' => 'حجم فضای مردهٔ سوزن',
       'notes' => 'یادداشت‌‌ها',
       'intakeRecorded' => 'مصرف دارو ثبت شد',
       'addApplicationSite' => 'افزودن محل استعمال دارو',

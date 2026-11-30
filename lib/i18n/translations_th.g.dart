@@ -259,8 +259,6 @@ class TranslationsTh extends Translations
   @override
   String get intakeRecorded => 'บันทึกการเทคฮอร์โมนแล้ว';
   @override
-  String get needleDeadSpace => 'ปริมาณเว้นเปล่าในเข็ม';
-  @override
   String get notes => 'บันทึก';
   @override
   String get microliters => 'ไมโครลิตร';
@@ -820,7 +818,6 @@ extension on TranslationsTh {
           'ทาน ${scheduleName}',
       'takeIntake' => 'ทานโดสยา',
       'intakeRecorded' => 'บันทึกการเทคฮอร์โมนแล้ว',
-      'needleDeadSpace' => 'ปริมาณเว้นเปล่าในเข็ม',
       'notes' => 'บันทึก',
       'microliters' => 'ไมโครลิตร',
       'milliliters' => 'มิลลิลิตร',
