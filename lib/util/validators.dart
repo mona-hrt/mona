@@ -43,8 +43,7 @@ String? requiredPositiveDecimal(String? value) =>
     requiredString(value) ?? positiveDecimal(value);
 
 String? requiredStrictlyPositiveInt(String? value) =>
-    requiredString(value) ??
-    strictlyPositiveInt(value); // TODO should be strictly positive
+    requiredString(value) ?? strictlyPositiveInt(value);
 
 String? requiredMolecule(Molecule? value) =>
     value == null ? t.requiredField : null;
