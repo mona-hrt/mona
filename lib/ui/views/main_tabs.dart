@@ -11,6 +11,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/blood_test_page.dart';
 import 'package:mona/ui/views/levels/blood_tests_page/new_blood_test_page.dart';
 import 'package:mona/ui/views/levels/levels_page/levels_page.dart';
+import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'home/home_page.dart';
 import 'home/settings/settings_page.dart';
 import 'intakes/choose_schedule_page.dart';
@@ -95,7 +96,7 @@ List<MainTabConfig> getMainTabs(BuildContext context) {
           Navigator.of(context).push(
             MaterialPageRoute<void>(
               fullscreenDialog: true,
-              builder: (context) => NewItemPage(),
+              builder: (context) => NestedNavigator(initialPage: NewItemPage()),
             ),
           );
         },
