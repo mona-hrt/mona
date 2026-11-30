@@ -11,6 +11,7 @@ import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
@@ -409,6 +410,7 @@ void main() {
               medicationItem: supplyItem,
               schedule: schedule,
               deadSpace: deadSpace,
+              deadSpaceChoice: DeadSpaceChoice.custom,
             );
           });
 
@@ -429,6 +431,11 @@ void main() {
           test('persists deadSpace in μL on the intake', () {
             // Assert
             expect(addedIntake.deadSpace, deadSpace);
+          });
+
+          test('persists deadSpaceChoice on the intake', () {
+            // Assert
+            expect(addedIntake.deadSpaceChoice, DeadSpaceChoice.custom);
           });
         });
 
@@ -1599,6 +1606,117 @@ void main() {
 
         // Assert
         expect(suggestion, isEmpty);
+      });
+    });
+
+    group('suggestDeadSpace', () {
+      final cases = <(String, List<ConsumableSupplyItem>, Decimal?)>[
+        (
+          'a standard syringe and a standard needle',
+          [
+            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
+            Needle(name: 'n', amount: 1, needleType: NeedleType.standard),
+          ],
+          Decimal.fromInt(92),
+        ),
+        (
+          'a standard syringe with a standard and a low dead space needle',
+          [
+            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
+            Needle(name: 'n1', amount: 1, needleType: NeedleType.standard),
+            Needle(name: 'n2', amount: 1, needleType: NeedleType.lowDeadSpace),
+          ],
+          Decimal.fromInt(17),
+        ),
+        (
+          'a fixed-needle syringe alone',
+          [
+            Syringe(name: 's', amount: 1, syringeType: SyringeType.fixedNeedle),
+          ],
+          Decimal.fromInt(3),
+        ),
+        (
+          'a standard syringe alone',
+          [
+            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
+          ],
+          null,
+        ),
+        (
+          'a low dead space needle alone',
+          [
+            Needle(name: 'n', amount: 1, needleType: NeedleType.lowDeadSpace),
+          ],
+          null,
+        ),
+        (
+          'an untyped syringe and an untyped needle',
+          [
+            Syringe(name: 's', amount: 1),
+            Needle(name: 'n', amount: 1),
+          ],
+          null,
+        ),
+        ('no consumables', [], null),
+      ];
+
+      for (final (description, consumables, expected) in cases) {
+        test('$description gives $expected', () {
+          // Arrange
+
+          // Act
+          final result = MedicationIntakeManager.suggestDeadSpace(consumables);
+
+          // Assert
+          expect(result, expected);
+        });
+      }
+    });
+
+    group('suggestDeadSpaceChoice', () {
+      test('returns null when there are no intakes for a schedule', () {
+        // Arrange
+        when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
+            .thenReturn(null);
+
+        // Act
+        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+
+        // Assert
+        expect(suggestion, isNull);
+      });
+
+      test('returns null when the last intake is not an injection', () {
+        // Arrange
+        when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
+            .thenReturn(aMedicationIntake(
+          administrationRoute: AdministrationRoute.oral,
+          deadSpace: Decimal.fromInt(25),
+          deadSpaceChoice: DeadSpaceChoice.custom,
+        ));
+
+        // Act
+        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+
+        // Assert
+        expect(suggestion, isNull);
+      });
+
+      test('returns the choice and dead space of the last intake', () {
+        // Arrange
+        when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
+            .thenReturn(aMedicationIntake(
+          administrationRoute: AdministrationRoute.injection,
+          deadSpace: Decimal.fromInt(25),
+          deadSpaceChoice: DeadSpaceChoice.custom,
+        ));
+
+        // Act
+        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+
+        // Assert
+        expect(suggestion,
+            (choice: DeadSpaceChoice.custom, deadSpace: Decimal.fromInt(25)));
       });
     });
   });

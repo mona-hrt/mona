@@ -11,6 +11,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mona/controllers/supply_item_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -38,6 +39,7 @@ class MedicationIntakeManager {
     List<ConsumableSupplyItem> consumableItems = const [],
     required MedicationSchedule schedule,
     Decimal? deadSpace, //in μL
+    DeadSpaceChoice deadSpaceChoice = DeadSpaceChoice.none,
     String? notes,
     Decimal? wastedAmount, // in mL
     List<Placement> placements = const [],
@@ -64,6 +66,7 @@ class MedicationIntakeManager {
       notes: notes,
       wastedAmount: wastedAmount,
       deadSpace: deadSpace,
+      deadSpaceChoice: deadSpaceChoice,
       placements: placements,
       dosingBasis: schedule.dosingBasis,
       injectionType: injectionType,
@@ -228,6 +231,36 @@ class MedicationIntakeManager {
     }
 
     return lastIntake.injectionType;
+  }
+
+  ({DeadSpaceChoice choice, Decimal? deadSpace})? suggestDeadSpaceChoice({
+    required int scheduleId,
+  }) {
+    final lastIntake =
+        _medicationIntakeProvider.getLastTakenIntakeForSchedule(scheduleId);
+
+    if (lastIntake == null ||
+        lastIntake.administrationRoute != AdministrationRoute.injection) {
+      return null;
+    }
+
+    return (
+      choice: lastIntake.deadSpaceChoice,
+      deadSpace: lastIntake.deadSpace,
+    );
+  }
+
+  static Decimal? suggestDeadSpace(List<ConsumableSupplyItem> consumables) {
+    final needleTypes = [
+      null,
+      for (final needle in consumables.whereType<Needle>()) needle.needleType,
+    ];
+    return consumables
+        .whereType<Syringe>()
+        .expand((syringe) => needleTypes
+            .map((needleType) => deadSpaceOf(syringe.syringeType, needleType)))
+        .nonNulls
+        .minOrNull;
   }
 
   MedicationSupplyItem? suggestMedicationItem({
