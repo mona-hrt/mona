@@ -59,7 +59,8 @@ sealed class ConsumableSupplyItem extends SupplyItem
   }) : id = id ?? clock.now().millisecondsSinceEpoch;
 
   // coverage:ignore-start
-  static String? validateAmount(String? value) => requiredPositiveInt(value);
+  static String? validateAmount(String? value) =>
+      requiredStrictlyPositiveInt(value);
   // coverage:ignore-end
 }
 
