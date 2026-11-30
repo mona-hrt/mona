@@ -79,12 +79,26 @@ class DemoData {
   }
 
   void _addConsumableSupplies() {
-    _syringes =
-        _consumable(Syringe(id: _id(), name: 'Syringes 1 mL', amount: 24));
-    _fillNeedles =
-        _consumable(Needle(id: _id(), name: 'Fill needles 18G', amount: 31));
-    _imNeedles = _consumable(Needle(id: _id(), name: 'Needles 23G', amount: 6));
-    _scNeedles = _consumable(Needle(id: _id(), name: 'Needles 27G', amount: 3));
+    _syringes = _consumable(Syringe(
+        id: _id(),
+        name: 'Syringes 1 mL',
+        amount: 24,
+        syringeType: SyringeType.standard));
+    _fillNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Fill needles 18G',
+        amount: 31,
+        needleType: NeedleType.standard));
+    _imNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Needles 23G',
+        amount: 6,
+        needleType: NeedleType.lowDeadSpace));
+    _scNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Needles 27G',
+        amount: 3,
+        needleType: NeedleType.lowDeadSpace));
     _wipes = _consumable(_other('Alcohol wipes', OtherSupplyType.wipe, 87));
     _bandages = _consumable(_other('Bandages', OtherSupplyType.bandage, 12));
     _consumable(_other('Nitrile gloves', OtherSupplyType.gloves, 0));

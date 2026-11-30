@@ -342,6 +342,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                   regexFormatter: RegexPatterns.floatNumber),
               DeadSpacePicker(
                 choice: _deadSpaceChoice,
+                value: _deadSpace,
                 deducedValue: _deadSpaceFromConsumables,
                 customValue: _customDeadSpace,
                 onChanged: _onDeadSpaceChanged,

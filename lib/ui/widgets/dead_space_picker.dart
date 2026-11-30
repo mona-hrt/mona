@@ -17,6 +17,7 @@ import 'package:mona/util/string_parsing.dart';
 
 class DeadSpacePicker extends StatelessWidget {
   final DeadSpaceChoice choice;
+  final Decimal? value;
   final Decimal? deducedValue;
   final Decimal? customValue;
   final void Function(DeadSpaceChoice choice, Decimal? customValue) onChanged;
@@ -24,6 +25,7 @@ class DeadSpacePicker extends StatelessWidget {
   const DeadSpacePicker({
     super.key,
     required this.choice,
+    required this.value,
     required this.deducedValue,
     required this.customValue,
     required this.onChanged,
@@ -49,13 +51,11 @@ class DeadSpacePicker extends StatelessWidget {
         _ => _withUnit(option.presetValue!),
       };
 
-  String get _subtitle {
-    final value = valueOf(choice,
-        consumableValue: deducedValue, customValue: customValue);
-    return value == null
-        ? choice.localizedName
-        : '${choice.localizedName} • ${_withUnit(value)}';
-  }
+  String get _subtitle => switch (value) {
+        final value? when choice != DeadSpaceChoice.none =>
+          '${choice.localizedName} • ${_withUnit(value)}',
+        _ => choice.localizedName,
+      };
 
   Future<void> _openChoiceSheet(BuildContext context) async {
     final selected = await showModalBottomSheet<DeadSpaceChoice>(
