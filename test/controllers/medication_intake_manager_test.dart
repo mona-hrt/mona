@@ -875,6 +875,7 @@ void main() {
           medicationItem: null,
           notes: newNotes,
           injectionType: newType,
+          deadSpaceChoice: DeadSpaceChoice.custom,
         );
 
         // Assert
@@ -892,8 +893,57 @@ void main() {
               .having((i) => i.notes, 'notes', newNotes)
               .having((i) => i.medicationSupplyItemId, 'medicationSupplyItemId',
                   isNull)
-              .having((i) => i.injectionType, 'injectionType', newType),
+              .having((i) => i.injectionType, 'injectionType', newType)
+              .having((i) => i.deadSpaceChoice, 'deadSpaceChoice',
+                  DeadSpaceChoice.custom),
         );
+      });
+
+      test('keeps deadSpaceChoice when none is given', () async {
+        // Arrange
+        late MedicationIntake updatedIntake;
+        final intake = aMedicationIntake(
+          deadSpace: Decimal.fromInt(17),
+          deadSpaceChoice: DeadSpaceChoice.deduced,
+        );
+        when(mockMedicationIntakeProvider.updateIntake(any))
+            .thenAnswer((inv) async {
+          updatedIntake = inv.positionalArguments.first as MedicationIntake;
+        });
+
+        // Act
+        await manager.editIntake(
+          intake,
+          takenDose: intake.takenDose,
+          deadSpace: intake.deadSpace,
+          takenDateTime: takenDate,
+          takenTimeZone: 'Etc/UTC',
+        );
+
+        // Assert
+        expect(updatedIntake.deadSpaceChoice, DeadSpaceChoice.deduced);
+      });
+
+      test('clears deadSpace when null is given', () async {
+        // Arrange
+        late MedicationIntake updatedIntake;
+        final intake = aMedicationIntake(deadSpace: Decimal.fromInt(17));
+        when(mockMedicationIntakeProvider.updateIntake(any))
+            .thenAnswer((inv) async {
+          updatedIntake = inv.positionalArguments.first as MedicationIntake;
+        });
+
+        // Act
+        await manager.editIntake(
+          intake,
+          takenDose: intake.takenDose,
+          deadSpace: null,
+          takenDateTime: takenDate,
+          takenTimeZone: 'Etc/UTC',
+        );
+
+        // Assert
+        expect(updatedIntake.deadSpace, isNull);
       });
 
       group('supply transitions', () {
