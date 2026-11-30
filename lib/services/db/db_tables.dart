@@ -42,6 +42,7 @@ const String createMedicationIntakesTable = '''
       placements TEXT NOT NULL,
       dosingBasis TEXT NOT NULL,
       injectionType TEXT,
+      deadSpaceChoice TEXT NOT NULL DEFAULT 'none',
       FOREIGN KEY (medicationSupplyItemId) REFERENCES supply_items(id) ON DELETE SET NULL,
       FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE SET NULL
     )

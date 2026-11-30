@@ -494,6 +494,31 @@ const String _medicationIntakesV24 = '''
     )
     ''';
 
+const String _medicationIntakesV25 = '''
+    CREATE TABLE medication_intakes(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      scheduledTime TEXT,
+      takenDateTime TEXT,
+      takenTimeZone TEXT,
+      takenDose TEXT NOT NULL,
+      wastedAmount TEXT,
+      deadSpace TEXT,
+      scheduleId INTEGER,
+      molecule TEXT NOT NULL,
+      administrationRoute TEXT NOT NULL,
+      ester TEXT,
+      medicationSupplyItemId INTEGER,
+      consumableSupplyItemIds TEXT NOT NULL,
+      notes TEXT,
+      placements TEXT NOT NULL,
+      dosingBasis TEXT NOT NULL,
+      injectionType TEXT,
+      deadSpaceChoice TEXT NOT NULL DEFAULT 'none',
+      FOREIGN KEY (medicationSupplyItemId) REFERENCES supply_items(id) ON DELETE SET NULL,
+      FOREIGN KEY (scheduleId) REFERENCES medication_schedules(id) ON DELETE SET NULL
+    )
+    ''';
+
 const Map<int, List<String>> _historicalSchemas = {
   4: [
     _supplyItemsV4,
@@ -618,6 +643,12 @@ const Map<int, List<String>> _historicalSchemas = {
   24: [
     _supplyItemsV24,
     _medicationIntakesV24,
+    _medicationSchedulesV21,
+    _bloodTestsV20,
+  ],
+  25: [
+    _supplyItemsV24,
+    _medicationIntakesV25,
     _medicationSchedulesV21,
     _bloodTestsV20,
   ],

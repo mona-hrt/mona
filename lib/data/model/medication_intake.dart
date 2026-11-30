@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/custom_mappers.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
@@ -37,6 +38,7 @@ class MedicationIntake with MedicationIntakeMappable {
   final Decimal takenDose;
   final Decimal? wastedAmount; // mL
   final Decimal? deadSpace; // μL
+  final DeadSpaceChoice deadSpaceChoice;
   final int? scheduleId;
   bool get isTaken => takenDateTime != null;
   @MappableField(hook: JsonStringHook())
@@ -58,6 +60,7 @@ class MedicationIntake with MedicationIntakeMappable {
     required this.takenDose,
     this.wastedAmount,
     this.deadSpace,
+    this.deadSpaceChoice = DeadSpaceChoice.none,
     this.takenDateTime,
     this.takenTimeZone,
     this.scheduleId,

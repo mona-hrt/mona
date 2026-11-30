@@ -14,6 +14,7 @@ import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/injection_params.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -162,6 +163,8 @@ class DemoData {
           subcutaneous ? scSites[i % 4] : (i.isEven ? _leftThigh : _rightThigh)
         ],
         deadSpace: subcutaneous ? Decimal.fromInt(10) : null,
+        deadSpaceChoice:
+            subcutaneous ? DeadSpaceChoice.custom : DeadSpaceChoice.none,
         wastedAmount: i == 20 ? Decimal.parse('0.05') : null,
         consumableSupplyItemIds: [
           _syringes.id,
@@ -564,6 +567,7 @@ class DemoData {
     List<Placement> placements = const [],
     List<int> consumableSupplyItemIds = const [],
     Decimal? deadSpace,
+    DeadSpaceChoice deadSpaceChoice = DeadSpaceChoice.none,
     Decimal? wastedAmount,
     String? notes,
   }) =>
@@ -582,6 +586,7 @@ class DemoData {
         placements: placements,
         consumableSupplyItemIds: consumableSupplyItemIds,
         deadSpace: deadSpace,
+        deadSpaceChoice: deadSpaceChoice,
         wastedAmount: wastedAmount,
         notes: notes,
       );
