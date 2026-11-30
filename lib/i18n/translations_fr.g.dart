@@ -465,6 +465,22 @@ class TranslationsFr extends Translations
   @override
   String get bandage => 'Pansements';
   @override
+  String get syringeType => 'Type de seringue';
+  @override
+  String get needleType => 'Type d\'aiguille';
+  @override
+  String get notSpecified => 'Non précisé';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Faible espace mort';
+  @override
+  String get syringeTypeFixedNeedle => 'Aiguille sertie';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Faible espace mort';
+  @override
   String get add => 'Ajouter';
   @override
   String get save => 'Enregistrer';
@@ -1094,6 +1110,14 @@ extension on TranslationsFr {
       'needle' => 'Aiguilles',
       'gloves' => 'Gants',
       'bandage' => 'Pansements',
+      'syringeType' => 'Type de seringue',
+      'needleType' => 'Type d\'aiguille',
+      'notSpecified' => 'Non précisé',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Faible espace mort',
+      'syringeTypeFixedNeedle' => 'Aiguille sertie',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Faible espace mort',
       'add' => 'Ajouter',
       'save' => 'Enregistrer',
       'cancel' => 'Annuler',

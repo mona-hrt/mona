@@ -454,6 +454,22 @@ class TranslationsEnGb extends Translations
   @override
   String get bandage => 'Bandages';
   @override
+  String get syringeType => 'Syringe type';
+  @override
+  String get needleType => 'Needle type';
+  @override
+  String get notSpecified => 'Not specified';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Low dead space';
+  @override
+  String get syringeTypeFixedNeedle => 'Fixed needle';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Low dead space';
+  @override
   String get add => 'Add';
   @override
   String get save => 'Save';
@@ -1048,6 +1064,14 @@ extension on TranslationsEnGb {
       'needle' => 'Needles',
       'gloves' => 'Gloves',
       'bandage' => 'Bandages',
+      'syringeType' => 'Syringe type',
+      'needleType' => 'Needle type',
+      'notSpecified' => 'Not specified',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Low dead space',
+      'syringeTypeFixedNeedle' => 'Fixed needle',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Low dead space',
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',

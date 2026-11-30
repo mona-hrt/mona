@@ -638,6 +638,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Bandages'
   String get bandage => 'Bandages';
 
+  /// en: 'Syringe type'
+  String get syringeType => 'Syringe type';
+
+  /// en: 'Needle type'
+  String get needleType => 'Needle type';
+
+  /// en: 'Not specified'
+  String get notSpecified => 'Not specified';
+
+  /// en: 'Standard'
+  String get syringeTypeStandard => 'Standard';
+
+  /// en: 'Low dead space'
+  String get syringeTypeLowDeadSpace => 'Low dead space';
+
+  /// en: 'Fixed needle'
+  String get syringeTypeFixedNeedle => 'Fixed needle';
+
+  /// en: 'Standard'
+  String get needleTypeStandard => 'Standard';
+
+  /// en: 'Low dead space'
+  String get needleTypeLowDeadSpace => 'Low dead space';
+
   /// en: 'Add'
   String get add => 'Add';
 
@@ -1353,6 +1377,14 @@ extension on Translations {
       'needle' => 'Needles',
       'gloves' => 'Gloves',
       'bandage' => 'Bandages',
+      'syringeType' => 'Syringe type',
+      'needleType' => 'Needle type',
+      'notSpecified' => 'Not specified',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Low dead space',
+      'syringeTypeFixedNeedle' => 'Fixed needle',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Low dead space',
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',
