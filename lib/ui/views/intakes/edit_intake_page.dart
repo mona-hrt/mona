@@ -266,7 +266,6 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormSpacer(),
             FormTextField(
               controller: _takenDoseController,
               label: t.takenAmount,
