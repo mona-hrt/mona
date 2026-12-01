@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/model/graph_calculator.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
@@ -19,13 +18,15 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
+import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/graph_calculator.dart';
+import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:mona/ui/views/levels/level_entry_spots.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_bar_chart_graph.dart';
 import 'package:mona/ui/views/levels/levels_page/baby_main_chart_graph.dart';
 import 'package:mona/ui/views/levels/main_graph_page/chart_page.dart';
 import 'package:mona/ui/widgets/main_page_wrapper.dart';
 import 'package:mona/ui/widgets/minute_ticker.dart';
-import 'package:mona/util/time_difference.dart';
 import 'package:provider/provider.dart';
 
 class LevelsPage extends StatelessWidget {
@@ -132,14 +133,20 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final intakeProvider = context.watch<MedicationIntakeProvider>();
-    final unit = context.watch<PreferencesService>().estradiolUnit;
-    final baseline = intakeProvider.getGraphLocalStart()!;
-    final intakes = intakeProvider.getIntakesForGraph(baseline);
-    final tNow = timeDifferenceInDays(clock.now(), baseline);
-    final lastWeekSpots = GraphCalculator()
-        .generateLevelsSpots(intakes, unit, tMin: tNow - 9, tMax: tNow + 5);
-    final nowLevel =
-        GraphCalculator().totalConcentrationAtTime(tNow, intakes, unit);
+    final bloodTestProvider = context.watch<BloodTestProvider>();
+    final preferencesProvider = context.watch<PreferencesService>();
+    final unit = preferencesProvider.estradiolUnit;
+    final doCalibration = preferencesProvider.calibrationEnabled;
+    final intakes = intakeProvider.intakes;
+    final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
+    final now = clock.now();
+    final factor = calculateFactor(bloodTests, intakes, doCalibration);
+    final lastWeekSpots = GraphCalculator().generateLevelsSpots(intakes, unit,
+        factor: factor,
+        tMin: now.subtract(const Duration(days: 9)),
+        tMax: now.add(const Duration(days: 5)));
+    final nowLevel = GraphCalculator()
+        .totalConcentrationAtTime(now, intakes, unit, factor: factor);
     final showPreview =
         lastWeekSpots.peakY >= 10; // value meaningless under 10 whatever unit
 
@@ -166,9 +173,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
           const SizedBox(height: 16),
           FractionallySizedBox(
             widthFactor: 0.75,
-            alignment: AlignmentDirectional.centerStart,
+            alignment: Alignment.centerLeft,
             child: Align(
-              alignment: AlignmentDirectional.centerEnd,
+              alignment: Alignment.centerRight,
               child: Text.rich(
                 TextSpan(
                   text: nowLevel.toStringAsFixed(0),
@@ -189,7 +196,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
           SizedBox(
             height: 160,
             child: BabyMainChartGraph(
-                spots: lastWeekSpots, nowX: tNow, nowY: nowLevel),
+                spots: lastWeekSpots, nowX: chartX(now), nowY: nowLevel),
           ),
         ] else
           const SizedBox(height: 16),

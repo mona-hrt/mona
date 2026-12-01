@@ -9,8 +9,8 @@ import 'dart:math' as math;
 import 'package:clock/clock.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:mona/data/model/graph_calculator.dart';
+import 'package:intl/intl.dart' hide TextDirection;
+import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -19,8 +19,9 @@ import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/views/levels/chart_mirror.dart';
-import 'package:mona/util/time_difference.dart';
+import 'package:mona/ui/views/levels/chart_time_axis.dart';
+import 'package:mona/ui/views/levels/graph_calculator.dart';
+import 'package:mona/ui/views/levels/level_calibration.dart';
 import 'package:provider/provider.dart';
 
 class _ChartConstants {
@@ -30,7 +31,7 @@ class _ChartConstants {
   static const double titleFontSize = 14;
   static const double axesPadding = 8.0;
   static const double bottomReservedSize = 40;
-  static const double yAxisReservedSize = 30;
+  static const double leftReservedSize = 30;
   static const double lineBarWidth = 3;
   static const double tooltipPadding = 6;
   static const double tooltipRadius = 8;
@@ -59,6 +60,7 @@ class _MainGraphState extends State<MainGraph> {
   Widget build(BuildContext context) {
     final medicationIntakeProvider = context.watch<MedicationIntakeProvider>();
     final preferencesProvider = context.watch<PreferencesService>();
+    final doCalibration = preferencesProvider.calibrationEnabled;
     final bloodTestProvider = context.watch<BloodTestProvider>();
     final theme = Theme.of(context);
     final unit = preferencesProvider.estradiolUnit;
@@ -67,34 +69,32 @@ class _MainGraphState extends State<MainGraph> {
       return SizedBox.shrink();
     }
 
-    final DateTime baseline = medicationIntakeProvider.getGraphLocalStart()!;
-    final double tNow = timeDifferenceInDays(clock.now(), baseline);
-    final double tMin = timeDifferenceInDays(widget.startDate, baseline);
-    final double tMax = timeDifferenceInDays(widget.endDate, baseline);
-    final mirror = ChartMirror.of(context);
-    final (minX, maxX) = mirror.mirroredRange(tMin, tMax);
+    final DateTime now = clock.now();
+    final double tNow = chartX(now);
+    final double tMin = chartX(widget.startDate);
+    final double tMax = chartX(widget.endDate);
 
-    List<GraphIntake> intakes =
-        medicationIntakeProvider.getIntakesForGraph(baseline);
-    List<GraphBloodTest> bloodTests =
-        bloodTestProvider.getBloodTestsForGraph(baseline, unit);
-
+    final intakes = medicationIntakeProvider.intakes;
+    List<BloodTest> bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
+    final factor = calculateFactor(bloodTests, intakes, doCalibration);
     final List<FlSpot> spots = GraphCalculator().generateLevelsSpots(
       intakes,
       unit,
-      tMin: tMin,
-      tMax: tMax,
+      factor: factor,
+      tMin: widget.startDate,
+      tMax: widget.endDate,
     );
     final List<FlSpot> bloodSpots = GraphCalculator().generateBloodSpots(
       bloodTests,
-      tMin: tMin,
-      tMax: tMax,
+      unit,
+      tMin: widget.startDate,
+      tMax: widget.endDate,
     );
     FlSpot? todaySpot;
 
     if (tNow >= tMin && tNow <= tMax) {
-      final todayConcentration =
-          GraphCalculator().totalConcentrationAtTime(tNow, intakes, unit);
+      final todayConcentration = GraphCalculator()
+          .totalConcentrationAtTime(now, intakes, unit, factor: factor);
       todaySpot = FlSpot(tNow, todayConcentration);
     }
 
@@ -113,10 +113,11 @@ class _MainGraphState extends State<MainGraph> {
     _lastMinY = minY;
 
     return Row(
+      textDirection: TextDirection.ltr,
       children: [
         Padding(
-          padding: const EdgeInsetsDirectional.only(
-              end: _ChartConstants.axesPadding, start: 2),
+          padding: const EdgeInsets.only(
+              right: _ChartConstants.axesPadding, left: 2),
           child: RotatedBox(
             quarterTurns: -1,
             child: Text('${t.concentration} (${unit.localizedName})',
@@ -126,12 +127,12 @@ class _MainGraphState extends State<MainGraph> {
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsetsDirectional.only(
-                end: borderPadding, top: 8.0, bottom: 8.0),
+            padding: const EdgeInsets.only(
+                right: borderPadding, top: 8.0, bottom: 8.0),
             child: LineChart(
               LineChartData(
-                minX: minX,
-                maxX: maxX,
+                minX: tMin,
+                maxX: tMax,
                 minY: minY,
                 maxY: maxY,
                 clipData: const FlClipData.all(),
@@ -148,19 +149,19 @@ class _MainGraphState extends State<MainGraph> {
                     dashArray: const [8, 4],
                   ),
                 ),
-                titlesData: _buildTitlesData(context, baseline, mirror),
+                titlesData: _buildTitlesData(context),
                 borderData: FlBorderData(
                   show: true,
                   border: Border.all(color: theme.colorScheme.outlineVariant),
                 ),
                 lineBarsData: [
-                  _buildLineBarData(mirror.mirroredSpots(spots), theme),
-                  _buildBloodTestData(mirror.mirroredSpots(bloodSpots), theme),
+                  _buildLineBarData(spots, theme),
+                  _buildBloodTestData(bloodSpots, theme),
                 ],
-                lineTouchData: _buildLineTouchData(
-                    context, theme, baseline, unit, mirror, bloodTests),
+                lineTouchData:
+                    _buildLineTouchData(context, theme, unit, bloodTests),
                 extraLinesData: _buildTodayVerticalLine(
-                    theme, todaySpot, tNow, unit, mirror),
+                    theme, todaySpot, tNow, unit, Directionality.of(context)),
               ),
               duration:
                   widget.isPanning && !preferencesProvider.slimeModeEnabled
@@ -174,7 +175,7 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   ExtraLinesData? _buildTodayVerticalLine(ThemeData theme, FlSpot? todaySpot,
-      double daysSinceStart, EstradiolUnit unit, ChartMirror mirror) {
+      double nowX, EstradiolUnit unit, TextDirection textDirection) {
     if (todaySpot == null) return null;
 
     final nowLabel =
@@ -183,16 +184,15 @@ class _MainGraphState extends State<MainGraph> {
     return ExtraLinesData(
       verticalLines: [
         VerticalLine(
-          x: mirror.mirrored(daysSinceStart),
+          x: nowX,
           color: theme.colorScheme.tertiary,
           strokeWidth: 2,
           dashArray: [6, 4],
           label: VerticalLineLabel(
             show: true,
-            alignment:
-                mirror.enabled ? Alignment.bottomLeft : Alignment.bottomRight,
-            labelResolver: (_) =>
-                mirror.enabled ? '\u2067$nowLabel\u2069' : nowLabel,
+            labelResolver: (_) => textDirection == TextDirection.rtl
+                ? '\u2067$nowLabel\u2069'
+                : nowLabel,
             style: TextStyle(fontSize: 11, color: theme.colorScheme.tertiary),
           ),
         )
@@ -226,13 +226,8 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  LineTouchData _buildLineTouchData(
-      BuildContext context,
-      ThemeData theme,
-      DateTime tMin,
-      EstradiolUnit unit,
-      ChartMirror mirror,
-      List<GraphBloodTest> bloodTests) {
+  LineTouchData _buildLineTouchData(BuildContext context, ThemeData theme,
+      EstradiolUnit unit, List<BloodTest> bloodTests) {
     return LineTouchData(
       getTouchedSpotIndicator: (barData, spotIndexes) {
         return spotIndexes.map((index) {
@@ -258,12 +253,11 @@ class _MainGraphState extends State<MainGraph> {
             String text;
             if (spot.barIndex == 0) {
               text =
-                  '${t.chartLevelTooltip(date: _getDateLabel(mirror.mirrored(spot.x), tMin, context), level: spot.y.toStringAsFixed(1))} ${unit.localizedName}';
+                  '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(1))} ${unit.localizedName}';
             } else {
-              final comparison =
-                  bloodTests.comparisonAt(mirror.mirrored(spot.x));
+              final comparison = bloodTests.comparisonAt(spot.x);
               text =
-                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(mirror.mirrored(spot.x), tMin, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(1)}')} ${unit.localizedName}';
+                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(1)}')} ${unit.localizedName}';
             }
             return LineTooltipItem(
               text,
@@ -278,20 +272,7 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  FlTitlesData _buildTitlesData(
-      BuildContext context, DateTime tMin, ChartMirror mirror) {
-    const noTitles = AxisTitles(sideTitles: SideTitles(showTitles: false));
-    final yTitles = AxisTitles(
-      sideTitles: SideTitles(
-        showTitles: true,
-        reservedSize: _ChartConstants.yAxisReservedSize,
-        getTitlesWidget: (value, meta) {
-          return Text(value.toStringAsFixed(0),
-              style: const TextStyle(fontSize: _ChartConstants.labelFontSize));
-        },
-      ),
-    );
-
+  FlTitlesData _buildTitlesData(BuildContext context) {
     return FlTitlesData(
       show: true,
       bottomTitles: AxisTitles(
@@ -303,9 +284,9 @@ class _MainGraphState extends State<MainGraph> {
               meta: meta,
               space: _ChartConstants.axesPadding,
               child: Transform.rotate(
-                angle: mirror.enabled ? math.pi / 4 : -math.pi / 4,
+                angle: -math.pi / 4,
                 child: Text(
-                  _getDateLabel(mirror.mirrored(value), tMin, context),
+                  _getDateLabel(value, context),
                   style: const TextStyle(
                     fontSize: _ChartConstants.labelFontSize,
                   ),
@@ -315,17 +296,24 @@ class _MainGraphState extends State<MainGraph> {
           },
         ),
       ),
-      leftTitles: mirror.enabled ? noTitles : yTitles,
-      topTitles: noTitles,
-      rightTitles: mirror.enabled ? yTitles : noTitles,
+      leftTitles: AxisTitles(
+        sideTitles: SideTitles(
+          showTitles: true,
+          reservedSize: _ChartConstants.leftReservedSize,
+          getTitlesWidget: (value, meta) {
+            return Text(value.toStringAsFixed(0),
+                style:
+                    const TextStyle(fontSize: _ChartConstants.labelFontSize));
+          },
+        ),
+      ),
+      topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+      rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
     );
   }
 
-  String _getDateLabel(double value, DateTime tMin, BuildContext context) {
-    final date = tMin
-        .add(Duration(
-            microseconds: (value * Duration.microsecondsPerDay).round()))
-        .toLocal();
+  String _getDateLabel(double value, BuildContext context) {
+    final date = chartDate(value).toLocal();
     return DateFormat.Md(context.intlLanguageTag).format(date);
   }
 }

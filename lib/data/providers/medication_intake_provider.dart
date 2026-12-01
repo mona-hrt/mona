@@ -5,12 +5,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/model/graph_calculator.dart';
 import 'package:mona/data/model/medication_intake.dart';
-import 'package:mona/data/model/molecule.dart';
 import 'package:mona/services/repository.dart';
-import 'package:mona/util/time_difference.dart';
 
 class MedicationIntakeProvider extends ChangeNotifier {
   List<MedicationIntake> _intakes = [];
@@ -39,12 +37,8 @@ class MedicationIntakeProvider extends ChangeNotifier {
   List<MedicationIntake> get notTakenIntakes =>
       _intakes.where((intake) => !intake.isTaken).toList();
 
-  List<MedicationIntake> get plottableIntakes => takenIntakes
-      .where((intake) =>
-          intake.molecule == KnownMolecules.estradiol &&
-          intake.administrationRoute == AdministrationRoute.injection &&
-          intake.ester != null)
-      .toList();
+  List<MedicationIntake> get plottableIntakes =>
+      _intakes.where(isSimulated).toList();
 
   Future<void> _init() async {
     _intakes = await repository.getAll();
@@ -87,34 +81,6 @@ class MedicationIntakeProvider extends ChangeNotifier {
   Future<void> updateIntake(MedicationIntake intake) async {
     await repository.update(intake, intake.id);
     await fetchIntakes();
-  }
-
-  List<GraphIntake> getIntakesForGraph(DateTime tMin) {
-    if (plottableIntakes.isEmpty) return [];
-
-    return plottableIntakes
-        .map((intake) => GraphIntake(
-              dose: intake.takenDose.toDouble(),
-              ester: intake.ester!,
-              time: timeDifferenceInDays(intake.takenDateTime!, tMin),
-            ))
-        .toList();
-  }
-
-  DateTime? getFirstGraphIntakeInstant() {
-    if (plottableIntakes.isEmpty) return null;
-
-    return plottableIntakes
-        .reduce((a, b) => a.takenDateTime!.isBefore(b.takenDateTime!) ? a : b)
-        .takenDateTime;
-  }
-
-  DateTime? getGraphLocalStart() {
-    final firstInstant = getFirstGraphIntakeInstant();
-    if (firstInstant == null) return null;
-
-    final local = firstInstant.toLocal();
-    return DateTime(local.year, local.month, local.day);
   }
 
   Date? getLastIntakeLocalDateFromList(List<MedicationIntake> intakes) {
