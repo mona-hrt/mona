@@ -39,9 +39,10 @@ class WastedAmountTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TappableListTile(
+      leading: _isEmpty ? Icon(Symbols.add_rounded) : null,
       title: _isEmpty ? t.addWastedAmount : t.wastedAmount,
       subtitle: _isEmpty ? null : '$value ${t.milliliters}',
-      trailing: Icon(_isEmpty ? Symbols.add_rounded : Symbols.edit_rounded),
+      trailing: _isEmpty ? null : Icon(Symbols.edit_rounded),
       onTap: () => _openDialog(context),
     );
   }

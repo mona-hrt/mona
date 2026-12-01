@@ -138,10 +138,10 @@ class DeadSpacePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return TappableListTile(
       key: const ValueKey('deadSpacePicker'),
+      leading: _isEmpty ? Icon(Symbols.add_rounded) : null,
       title: _isEmpty ? t.addDeadSpace : t.deadSpace,
       subtitle: _isEmpty ? null : _subtitle,
-      trailing:
-          Icon(_isEmpty ? Symbols.add_rounded : _iconOf(selection.choice)),
+      trailing: _isEmpty ? null : Icon(_iconOf(selection.choice)),
       onTap: () => _openChoiceSheet(context),
     );
   }
