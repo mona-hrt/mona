@@ -356,6 +356,8 @@ class TranslationsSv extends Translations
   @override
   String get intakeRecorded => 'Intag registrerat';
   @override
+  String get deadSpace => 'Dödutrymme';
+  @override
   String get notes => 'Anteckningar';
   @override
   String get microliters => 'μL';
@@ -894,6 +896,7 @@ extension on TranslationsSv {
           'Ta ${scheduleName}',
       'takeIntake' => 'Ta intag',
       'intakeRecorded' => 'Intag registrerat',
+      'deadSpace' => 'Dödutrymme',
       'notes' => 'Anteckningar',
       'microliters' => 'μL',
       'milliliters' => 'mL',

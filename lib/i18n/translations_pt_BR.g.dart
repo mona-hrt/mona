@@ -264,6 +264,8 @@ class TranslationsPtBr extends TranslationsPt
   @override
   String get intakeRecorded => 'Dose registrada';
   @override
+  String get deadSpace => 'Espaço morto';
+  @override
   String get notes => 'Notas';
   @override
   String get microliters => 'μL';
@@ -963,6 +965,7 @@ extension on TranslationsPtBr {
           'Tomar ${scheduleName}',
       'takeIntake' => 'Registrar dose',
       'intakeRecorded' => 'Dose registrada',
+      'deadSpace' => 'Espaço morto',
       'notes' => 'Notas',
       'microliters' => 'μL',
       'milliliters' => 'mL',

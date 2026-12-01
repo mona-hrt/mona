@@ -107,6 +107,7 @@
   "takeMedication": "Tomar {{scheduleName}}",
   "takeIntake": "Registrar dose",
   "intakeRecorded": "Dose registrada",
+  "deadSpace": "Espaço morto",
   "notes": "Notas",
   "microliters": "μL",
   "milliliters": "mL",

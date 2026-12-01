@@ -113,6 +113,7 @@
   "takeMedication": "Tomar {{scheduleName}}",
   "takeIntake": "Rexistrar toma",
   "intakeRecorded": "Toma rexistrada",
+  "deadSpace": "Espazo morto",
   "notes": "Notas",
   "microliters": "μL",
   "milliliters": "mL",

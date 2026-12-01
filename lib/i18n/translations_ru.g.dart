@@ -262,6 +262,8 @@ class TranslationsRu extends Translations
   @override
   String get intakeRecorded => 'Приём записан';
   @override
+  String get deadSpace => 'Мёртвое (пустое) пространство';
+  @override
   String get notes => 'Заметки';
   @override
   String get microliters => 'мкл';
@@ -972,6 +974,7 @@ extension on TranslationsRu {
           'Принять ${scheduleName}',
       'takeIntake' => 'Записать приём',
       'intakeRecorded' => 'Приём записан',
+      'deadSpace' => 'Мёртвое (пустое) пространство',
       'notes' => 'Заметки',
       'microliters' => 'мкл',
       'milliliters' => 'мл',

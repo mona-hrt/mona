@@ -297,6 +297,7 @@
   "bloodTestDateLabel": "تاریخ آزمایش خون",
   "chartBloodTestLevelTooltip": "{{date}}: {{level}}",
   "chartLevelTooltip": "{{date}}: {{level}}",
+  "deadSpace": "حجم فضای مرده",
   "notes": "یادداشت‌‌ها",
   "intakeRecorded": "مصرف دارو ثبت شد",
   "addApplicationSite": "افزودن محل استعمال دارو",

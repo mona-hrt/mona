@@ -161,6 +161,7 @@
   "takeMedication": "Ta {{scheduleName}}",
   "takeIntake": "Ta intag",
   "intakeRecorded": "Intag registrerat",
+  "deadSpace": "Dödutrymme",
   "notes": "Anteckningar",
   "microliters": "μL",
   "milliliters": "mL",

@@ -262,6 +262,8 @@ class TranslationsUk extends Translations
   @override
   String get intakeRecorded => 'Прийом записано';
   @override
+  String get deadSpace => 'Мертва зона';
+  @override
   String get notes => 'Примітки';
   @override
   String get microliters => 'μL';
@@ -888,6 +890,7 @@ extension on TranslationsUk {
           'Прийняти ${scheduleName}',
       'takeIntake' => 'Прийняти препарат',
       'intakeRecorded' => 'Прийом записано',
+      'deadSpace' => 'Мертва зона',
       'notes' => 'Примітки',
       'microliters' => 'μL',
       'milliliters' => 'mL',

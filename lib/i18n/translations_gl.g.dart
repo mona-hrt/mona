@@ -284,6 +284,8 @@ class TranslationsGl extends Translations
   @override
   String get intakeRecorded => 'Toma rexistrada';
   @override
+  String get deadSpace => 'Espazo morto';
+  @override
   String get notes => 'Notas';
   @override
   String get microliters => 'μL';
@@ -596,6 +598,7 @@ extension on TranslationsGl {
           'Tomar ${scheduleName}',
       'takeIntake' => 'Rexistrar toma',
       'intakeRecorded' => 'Toma rexistrada',
+      'deadSpace' => 'Espazo morto',
       'notes' => 'Notas',
       'microliters' => 'μL',
       'milliliters' => 'mL',

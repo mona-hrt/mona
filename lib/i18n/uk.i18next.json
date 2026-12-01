@@ -107,6 +107,7 @@
   "takeMedication": "Прийняти {{scheduleName}}",
   "takeIntake": "Прийняти препарат",
   "intakeRecorded": "Прийом записано",
+  "deadSpace": "Мертва зона",
   "notes": "Примітки",
   "microliters": "μL",
   "milliliters": "mL",

@@ -334,6 +334,8 @@ class TranslationsHi extends Translations
   @override
   String get intakeRecorded => 'दर्ज करना';
   @override
+  String get deadSpace => 'मृत अंतरिक्ष';
+  @override
   String get notes => 'नोट';
   @override
   String get microliters => 'μL';
@@ -948,6 +950,7 @@ extension on TranslationsHi {
       'takeMedication' => ({required Object scheduleName}) => '${scheduleName}',
       'takeIntake' => 'सेवन करें',
       'intakeRecorded' => 'दर्ज करना',
+      'deadSpace' => 'मृत अंतरिक्ष',
       'notes' => 'नोट',
       'microliters' => 'μL',
       'milliliters' => 'एमएल',

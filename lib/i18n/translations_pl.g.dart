@@ -317,6 +317,8 @@ class TranslationsPl extends Translations
   @override
   String get intakeRecorded => 'Przyjęcie odnotowane';
   @override
+  String get deadSpace => 'Martwa przestrzeń';
+  @override
   String get notes => 'Notatki';
   @override
   String get microliters => 'μL';
@@ -920,6 +922,7 @@ extension on TranslationsPl {
           'Przyjmij ${scheduleName}',
       'takeIntake' => 'Odnotuj przyjęcie',
       'intakeRecorded' => 'Przyjęcie odnotowane',
+      'deadSpace' => 'Martwa przestrzeń',
       'notes' => 'Notatki',
       'microliters' => 'μL',
       'milliliters' => 'mL',
