@@ -173,7 +173,7 @@
   "intakeRecorded": "Prise enregistrée",
   "deadSpace": "Espace mort",
   "addDeadSpace": "Ajouter un espace mort",
-  "deadSpaceDeduced": "Auto",
+  "deadSpaceAuto": "Auto",
   "deadSpaceDeducedFromItems": "Déduit du matériel",
   "deadSpaceStandard": "Standard",
   "deadSpaceLowDeadSpaceSyringe": "Seringue à faible espace mort",

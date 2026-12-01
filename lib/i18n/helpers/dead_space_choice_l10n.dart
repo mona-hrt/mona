@@ -7,7 +7,7 @@ import 'package:mona/i18n/translations.g.dart';
 
 extension DeadSpaceChoiceL10n on DeadSpaceChoice {
   String get localizedName => switch (this) {
-        DeadSpaceChoice.deduced => t.deadSpaceDeduced,
+        DeadSpaceChoice.deduced => t.deadSpaceAuto,
         DeadSpaceChoice.none => t.none,
         DeadSpaceChoice.standard => t.deadSpaceStandard,
         DeadSpaceChoice.lowDeadSpaceSyringe => t.deadSpaceLowDeadSpaceSyringe,

@@ -505,7 +505,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get addDeadSpace => 'Add dead space';
 
   /// en: 'Auto'
-  String get deadSpaceDeduced => 'Auto';
+  String get deadSpaceAuto => 'Auto';
 
   /// en: 'Deduced from items'
   String get deadSpaceDeducedFromItems => 'Deduced from items';
@@ -1366,7 +1366,7 @@ extension on Translations {
       'intakeRecorded' => 'Intake recorded',
       'deadSpace' => 'Dead space',
       'addDeadSpace' => 'Add dead space',
-      'deadSpaceDeduced' => 'Auto',
+      'deadSpaceAuto' => 'Auto',
       'deadSpaceDeducedFromItems' => 'Deduced from items',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
