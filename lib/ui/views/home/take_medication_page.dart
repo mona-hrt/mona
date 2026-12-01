@@ -74,9 +74,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   bool get _isFormValid => _takenDoseError == null;
 
-  Decimal? get _deadSpaceFromConsumables =>
-      MedicationIntakeManager.deadSpaceFromConsumables(_selectedConsumables);
-
   void _takeIntake(
     MedicationIntakeProvider medicationIntakeProvider,
     SupplyItemProvider supplyItemProvider,
@@ -161,7 +158,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     setState(() {
       _selectedConsumables = consumables;
       _deadSpaceSelection =
-          _deadSpaceSelection.withDeducedValue(_deadSpaceFromConsumables);
+          _deadSpaceSelection.updateWithConsumables(consumables);
     });
   }
 
@@ -225,10 +222,10 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               manager.suggestConsumableItems(schedule: widget.schedule);
           if (manager.suggestDeadSpaceChoice(scheduleId: widget.schedule.id)
               case (:final choice, :final deadSpace)) {
-            _deadSpaceSelection = _deadSpaceSelection.pick(
+            _deadSpaceSelection = DeadSpaceSelection.pick(
               choice,
-              deducedValue: _deadSpaceFromConsumables,
-              customValue: choice == DeadSpaceChoice.custom ? deadSpace : null,
+              consumables: _selectedConsumables,
+              customValue: deadSpace,
             );
           }
           _hasInitializedSupplyItem = true;
@@ -324,7 +321,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 children: [
                   DeadSpacePicker(
                     selection: _deadSpaceSelection,
-                    deducedValue: _deadSpaceFromConsumables,
+                    consumables: _selectedConsumables,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(

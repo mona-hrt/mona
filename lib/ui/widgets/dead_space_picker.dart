@@ -5,6 +5,8 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/i18n/helpers/dead_space_choice_l10n.dart';
@@ -32,7 +34,8 @@ class DeadSpaceSelection {
           _ => choice.presetValue,
         };
 
-  DeadSpaceSelection withConsumables(List<ConsumableSupplyItem> consumables) =>
+  DeadSpaceSelection updateWithConsumables(
+          List<ConsumableSupplyItem> consumables) =>
       choice == DeadSpaceChoice.deduced
           ? DeadSpaceSelection.pick(choice, consumables: consumables)
           : this;
@@ -95,7 +98,7 @@ class DeadSpacePicker extends StatelessWidget {
     if (selected == null || !context.mounted) return;
 
     if (selected != DeadSpaceChoice.custom) {
-      onChanged(selection.pick(selected, deducedValue: deducedValue));
+      onChanged(DeadSpaceSelection.pick(selected, consumables: consumables));
       return;
     }
 
@@ -104,12 +107,13 @@ class DeadSpacePicker extends StatelessWidget {
       builder: (_) => NumberInputDialog(
         title: t.enterDeadSpace,
         suffix: t.microliters,
-        initialValue: selection.customValue,
+        initialValue: selection.value,
         validator: MedicationIntake.validateDeadSpace,
       ),
     );
     if (value != null) {
-      onChanged(selection.pick(DeadSpaceChoice.custom, customValue: value));
+      onChanged(
+          DeadSpaceSelection.pick(DeadSpaceChoice.custom, customValue: value));
     }
   }
 

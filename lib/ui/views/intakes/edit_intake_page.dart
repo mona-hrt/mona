@@ -12,7 +12,6 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
-import 'package:mona/data/model/dead_space_choice.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -67,9 +66,6 @@ class _EditIntakePageState extends State<EditIntakePage> {
       MedicationIntake.validateDose(_takenDoseController.text);
 
   bool get _isFormValid => _takenDoseError == null;
-
-  Decimal? get _deadSpaceFromConsumables =>
-      MedicationIntakeManager.deadSpaceFromConsumables(_selectedConsumables);
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
@@ -171,7 +167,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
     setState(() {
       _selectedConsumables = consumables;
-      _deadSpace = _deadSpace.withDeducedValue(_deadSpaceFromConsumables);
+      _deadSpace = _deadSpace.updateWithConsumables(consumables);
     });
   }
 
@@ -193,13 +189,9 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _takenDate = widget.intake.takenDateTime?.toLocal() ?? clock.now();
     _takenDose = widget.intake.takenDose;
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
-    final deadSpaceChoice = widget.intake.deadSpaceChoice;
     _deadSpace = DeadSpaceSelection(
-      choice: deadSpaceChoice,
+      choice: widget.intake.deadSpaceChoice,
       value: widget.intake.deadSpace,
-      customValue: deadSpaceChoice == DeadSpaceChoice.custom
-          ? widget.intake.deadSpace
-          : null,
     );
     _injectionType = widget.intake.injectionType;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
@@ -329,7 +321,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 children: [
                   DeadSpacePicker(
                     selection: _deadSpace,
-                    deducedValue: _deadSpaceFromConsumables,
+                    consumables: _selectedConsumables,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(
