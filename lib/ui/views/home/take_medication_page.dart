@@ -63,8 +63,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   SupplyItem? _selectedSupplyItem;
   List<ConsumableSupplyItem> _selectedConsumables = [];
   bool _hasInitializedSupplyItem = false;
-  DeadSpaceChoice? _pickedDeadSpaceChoice;
-  Decimal? _customDeadSpace;
+  DeadSpaceSelection _deadSpaceSelection = const DeadSpaceSelection();
   late TextEditingController _notesController;
   bool _isTaken = false;
   InjectionType? _injectionType;
@@ -77,18 +76,6 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
 
   Decimal? get _deadSpaceFromConsumables =>
       MedicationIntakeManager.deadSpaceFromConsumables(_selectedConsumables);
-
-  DeadSpaceChoice get _deadSpaceChoice =>
-      _pickedDeadSpaceChoice ??
-      (_deadSpaceFromConsumables != null
-          ? DeadSpaceChoice.deduced
-          : DeadSpaceChoice.none);
-
-  Decimal? get _deadSpace => DeadSpacePicker.valueOf(
-        _deadSpaceChoice,
-        consumableValue: _deadSpaceFromConsumables,
-        customValue: _customDeadSpace,
-      );
 
   void _takeIntake(
     MedicationIntakeProvider medicationIntakeProvider,
@@ -114,8 +101,9 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       consumableItems: _selectedConsumables,
       schedule: widget.schedule,
       placements: _selectedPlacements,
-      deadSpace: isInjection ? _deadSpace : null,
-      deadSpaceChoice: isInjection ? _deadSpaceChoice : DeadSpaceChoice.none,
+      deadSpace: isInjection ? _deadSpaceSelection.value : null,
+      deadSpaceChoice:
+          isInjection ? _deadSpaceSelection.choice : DeadSpaceChoice.none,
       notes: notes,
       wastedAmount: _wastedAmount,
       injectionType: _injectionType,
@@ -163,10 +151,17 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     });
   }
 
-  void _onDeadSpaceChanged(DeadSpaceChoice choice, Decimal? customValue) {
+  void _onDeadSpaceChanged(DeadSpaceSelection deadSpaceSelection) {
     setState(() {
-      _pickedDeadSpaceChoice = choice;
-      _customDeadSpace = customValue;
+      _deadSpaceSelection = deadSpaceSelection;
+    });
+  }
+
+  void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
+    setState(() {
+      _selectedConsumables = consumables;
+      _deadSpaceSelection =
+          _deadSpaceSelection.withDeducedValue(_deadSpaceFromConsumables);
     });
   }
 
@@ -230,8 +225,11 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               manager.suggestConsumableItems(schedule: widget.schedule);
           if (manager.suggestDeadSpaceChoice(scheduleId: widget.schedule.id)
               case (:final choice, :final deadSpace)) {
-            _pickedDeadSpaceChoice = choice;
-            if (choice == DeadSpaceChoice.custom) _customDeadSpace = deadSpace;
+            _deadSpaceSelection = _deadSpaceSelection.pick(
+              choice,
+              deducedValue: _deadSpaceFromConsumables,
+              customValue: choice == DeadSpaceChoice.custom ? deadSpace : null,
+            );
           }
           _hasInitializedSupplyItem = true;
         }
@@ -311,14 +309,12 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               consumableOptions: supplyItemProvider.consumableItems,
               onRemoveMedication: () =>
                   setState(() => _selectedSupplyItem = null),
-              onRemoveConsumableAt: (index) => setState(() {
-                final list = [..._selectedConsumables]..removeAt(index);
-                _selectedConsumables = list;
-              }),
+              onRemoveConsumableAt: (index) => _onConsumablesChanged(
+                  [..._selectedConsumables]..removeAt(index)),
               onAddMedication: (item) =>
                   setState(() => _selectedSupplyItem = item),
-              onAddConsumable: (consumable) => setState(() =>
-                  _selectedConsumables = [..._selectedConsumables, consumable]),
+              onAddConsumable: (consumable) =>
+                  _onConsumablesChanged([..._selectedConsumables, consumable]),
             ),
             FormSpacer(),
             if (isInjection) ...[
@@ -327,10 +323,8 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
                   DeadSpacePicker(
-                    choice: _deadSpaceChoice,
-                    value: _deadSpace,
+                    selection: _deadSpaceSelection,
                     deducedValue: _deadSpaceFromConsumables,
-                    customValue: _customDeadSpace,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(

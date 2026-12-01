@@ -12,46 +12,60 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/number_input_dialog.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
-class DeadSpacePicker extends StatelessWidget {
+class DeadSpaceSelection {
   final DeadSpaceChoice choice;
-  final Decimal? value;
-  final Decimal? deducedValue;
-  final Decimal? customValue;
-  final void Function(DeadSpaceChoice choice, Decimal? customValue) onChanged;
+  final Decimal? value; // μL
+
+  const DeadSpaceSelection({
+    this.choice = DeadSpaceChoice.none,
+    this.value,
+  });
+
+  DeadSpaceSelection.pick(
+    this.choice, {
+    List<ConsumableSupplyItem> consumables = const [],
+    Decimal? customValue,
+  }) : value = switch (choice) {
+          DeadSpaceChoice.deduced =>
+            MedicationIntakeManager.deadSpaceFromConsumables(consumables),
+          DeadSpaceChoice.custom => customValue,
+          _ => choice.presetValue,
+        };
+
+  DeadSpaceSelection withConsumables(List<ConsumableSupplyItem> consumables) =>
+      choice == DeadSpaceChoice.deduced
+          ? DeadSpaceSelection.pick(choice, consumables: consumables)
+          : this;
+}
+
+class DeadSpacePicker extends StatelessWidget {
+  final DeadSpaceSelection selection;
+  final List<ConsumableSupplyItem> consumables;
+  final ValueChanged<DeadSpaceSelection> onChanged;
 
   const DeadSpacePicker({
     super.key,
-    required this.choice,
-    required this.value,
-    required this.deducedValue,
-    required this.customValue,
+    required this.selection,
+    required this.consumables,
     required this.onChanged,
   });
 
-  static Decimal? valueOf(
-    DeadSpaceChoice choice, {
-    required Decimal? consumableValue,
-    required Decimal? customValue,
-  }) =>
-      switch (choice) {
-        DeadSpaceChoice.deduced => consumableValue,
-        DeadSpaceChoice.custom => customValue,
-        _ => choice.presetValue,
-      };
+  Decimal? get _deducedValue =>
+      MedicationIntakeManager.deadSpaceFromConsumables(consumables);
 
   String _withUnit(Decimal value) => '$value ${t.microliters}';
 
   String _optionSubtitle(DeadSpaceChoice option) => switch (option) {
-        DeadSpaceChoice.deduced => _withUnit(deducedValue!),
+        DeadSpaceChoice.deduced => _withUnit(_deducedValue!),
         DeadSpaceChoice.none => _withUnit(Decimal.zero),
         DeadSpaceChoice.custom => t.enterDeadSpace,
         _ => _withUnit(option.presetValue!),
       };
 
-  String get _subtitle => switch (value) {
-        final value? when choice != DeadSpaceChoice.none =>
-          '${choice.localizedName} • ${_withUnit(value)}',
-        _ => choice.localizedName,
+  String get _subtitle => switch (selection.value) {
+        final value? when selection.choice != DeadSpaceChoice.none =>
+          '${selection.choice.localizedName} • ${_withUnit(value)}',
+        _ => selection.choice.localizedName,
       };
 
   Future<void> _openChoiceSheet(BuildContext context) async {
@@ -64,11 +78,11 @@ class DeadSpacePicker extends StatelessWidget {
           shrinkWrap: true,
           children: [
             for (final option in DeadSpaceChoice.values)
-              if (option != DeadSpaceChoice.deduced || deducedValue != null)
+              if (option != DeadSpaceChoice.deduced || _deducedValue != null)
                 ListTile(
                   title: Text(option.localizedName),
                   subtitle: Text(_optionSubtitle(option)),
-                  trailing: option == choice
+                  trailing: option == selection.choice
                       ? const Icon(Symbols.check_rounded)
                       : null,
                   onTap: () => Navigator.of(sheetContext).pop(option),
@@ -81,7 +95,7 @@ class DeadSpacePicker extends StatelessWidget {
     if (selected == null || !context.mounted) return;
 
     if (selected != DeadSpaceChoice.custom) {
-      onChanged(selected, customValue);
+      onChanged(selection.pick(selected, deducedValue: deducedValue));
       return;
     }
 
@@ -90,11 +104,13 @@ class DeadSpacePicker extends StatelessWidget {
       builder: (_) => NumberInputDialog(
         title: t.enterDeadSpace,
         suffix: t.microliters,
-        initialValue: customValue,
+        initialValue: selection.customValue,
         validator: MedicationIntake.validateDeadSpace,
       ),
     );
-    if (value != null) onChanged(DeadSpaceChoice.custom, value);
+    if (value != null) {
+      onChanged(selection.pick(DeadSpaceChoice.custom, customValue: value));
+    }
   }
 
   @override

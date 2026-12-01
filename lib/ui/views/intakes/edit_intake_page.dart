@@ -54,9 +54,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _takenDoseController;
   late Decimal _takenDose;
   late Decimal _wastedAmount; // in mL
-  late DeadSpaceChoice _deadSpaceChoice;
-  Decimal? _customDeadSpace;
-  Decimal? _deadSpace; // in μL
+  late DeadSpaceSelection _deadSpace;
   List<Placement> _selectedPlacements = [];
   bool _hasInitializedSide = false;
   SupplyItem? _selectedSupplyItem;
@@ -102,8 +100,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
       intake,
       takenDose: _takenDose,
       wastedAmount: _wastedAmount,
-      deadSpace: _deadSpace,
-      deadSpaceChoice: _deadSpaceChoice,
+      deadSpace: _deadSpace.value,
+      deadSpaceChoice: _deadSpace.choice,
       takenDateTime: _takenDate.toUtc(),
       takenTimeZone: timezoneIdentifier,
       placements: _selectedPlacements,
@@ -164,24 +162,16 @@ class _EditIntakePageState extends State<EditIntakePage> {
     });
   }
 
-  void _onDeadSpaceChanged(DeadSpaceChoice choice, Decimal? customValue) {
+  void _onDeadSpaceChanged(DeadSpaceSelection deadSpace) {
     setState(() {
-      _deadSpaceChoice = choice;
-      _customDeadSpace = customValue;
-      _deadSpace = DeadSpacePicker.valueOf(
-        choice,
-        consumableValue: _deadSpaceFromConsumables,
-        customValue: customValue,
-      );
+      _deadSpace = deadSpace;
     });
   }
 
   void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
     setState(() {
       _selectedConsumables = consumables;
-      if (_deadSpaceChoice == DeadSpaceChoice.deduced) {
-        _deadSpace = _deadSpaceFromConsumables;
-      }
+      _deadSpace = _deadSpace.withDeducedValue(_deadSpaceFromConsumables);
     });
   }
 
@@ -203,11 +193,14 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _takenDate = widget.intake.takenDateTime?.toLocal() ?? clock.now();
     _takenDose = widget.intake.takenDose;
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
-    _deadSpaceChoice = widget.intake.deadSpaceChoice;
-    _deadSpace = widget.intake.deadSpace;
-    if (_deadSpaceChoice == DeadSpaceChoice.custom) {
-      _customDeadSpace = _deadSpace;
-    }
+    final deadSpaceChoice = widget.intake.deadSpaceChoice;
+    _deadSpace = DeadSpaceSelection(
+      choice: deadSpaceChoice,
+      value: widget.intake.deadSpace,
+      customValue: deadSpaceChoice == DeadSpaceChoice.custom
+          ? widget.intake.deadSpace
+          : null,
+    );
     _injectionType = widget.intake.injectionType;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
@@ -335,10 +328,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
                   DeadSpacePicker(
-                    choice: _deadSpaceChoice,
-                    value: _deadSpace,
+                    selection: _deadSpace,
                     deducedValue: _deadSpaceFromConsumables,
-                    customValue: _customDeadSpace,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(
