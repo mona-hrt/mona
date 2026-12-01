@@ -349,6 +349,8 @@ class TranslationsFr extends Translations
   @override
   String get none => 'Aucun';
   @override
+  String get clear => 'Effacer';
+  @override
   String get supplyItem => 'Consommable';
   @override
   String get chooseItem => 'Choisir un consommable';
@@ -367,6 +369,8 @@ class TranslationsFr extends Translations
   String get intakeRecorded => 'Prise enregistrée';
   @override
   String get deadSpace => 'Espace mort';
+  @override
+  String get addDeadSpace => 'Ajouter un espace mort';
   @override
   String get deadSpaceDeduced => 'Déduire du matériel';
   @override
@@ -1067,6 +1071,7 @@ extension on TranslationsFr {
       'wastedAmount' => 'Quantité perdue',
       'addWastedAmount' => 'Ajouter une quantité perdue',
       'none' => 'Aucun',
+      'clear' => 'Effacer',
       'supplyItem' => 'Consommable',
       'chooseItem' => 'Choisir un consommable',
       'noItemsToAdd' => 'Aucun élément disponible',
@@ -1077,6 +1082,7 @@ extension on TranslationsFr {
       'takeIntake' => 'Prendre',
       'intakeRecorded' => 'Prise enregistrée',
       'deadSpace' => 'Espace mort',
+      'addDeadSpace' => 'Ajouter un espace mort',
       'deadSpaceDeduced' => 'Déduire du matériel',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Seringue à faible espace mort',

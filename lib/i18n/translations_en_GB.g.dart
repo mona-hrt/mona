@@ -340,6 +340,8 @@ class TranslationsEnGb extends Translations
   @override
   String get none => 'None';
   @override
+  String get clear => 'Clear';
+  @override
   String get supplyItem => 'Supply item';
   @override
   String get chooseItem => 'Choose an item';
@@ -358,6 +360,8 @@ class TranslationsEnGb extends Translations
   String get intakeRecorded => 'Intake recorded';
   @override
   String get deadSpace => 'Dead space';
+  @override
+  String get addDeadSpace => 'Add dead space';
   @override
   String get deadSpaceDeduced => 'Deduce from items';
   @override
@@ -1023,6 +1027,7 @@ extension on TranslationsEnGb {
       'wastedAmount' => 'Wasted amount',
       'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
+      'clear' => 'Clear',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',
       'noItemsToAdd' => 'No items available',
@@ -1033,6 +1038,7 @@ extension on TranslationsEnGb {
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
       'deadSpace' => 'Dead space',
+      'addDeadSpace' => 'Add dead space',
       'deadSpaceDeduced' => 'Deduce from items',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',

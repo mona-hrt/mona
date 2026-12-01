@@ -470,6 +470,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'None'
   String get none => 'None';
 
+  /// en: 'Clear'
+  String get clear => 'Clear';
+
   /// en: 'Supply item'
   String get supplyItem => 'Supply item';
 
@@ -497,6 +500,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Dead space'
   String get deadSpace => 'Dead space';
+
+  /// en: 'Add dead space'
+  String get addDeadSpace => 'Add dead space';
 
   /// en: 'Deduce from items'
   String get deadSpaceDeduced => 'Deduce from items';
@@ -1345,6 +1351,7 @@ extension on Translations {
       'wastedAmount' => 'Wasted amount',
       'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
+      'clear' => 'Clear',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',
       'noItemsToAdd' => 'No items available',
@@ -1355,6 +1362,7 @@ extension on Translations {
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
       'deadSpace' => 'Dead space',
+      'addDeadSpace' => 'Add dead space',
       'deadSpaceDeduced' => 'Deduce from items',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',

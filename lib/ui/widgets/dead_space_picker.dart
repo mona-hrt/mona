@@ -56,19 +56,20 @@ class DeadSpacePicker extends StatelessWidget {
   Decimal? get _deducedValue =>
       MedicationIntakeManager.deadSpaceFromConsumables(consumables);
 
+  bool get _isEmpty => selection.choice == DeadSpaceChoice.none;
+
   String _withUnit(Decimal value) => '$value ${t.microliters}';
 
   String _optionSubtitle(DeadSpaceChoice option) => switch (option) {
         DeadSpaceChoice.deduced => _withUnit(_deducedValue!),
-        DeadSpaceChoice.none => _withUnit(Decimal.zero),
         DeadSpaceChoice.custom => t.enterDeadSpace,
         _ => _withUnit(option.presetValue!),
       };
 
   String get _subtitle => switch (selection.value) {
-        final value? when selection.choice != DeadSpaceChoice.none =>
+        final value? =>
           '${selection.choice.localizedName} • ${_withUnit(value)}',
-        _ => selection.choice.localizedName,
+        null => selection.choice.localizedName,
       };
 
   Future<void> _openChoiceSheet(BuildContext context) async {
@@ -81,7 +82,8 @@ class DeadSpacePicker extends StatelessWidget {
           shrinkWrap: true,
           children: [
             for (final option in DeadSpaceChoice.values)
-              if (option != DeadSpaceChoice.deduced || _deducedValue != null)
+              if (option != DeadSpaceChoice.none &&
+                  (option != DeadSpaceChoice.deduced || _deducedValue != null))
                 ListTile(
                   title: Text(option.localizedName),
                   subtitle: Text(_optionSubtitle(option)),
@@ -90,6 +92,18 @@ class DeadSpacePicker extends StatelessWidget {
                       : null,
                   onTap: () => Navigator.of(sheetContext).pop(option),
                 ),
+            if (!_isEmpty)
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: Colors.transparent,
+                  foregroundColor:
+                      Theme.of(sheetContext).colorScheme.onSurfaceVariant,
+                  child: const Icon(Symbols.clear_rounded),
+                ),
+                title: Text(t.clear),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(DeadSpaceChoice.none),
+              ),
           ],
         ),
       ),
@@ -121,9 +135,9 @@ class DeadSpacePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return TappableListTile(
       key: const ValueKey('deadSpacePicker'),
-      title: t.deadSpace,
-      subtitle: _subtitle,
-      trailing: const Icon(Symbols.edit_rounded),
+      title: _isEmpty ? t.addDeadSpace : t.deadSpace,
+      subtitle: _isEmpty ? null : _subtitle,
+      trailing: Icon(_isEmpty ? Symbols.add_rounded : Symbols.edit_rounded),
       onTap: () => _openChoiceSheet(context),
     );
   }
