@@ -163,8 +163,6 @@
   "intakeRecorded": "Intake recorded",
   "deadSpace": "Dead space",
   "addDeadSpace": "Add dead space",
-  "deadSpaceAuto": "Auto",
-  "deadSpaceDeducedFromItems": "Deduced from items",
   "deadSpaceStandard": "Standard",
   "deadSpaceLowDeadSpaceSyringe": "Low dead space syringe",
   "deadSpaceLowDeadSpaceNeedle": "Low dead space needle",

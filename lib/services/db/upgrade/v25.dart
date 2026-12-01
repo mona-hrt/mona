@@ -9,14 +9,13 @@ class DbUpgradeV25 implements DbUpgrade {
   @override
   Future<void> upgrade(Database db, int oldVersion, int newVersion) async {
     await db.execute('''
-      ALTER TABLE medication_intakes
-      ADD COLUMN deadSpaceChoice TEXT NOT NULL DEFAULT 'none'
-    ''');
-
-    await db.execute('''
       UPDATE medication_intakes
-      SET deadSpaceChoice = 'custom'
-      WHERE CAST(deadSpace AS REAL) > 0
+      SET deadSpace = CASE
+        WHEN CAST(deadSpace AS REAL) > 0
+          THEN '{"type":"custom","value":"' || deadSpace || '"}'
+        ELSE NULL
+      END
+      WHERE deadSpace IS NOT NULL
     ''');
   }
 }

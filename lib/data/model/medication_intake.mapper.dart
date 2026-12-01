@@ -19,7 +19,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
         DecimalStringMapper(),
         TimeOfDayMapper(),
       ]);
-      DeadSpaceChoiceMapper.ensureInitialized();
+      DeadSpaceMapper.ensureInitialized();
       MoleculeMapper.ensureInitialized();
       AdministrationRouteMapper.ensureInitialized();
       EsterMapper.ensureInitialized();
@@ -56,20 +56,12 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
     _$wastedAmount,
     opt: true,
   );
-  static Decimal? _$deadSpace(MedicationIntake v) => v.deadSpace;
-  static const Field<MedicationIntake, Decimal> _f$deadSpace = Field(
+  static DeadSpace? _$deadSpace(MedicationIntake v) => v.deadSpace;
+  static const Field<MedicationIntake, DeadSpace> _f$deadSpace = Field(
     'deadSpace',
     _$deadSpace,
     opt: true,
-  );
-  static DeadSpaceChoice _$deadSpaceChoice(MedicationIntake v) =>
-      v.deadSpaceChoice;
-  static const Field<MedicationIntake, DeadSpaceChoice> _f$deadSpaceChoice =
-      Field(
-    'deadSpaceChoice',
-    _$deadSpaceChoice,
-    opt: true,
-    def: DeadSpaceChoice.none,
+    hook: JsonStringHook(),
   );
   static DateTime? _$takenDateTime(MedicationIntake v) => v.takenDateTime;
   static const Field<MedicationIntake, DateTime> _f$takenDateTime = Field(
@@ -156,7 +148,6 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
     #takenDose: _f$takenDose,
     #wastedAmount: _f$wastedAmount,
     #deadSpace: _f$deadSpace,
-    #deadSpaceChoice: _f$deadSpaceChoice,
     #takenDateTime: _f$takenDateTime,
     #takenTimeZone: _f$takenTimeZone,
     #scheduleId: _f$scheduleId,
@@ -178,7 +169,6 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
       takenDose: data.dec(_f$takenDose),
       wastedAmount: data.dec(_f$wastedAmount),
       deadSpace: data.dec(_f$deadSpace),
-      deadSpaceChoice: data.dec(_f$deadSpaceChoice),
       takenDateTime: data.dec(_f$takenDateTime),
       takenTimeZone: data.dec(_f$takenTimeZone),
       scheduleId: data.dec(_f$scheduleId),
@@ -256,6 +246,7 @@ extension MedicationIntakeValueCopy<$R, $Out>
 
 abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
+  DeadSpaceCopyWith<$R, DeadSpace, DeadSpace>? get deadSpace;
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>
       get consumableSupplyItemIds;
@@ -266,8 +257,7 @@ abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
     TimeOfDay? scheduledTime,
     Decimal? takenDose,
     Decimal? wastedAmount,
-    Decimal? deadSpace,
-    DeadSpaceChoice? deadSpaceChoice,
+    DeadSpace? deadSpace,
     DateTime? takenDateTime,
     String? takenTimeZone,
     int? scheduleId,
@@ -295,6 +285,9 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
   late final ClassMapperBase<MedicationIntake> $mapper =
       MedicationIntakeMapper.ensureInitialized();
   @override
+  DeadSpaceCopyWith<$R, DeadSpace, DeadSpace>? get deadSpace =>
+      $value.deadSpace?.copyWith.$chain((v) => call(deadSpace: v));
+  @override
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule =>
       $value.molecule.copyWith.$chain((v) => call(molecule: v));
   @override
@@ -318,7 +311,6 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
     Decimal? takenDose,
     Object? wastedAmount = $none,
     Object? deadSpace = $none,
-    DeadSpaceChoice? deadSpaceChoice,
     Object? takenDateTime = $none,
     Object? takenTimeZone = $none,
     Object? scheduleId = $none,
@@ -339,7 +331,6 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
           if (takenDose != null) #takenDose: takenDose,
           if (wastedAmount != $none) #wastedAmount: wastedAmount,
           if (deadSpace != $none) #deadSpace: deadSpace,
-          if (deadSpaceChoice != null) #deadSpaceChoice: deadSpaceChoice,
           if (takenDateTime != $none) #takenDateTime: takenDateTime,
           if (takenTimeZone != $none) #takenTimeZone: takenTimeZone,
           if (scheduleId != $none) #scheduleId: scheduleId,
@@ -364,7 +355,6 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
         takenDose: data.get(#takenDose, or: $value.takenDose),
         wastedAmount: data.get(#wastedAmount, or: $value.wastedAmount),
         deadSpace: data.get(#deadSpace, or: $value.deadSpace),
-        deadSpaceChoice: data.get(#deadSpaceChoice, or: $value.deadSpaceChoice),
         takenDateTime: data.get(#takenDateTime, or: $value.takenDateTime),
         takenTimeZone: data.get(#takenTimeZone, or: $value.takenTimeZone),
         scheduleId: data.get(#scheduleId, or: $value.scheduleId),

@@ -12,6 +12,7 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -53,7 +54,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _takenDoseController;
   late Decimal _takenDose;
   late Decimal _wastedAmount; // in mL
-  late DeadSpaceSelection _deadSpace;
+  DeadSpace? _deadSpace;
   List<Placement> _selectedPlacements = [];
   bool _hasInitializedSide = false;
   SupplyItem? _selectedSupplyItem;
@@ -96,8 +97,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
       intake,
       takenDose: _takenDose,
       wastedAmount: _wastedAmount,
-      deadSpace: _deadSpace.value,
-      deadSpaceChoice: _deadSpace.choice,
+      deadSpace: _deadSpace,
       takenDateTime: _takenDate.toUtc(),
       takenTimeZone: timezoneIdentifier,
       placements: _selectedPlacements,
@@ -158,7 +158,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
     });
   }
 
-  void _onDeadSpaceChanged(DeadSpaceSelection deadSpace) {
+  void _onDeadSpaceChanged(DeadSpace? deadSpace) {
     setState(() {
       _deadSpace = deadSpace;
     });
@@ -167,7 +167,6 @@ class _EditIntakePageState extends State<EditIntakePage> {
   void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
     setState(() {
       _selectedConsumables = consumables;
-      _deadSpace = _deadSpace.updateWithConsumables(consumables);
     });
   }
 
@@ -189,10 +188,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _takenDate = widget.intake.takenDateTime?.toLocal() ?? clock.now();
     _takenDose = widget.intake.takenDose;
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
-    _deadSpace = DeadSpaceSelection(
-      choice: widget.intake.deadSpaceChoice,
-      value: widget.intake.deadSpace,
-    );
+    _deadSpace = widget.intake.deadSpace;
     _injectionType = widget.intake.injectionType;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
@@ -319,8 +315,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
                   DeadSpacePicker(
-                    selection: _deadSpace,
-                    consumables: _selectedConsumables,
+                    deadSpace: _deadSpace,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(

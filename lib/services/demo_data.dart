@@ -14,7 +14,7 @@ import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/injection_params.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
-import 'package:mona/data/model/dead_space_choice.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -176,9 +176,7 @@ class DemoData {
         placements: [
           subcutaneous ? scSites[i % 4] : (i.isEven ? _leftThigh : _rightThigh)
         ],
-        deadSpace: subcutaneous ? Decimal.fromInt(10) : null,
-        deadSpaceChoice:
-            subcutaneous ? DeadSpaceChoice.custom : DeadSpaceChoice.none,
+        deadSpace: subcutaneous ? CustomDeadSpace(Decimal.fromInt(10)) : null,
         wastedAmount: i == 20 ? Decimal.parse('0.05') : null,
         consumableSupplyItemIds: [
           _syringes.id,
@@ -537,8 +535,8 @@ class DemoData {
       taken[i] = intake;
       used += intake.takenDose +
           supply.getDose(intake.wastedAmount ?? Decimal.zero) +
-          supply.getDose(
-              (intake.deadSpace ?? Decimal.zero) * microlitersToMilliliters);
+          supply.getDose((intake.deadSpace?.value ?? Decimal.zero) *
+              microlitersToMilliliters);
     }
 
     supplyItems.add(supply.copyWith(
@@ -580,8 +578,7 @@ class DemoData {
     InjectionType? injectionType,
     List<Placement> placements = const [],
     List<int> consumableSupplyItemIds = const [],
-    Decimal? deadSpace,
-    DeadSpaceChoice deadSpaceChoice = DeadSpaceChoice.none,
+    DeadSpace? deadSpace,
     Decimal? wastedAmount,
     String? notes,
   }) =>
@@ -600,7 +597,6 @@ class DemoData {
         placements: placements,
         consumableSupplyItemIds: consumableSupplyItemIds,
         deadSpace: deadSpace,
-        deadSpaceChoice: deadSpaceChoice,
         wastedAmount: wastedAmount,
         notes: notes,
       );

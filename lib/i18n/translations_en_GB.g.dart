@@ -363,10 +363,6 @@ class TranslationsEnGb extends Translations
   @override
   String get addDeadSpace => 'Add dead space';
   @override
-  String get deadSpaceAuto => 'Auto';
-  @override
-  String get deadSpaceDeducedFromItems => 'Deduced from items';
-  @override
   String get deadSpaceStandard => 'Standard';
   @override
   String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
@@ -1041,8 +1037,6 @@ extension on TranslationsEnGb {
       'intakeRecorded' => 'Intake recorded',
       'deadSpace' => 'Dead space',
       'addDeadSpace' => 'Add dead space',
-      'deadSpaceAuto' => 'Auto',
-      'deadSpaceDeducedFromItems' => 'Deduced from items',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
       'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',

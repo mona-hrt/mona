@@ -11,7 +11,7 @@ import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
-import 'package:mona/data/model/dead_space_choice.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
@@ -386,7 +386,7 @@ void main() {
           );
           final dose = Decimal.parse('2');
           // 100 μL x 0.001 mL/μL x concentration 10 = 1 extra dose unit.
-          final deadSpace = Decimal.parse('100');
+          final deadSpace = CustomDeadSpace(Decimal.parse('100'));
           final expectedExtra = Decimal.parse('1');
 
           setUp(() async {
@@ -410,7 +410,6 @@ void main() {
               medicationItem: supplyItem,
               schedule: schedule,
               deadSpace: deadSpace,
-              deadSpaceChoice: DeadSpaceChoice.custom,
             );
           });
 
@@ -428,14 +427,9 @@ void main() {
             expect(addedIntake.takenDose, dose);
           });
 
-          test('persists deadSpace in μL on the intake', () {
+          test('persists deadSpace on the intake', () {
             // Assert
             expect(addedIntake.deadSpace, deadSpace);
-          });
-
-          test('persists deadSpaceChoice on the intake', () {
-            // Assert
-            expect(addedIntake.deadSpaceChoice, DeadSpaceChoice.custom);
           });
         });
 
@@ -464,7 +458,7 @@ void main() {
               takenDateTime: date,
               medicationItem: supplyItem,
               schedule: schedule,
-              deadSpace: Decimal.zero,
+              deadSpace: CustomDeadSpace(Decimal.zero),
             );
           });
 
@@ -762,7 +756,7 @@ void main() {
           );
           final dose = Decimal.parse('2');
           // 100 μL x 0.001 mL/μL x concentration 10 = 1 dose unit to put back on top of dose.
-          final deadSpace = Decimal.parse('100');
+          final deadSpace = CustomDeadSpace(Decimal.parse('100'));
           final expectedRollback = Decimal.parse('3'); // 2 + 1
           final intake = aMedicationIntake(
             medicationSupplyItemId: supplyItem.id,
@@ -804,7 +798,7 @@ void main() {
           // 0.5 mL x concentration 10 = 5 dose units.
           final wastedAmount = Decimal.parse('0.5');
           // 100 μL x 0.001 mL/μL x concentration 10 = 1 dose unit.
-          final deadSpace = Decimal.parse('100');
+          final deadSpace = CustomDeadSpace(Decimal.parse('100'));
           final expectedRollback = Decimal.parse('8'); // 2 + 5 + 1
           final intake = aMedicationIntake(
             medicationSupplyItemId: supplyItem.id,
@@ -853,7 +847,7 @@ void main() {
         );
         final newDose = Decimal.parse('3');
         final newWasted = Decimal.parse('0.2');
-        final newDeadSpace = Decimal.parse('50');
+        final newDeadSpace = CustomDeadSpace(Decimal.parse('50'));
         final newTimezone = 'Europe/Paris';
         final newNotes = 'edited';
         final newType = InjectionType.intramuscular;
@@ -875,7 +869,6 @@ void main() {
           medicationItem: null,
           notes: newNotes,
           injectionType: newType,
-          deadSpaceChoice: DeadSpaceChoice.custom,
         );
 
         // Assert
@@ -893,41 +886,15 @@ void main() {
               .having((i) => i.notes, 'notes', newNotes)
               .having((i) => i.medicationSupplyItemId, 'medicationSupplyItemId',
                   isNull)
-              .having((i) => i.injectionType, 'injectionType', newType)
-              .having((i) => i.deadSpaceChoice, 'deadSpaceChoice',
-                  DeadSpaceChoice.custom),
+              .having((i) => i.injectionType, 'injectionType', newType),
         );
-      });
-
-      test('keeps deadSpaceChoice when none is given', () async {
-        // Arrange
-        late MedicationIntake updatedIntake;
-        final intake = aMedicationIntake(
-          deadSpace: Decimal.fromInt(17),
-          deadSpaceChoice: DeadSpaceChoice.deduced,
-        );
-        when(mockMedicationIntakeProvider.updateIntake(any))
-            .thenAnswer((inv) async {
-          updatedIntake = inv.positionalArguments.first as MedicationIntake;
-        });
-
-        // Act
-        await manager.editIntake(
-          intake,
-          takenDose: intake.takenDose,
-          deadSpace: intake.deadSpace,
-          takenDateTime: takenDate,
-          takenTimeZone: 'Etc/UTC',
-        );
-
-        // Assert
-        expect(updatedIntake.deadSpaceChoice, DeadSpaceChoice.deduced);
       });
 
       test('clears deadSpace when null is given', () async {
         // Arrange
         late MedicationIntake updatedIntake;
-        final intake = aMedicationIntake(deadSpace: Decimal.fromInt(17));
+        final intake = aMedicationIntake(
+            deadSpace: PresetDeadSpace(DeadSpacePreset.lowDeadSpaceNeedle));
         when(mockMedicationIntakeProvider.updateIntake(any))
             .thenAnswer((inv) async {
           updatedIntake = inv.positionalArguments.first as MedicationIntake;
@@ -954,10 +921,10 @@ void main() {
           List<ConsumableSupplyItem> nextConsumables = const [],
           Decimal? previousDose,
           Decimal? previousWasted,
-          Decimal? previousDeadSpace,
+          DeadSpace? previousDeadSpace,
           Decimal? newDose,
           Decimal? newWasted,
-          Decimal? newDeadSpace,
+          DeadSpace? newDeadSpace,
         }) async {
           final intake = aMedicationIntake(
             medicationSupplyItemId: previousMedication?.id,
@@ -1117,7 +1084,7 @@ void main() {
               nextMedication: next,
               newDose: Decimal.parse('2'),
               newWasted: Decimal.parse('0.5'),
-              newDeadSpace: Decimal.parse('100'),
+              newDeadSpace: CustomDeadSpace(Decimal.parse('100')),
             );
 
             // Assert
@@ -1157,7 +1124,7 @@ void main() {
               previousMedication: previous,
               previousDose: Decimal.parse('2'),
               previousWasted: Decimal.parse('0.5'),
-              previousDeadSpace: Decimal.parse('100'),
+              previousDeadSpace: CustomDeadSpace(Decimal.parse('100')),
             );
 
             // Assert
@@ -1204,10 +1171,10 @@ void main() {
               nextMedication: item,
               previousDose: Decimal.parse('2'),
               previousWasted: Decimal.parse('0.5'),
-              previousDeadSpace: Decimal.parse('100'),
+              previousDeadSpace: CustomDeadSpace(Decimal.parse('100')),
               newDose: Decimal.parse('3'),
               newWasted: Decimal.parse('0.2'),
-              newDeadSpace: Decimal.parse('50'),
+              newDeadSpace: CustomDeadSpace(Decimal.parse('50')),
             );
 
             // Assert
@@ -1659,15 +1626,15 @@ void main() {
       });
     });
 
-    group('deadSpaceFromConsumables', () {
-      final cases = <(String, List<ConsumableSupplyItem>, Decimal?)>[
+    group('deadSpacePresetFromConsumables', () {
+      final cases = <(String, List<ConsumableSupplyItem>, DeadSpacePreset?)>[
         (
           'a standard syringe and a standard needle',
           [
             Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
             Needle(name: 'n', amount: 1, needleType: NeedleType.standard),
           ],
-          Decimal.fromInt(92),
+          DeadSpacePreset.standard,
         ),
         (
           'a standard syringe with a standard and a low dead space needle',
@@ -1676,14 +1643,14 @@ void main() {
             Needle(name: 'n1', amount: 1, needleType: NeedleType.standard),
             Needle(name: 'n2', amount: 1, needleType: NeedleType.lowDeadSpace),
           ],
-          Decimal.fromInt(17),
+          DeadSpacePreset.lowDeadSpaceNeedle,
         ),
         (
           'a fixed-needle syringe alone',
           [
             Syringe(name: 's', amount: 1, syringeType: SyringeType.fixedNeedle),
           ],
-          Decimal.fromInt(3),
+          DeadSpacePreset.fixedNeedle,
         ),
         (
           'a standard syringe alone',
@@ -1715,8 +1682,8 @@ void main() {
           // Arrange
 
           // Act
-          final result =
-              MedicationIntakeManager.deadSpaceFromConsumables(consumables);
+          final result = MedicationIntakeManager.deadSpacePresetFromConsumables(
+              consumables);
 
           // Assert
           expect(result, expected);
@@ -1724,14 +1691,14 @@ void main() {
       }
     });
 
-    group('suggestDeadSpaceChoice', () {
+    group('suggestDeadSpace', () {
       test('returns null when there are no intakes for a schedule', () {
         // Arrange
         when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
             .thenReturn(null);
 
         // Act
-        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+        final suggestion = manager.suggestDeadSpace(scheduleId: 1234);
 
         // Assert
         expect(suggestion, isNull);
@@ -1742,32 +1709,29 @@ void main() {
         when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
             .thenReturn(aMedicationIntake(
           administrationRoute: AdministrationRoute.oral,
-          deadSpace: Decimal.fromInt(25),
-          deadSpaceChoice: DeadSpaceChoice.custom,
+          deadSpace: CustomDeadSpace(Decimal.fromInt(25)),
         ));
 
         // Act
-        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+        final suggestion = manager.suggestDeadSpace(scheduleId: 1234);
 
         // Assert
         expect(suggestion, isNull);
       });
 
-      test('returns the choice and dead space of the last intake', () {
+      test('returns the dead space of the last intake', () {
         // Arrange
         when(mockMedicationIntakeProvider.getLastTakenIntakeForSchedule(1234))
             .thenReturn(aMedicationIntake(
           administrationRoute: AdministrationRoute.injection,
-          deadSpace: Decimal.fromInt(25),
-          deadSpaceChoice: DeadSpaceChoice.custom,
+          deadSpace: CustomDeadSpace(Decimal.fromInt(25)),
         ));
 
         // Act
-        final suggestion = manager.suggestDeadSpaceChoice(scheduleId: 1234);
+        final suggestion = manager.suggestDeadSpace(scheduleId: 1234);
 
         // Assert
-        expect(suggestion,
-            (choice: DeadSpaceChoice.custom, deadSpace: Decimal.fromInt(25)));
+        expect(suggestion, CustomDeadSpace(Decimal.fromInt(25)));
       });
     });
   });

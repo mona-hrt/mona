@@ -14,7 +14,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
-import 'package:mona/data/model/dead_space_choice.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
@@ -63,7 +63,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
   SupplyItem? _selectedSupplyItem;
   List<ConsumableSupplyItem> _selectedConsumables = [];
   bool _hasInitializedSupplyItem = false;
-  DeadSpaceSelection _deadSpaceSelection = const DeadSpaceSelection();
+  DeadSpace? _deadSpace;
   late TextEditingController _notesController;
   bool _isTaken = false;
   InjectionType? _injectionType;
@@ -98,9 +98,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
       consumableItems: _selectedConsumables,
       schedule: widget.schedule,
       placements: _selectedPlacements,
-      deadSpace: isInjection ? _deadSpaceSelection.value : null,
-      deadSpaceChoice:
-          isInjection ? _deadSpaceSelection.choice : DeadSpaceChoice.none,
+      deadSpace: isInjection ? _deadSpace : null,
       notes: notes,
       wastedAmount: _wastedAmount,
       injectionType: _injectionType,
@@ -148,17 +146,15 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
     });
   }
 
-  void _onDeadSpaceChanged(DeadSpaceSelection deadSpaceSelection) {
+  void _onDeadSpaceChanged(DeadSpace? deadSpace) {
     setState(() {
-      _deadSpaceSelection = deadSpaceSelection;
+      _deadSpace = deadSpace;
     });
   }
 
   void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
     setState(() {
       _selectedConsumables = consumables;
-      _deadSpaceSelection =
-          _deadSpaceSelection.updateWithConsumables(consumables);
     });
   }
 
@@ -220,14 +216,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
               manager.suggestMedicationItem(schedule: widget.schedule);
           _selectedConsumables =
               manager.suggestConsumableItems(schedule: widget.schedule);
-          if (manager.suggestDeadSpaceChoice(scheduleId: widget.schedule.id)
-              case (:final choice, :final deadSpace)) {
-            _deadSpaceSelection = DeadSpaceSelection.pick(
-              choice,
-              consumables: _selectedConsumables,
-              customValue: deadSpace,
-            );
-          }
+          _deadSpace = manager.suggestDeadSpace(scheduleId: widget.schedule.id);
           _hasInitializedSupplyItem = true;
         }
 
@@ -320,8 +309,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
                 margin: EdgeInsets.symmetric(vertical: 8),
                 children: [
                   DeadSpacePicker(
-                    selection: _deadSpaceSelection,
-                    consumables: _selectedConsumables,
+                    deadSpace: _deadSpace,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(

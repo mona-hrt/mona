@@ -11,7 +11,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mona/controllers/supply_item_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
-import 'package:mona/data/model/dead_space_choice.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -38,8 +38,7 @@ class MedicationIntakeManager {
     MedicationSupplyItem? medicationItem,
     List<ConsumableSupplyItem> consumableItems = const [],
     required MedicationSchedule schedule,
-    Decimal? deadSpace, //in μL
-    DeadSpaceChoice deadSpaceChoice = DeadSpaceChoice.none,
+    DeadSpace? deadSpace,
     String? notes,
     Decimal? wastedAmount, // in mL
     List<Placement> placements = const [],
@@ -66,7 +65,6 @@ class MedicationIntakeManager {
       notes: notes,
       wastedAmount: wastedAmount,
       deadSpace: deadSpace,
-      deadSpaceChoice: deadSpaceChoice,
       placements: placements,
       dosingBasis: schedule.dosingBasis,
       injectionType: injectionType,
@@ -79,9 +77,9 @@ class MedicationIntakeManager {
     }
 
     if (medicationItem != null) {
-      if (deadSpace != null && deadSpace > Decimal.zero) {
+      if (deadSpace != null && deadSpace.value > Decimal.zero) {
         takenDose +=
-            medicationItem.getDose(deadSpace * microlitersToMilliliters);
+            medicationItem.getDose(deadSpace.value * microlitersToMilliliters);
       }
       if (wastedAmount != null && wastedAmount > Decimal.zero) {
         takenDose += medicationItem.getDose(wastedAmount);
@@ -107,7 +105,7 @@ class MedicationIntakeManager {
       final wastedDose =
           medicationItem.getDose(intake.wastedAmount ?? Decimal.zero);
       final deadSpaceDose = medicationItem.getDose(
-          (intake.deadSpace ?? Decimal.zero) * microlitersToMilliliters);
+          (intake.deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters);
       await itemManager.useDose(
           medicationItem, -(intake.takenDose + wastedDose + deadSpaceDose));
     }
@@ -117,8 +115,7 @@ class MedicationIntakeManager {
     MedicationIntake intake, {
     required Decimal takenDose,
     Decimal? wastedAmount,
-    Decimal? deadSpace,
-    DeadSpaceChoice? deadSpaceChoice,
+    DeadSpace? deadSpace,
     required DateTime takenDateTime,
     required String takenTimeZone,
     MedicationSupplyItem? medicationItem,
@@ -164,13 +161,14 @@ class MedicationIntakeManager {
         : intake.takenDose +
             previousMedication.getDose(intake.wastedAmount ?? Decimal.zero) +
             previousMedication.getDose(
-                (intake.deadSpace ?? Decimal.zero) * microlitersToMilliliters);
+                (intake.deadSpace?.value ?? Decimal.zero) *
+                    microlitersToMilliliters);
     final newUsedDose = newMedication == null
         ? Decimal.zero
         : takenDose +
             newMedication.getDose(wastedAmount ?? Decimal.zero) +
             newMedication.getDose(
-                (deadSpace ?? Decimal.zero) * microlitersToMilliliters);
+                (deadSpace?.value ?? Decimal.zero) * microlitersToMilliliters);
 
     await itemManager.switchDoses(
       previousMedication,
@@ -185,7 +183,6 @@ class MedicationIntakeManager {
       takenDose: takenDose,
       wastedAmount: wastedAmount,
       deadSpace: deadSpace,
-      deadSpaceChoice: deadSpaceChoice,
       medicationSupplyItemId: medicationItem?.id,
       consumableSupplyItemIds: consumableItems.map((item) => item.id).toList(),
       notes: notes,
@@ -235,9 +232,7 @@ class MedicationIntakeManager {
     return lastIntake.injectionType;
   }
 
-  ({DeadSpaceChoice choice, Decimal? deadSpace})? suggestDeadSpaceChoice({
-    required int scheduleId,
-  }) {
+  DeadSpace? suggestDeadSpace({required int scheduleId}) {
     final lastIntake =
         _medicationIntakeProvider.getLastTakenIntakeForSchedule(scheduleId);
 
@@ -246,24 +241,21 @@ class MedicationIntakeManager {
       return null;
     }
 
-    return (
-      choice: lastIntake.deadSpaceChoice,
-      deadSpace: lastIntake.deadSpace,
-    );
+    return lastIntake.deadSpace;
   }
 
-  static Decimal? deadSpaceFromConsumables(
+  static DeadSpacePreset? deadSpacePresetFromConsumables(
       List<ConsumableSupplyItem> consumables) {
     final needleTypes = [
       null,
       for (final needle in consumables.whereType<Needle>()) needle.needleType,
     ];
-    return consumables
+    final presets = consumables
         .whereType<Syringe>()
-        .expand((syringe) => needleTypes
-            .map((needleType) => deadSpaceOf(syringe.syringeType, needleType)))
-        .nonNulls
-        .minOrNull;
+        .expand((syringe) => needleTypes.map((needleType) =>
+            DeadSpacePreset.of(syringe.syringeType, needleType)))
+        .nonNulls;
+    return minBy(presets, (preset) => preset.value);
   }
 
   MedicationSupplyItem? suggestMedicationItem({
