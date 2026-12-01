@@ -1659,7 +1659,7 @@ void main() {
       });
     });
 
-    group('suggestDeadSpace', () {
+    group('deadSpaceFromConsumables', () {
       final cases = <(String, List<ConsumableSupplyItem>, Decimal?)>[
         (
           'a standard syringe and a standard needle',
