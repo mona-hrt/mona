@@ -372,7 +372,9 @@ class TranslationsFr extends Translations
   @override
   String get addDeadSpace => 'Ajouter un espace mort';
   @override
-  String get deadSpaceDeduced => 'Déduire du matériel';
+  String get deadSpaceDeduced => 'Auto';
+  @override
+  String get deadSpaceDeducedFromItems => 'Déduit du matériel';
   @override
   String get deadSpaceStandard => 'Standard';
   @override
@@ -1083,7 +1085,8 @@ extension on TranslationsFr {
       'intakeRecorded' => 'Prise enregistrée',
       'deadSpace' => 'Espace mort',
       'addDeadSpace' => 'Ajouter un espace mort',
-      'deadSpaceDeduced' => 'Déduire du matériel',
+      'deadSpaceDeduced' => 'Auto',
+      'deadSpaceDeducedFromItems' => 'Déduit du matériel',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Seringue à faible espace mort',
       'deadSpaceLowDeadSpaceNeedle' => 'Aiguille à faible espace mort',

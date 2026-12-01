@@ -60,8 +60,15 @@ class DeadSpacePicker extends StatelessWidget {
 
   String _withUnit(Decimal value) => '$value ${t.microliters}';
 
+  IconData _iconOf(DeadSpaceChoice choice) => switch (choice) {
+        DeadSpaceChoice.deduced => Symbols.auto_awesome_rounded,
+        DeadSpaceChoice.custom => Symbols.edit_rounded,
+        _ => Symbols.syringe_rounded,
+      };
+
   String _optionSubtitle(DeadSpaceChoice option) => switch (option) {
-        DeadSpaceChoice.deduced => _withUnit(_deducedValue!),
+        DeadSpaceChoice.deduced =>
+          '${t.deadSpaceDeducedFromItems} • ${_withUnit(_deducedValue!)}',
         DeadSpaceChoice.custom => t.enterDeadSpace,
         _ => _withUnit(option.presetValue!),
       };
@@ -85,6 +92,7 @@ class DeadSpacePicker extends StatelessWidget {
               if (option != DeadSpaceChoice.none &&
                   (option != DeadSpaceChoice.deduced || _deducedValue != null))
                 ListTile(
+                  leading: Icon(_iconOf(option)),
                   title: Text(option.localizedName),
                   subtitle: Text(_optionSubtitle(option)),
                   trailing: option == selection.choice
@@ -94,12 +102,7 @@ class DeadSpacePicker extends StatelessWidget {
                 ),
             if (!_isEmpty)
               ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: Colors.transparent,
-                  foregroundColor:
-                      Theme.of(sheetContext).colorScheme.onSurfaceVariant,
-                  child: const Icon(Symbols.clear_rounded),
-                ),
+                leading: const Icon(Symbols.clear_rounded),
                 title: Text(t.clear),
                 onTap: () =>
                     Navigator.of(sheetContext).pop(DeadSpaceChoice.none),
@@ -137,7 +140,8 @@ class DeadSpacePicker extends StatelessWidget {
       key: const ValueKey('deadSpacePicker'),
       title: _isEmpty ? t.addDeadSpace : t.deadSpace,
       subtitle: _isEmpty ? null : _subtitle,
-      trailing: Icon(_isEmpty ? Symbols.add_rounded : Symbols.edit_rounded),
+      trailing:
+          Icon(_isEmpty ? Symbols.add_rounded : _iconOf(selection.choice)),
       onTap: () => _openChoiceSheet(context),
     );
   }
