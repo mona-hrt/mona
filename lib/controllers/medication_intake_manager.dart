@@ -258,6 +258,13 @@ class MedicationIntakeManager {
     return minBy(presets, (preset) => preset.value);
   }
 
+  static DeadSpace? updatedDeadSpaceWithConsumables(
+      DeadSpace? current, List<ConsumableSupplyItem> consumables) {
+    if (current is CustomDeadSpace) return current;
+    final match = deadSpacePresetFromConsumables(consumables);
+    return match == null ? current : PresetDeadSpace(match);
+  }
+
   MedicationSupplyItem? suggestMedicationItem({
     required MedicationSchedule schedule,
   }) {

@@ -167,6 +167,8 @@ class _EditIntakePageState extends State<EditIntakePage> {
   void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
     setState(() {
       _selectedConsumables = consumables;
+      _deadSpace = MedicationIntakeManager.updatedDeadSpaceWithConsumables(
+          _deadSpace, consumables);
     });
   }
 
@@ -316,6 +318,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
                 children: [
                   DeadSpacePicker(
                     deadSpace: _deadSpace,
+                    consumables: _selectedConsumables,
                     onChanged: _onDeadSpaceChanged,
                   ),
                   WastedAmountTile(

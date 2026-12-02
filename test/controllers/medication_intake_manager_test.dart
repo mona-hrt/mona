@@ -1637,6 +1637,15 @@ void main() {
           DeadSpacePreset.standard,
         ),
         (
+          'a low dead space syringe and a standard needle',
+          [
+            Syringe(
+                name: 's', amount: 1, syringeType: SyringeType.lowDeadSpace),
+            Needle(name: 'n', amount: 1, needleType: NeedleType.standard),
+          ],
+          DeadSpacePreset.lowDeadSpaceSyringe,
+        ),
+        (
           'a standard syringe with a standard and a low dead space needle',
           [
             Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
@@ -1684,6 +1693,51 @@ void main() {
           // Act
           final result = MedicationIntakeManager.deadSpacePresetFromConsumables(
               consumables);
+
+          // Assert
+          expect(result, expected);
+        });
+      }
+    });
+
+    group('updatedDeadSpaceWithConsumables', () {
+      final fixedNeedleSyringe = [
+        Syringe(name: 's', amount: 1, syringeType: SyringeType.fixedNeedle),
+      ];
+      final standard = PresetDeadSpace(DeadSpacePreset.standard);
+      final custom = CustomDeadSpace(Decimal.fromInt(40));
+      final cases =
+          <(String, DeadSpace?, List<ConsumableSupplyItem>, DeadSpace?)>[
+        (
+          'a preset follows the items',
+          standard,
+          fixedNeedleSyringe,
+          PresetDeadSpace(DeadSpacePreset.fixedNeedle),
+        ),
+        (
+          'no dead space follows the items',
+          null,
+          fixedNeedleSyringe,
+          PresetDeadSpace(DeadSpacePreset.fixedNeedle),
+        ),
+        (
+          'a custom value ignores the items',
+          custom,
+          fixedNeedleSyringe,
+          custom
+        ),
+        ('a preset stays without a match', standard, [], standard),
+        ('no dead space stays without a match', null, [], null),
+      ];
+
+      for (final (description, current, consumables, expected) in cases) {
+        test(description, () {
+          // Arrange
+
+          // Act
+          final result =
+              MedicationIntakeManager.updatedDeadSpaceWithConsumables(
+                  current, consumables);
 
           // Assert
           expect(result, expected);

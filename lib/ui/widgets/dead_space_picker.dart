@@ -5,6 +5,8 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
+import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/i18n/helpers/dead_space_l10n.dart';
@@ -14,15 +16,50 @@ import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 class DeadSpacePicker extends StatelessWidget {
   final DeadSpace? deadSpace;
+  final List<ConsumableSupplyItem> consumables;
   final ValueChanged<DeadSpace?> onChanged;
 
   const DeadSpacePicker({
     super.key,
     required this.deadSpace,
+    required this.consumables,
     required this.onChanged,
   });
 
+  DeadSpacePreset? get _suggested =>
+      MedicationIntakeManager.deadSpacePresetFromConsumables(consumables);
+
   String _withUnit(Decimal value) => '$value ${t.microliters}';
+
+  Widget _suggestedChip(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: ShapeDecoration(
+        color: theme.colorScheme.tertiaryContainer,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(6)),
+        ),
+      ),
+      child: Text(
+        t.suggested,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onTertiaryContainer,
+        ),
+      ),
+    );
+  }
+
+  Widget _presetSubtitle(BuildContext context, DeadSpacePreset preset) {
+    final value = Text(_withUnit(preset.value));
+    if (preset != _suggested) return value;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [value, _suggestedChip(context)],
+    );
+  }
 
   IconData _iconOf(DeadSpace deadSpace) => switch (deadSpace) {
         PresetDeadSpace() => Symbols.syringe_rounded,
@@ -60,7 +97,7 @@ class DeadSpacePicker extends StatelessWidget {
               ListTile(
                 leading: const Icon(Symbols.syringe_rounded),
                 title: Text(preset.localizedName),
-                subtitle: Text(_withUnit(preset.value)),
+                subtitle: _presetSubtitle(sheetContext, preset),
                 trailing: deadSpace == PresetDeadSpace(preset)
                     ? const Icon(Symbols.check_rounded)
                     : null,

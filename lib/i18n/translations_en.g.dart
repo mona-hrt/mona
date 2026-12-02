@@ -504,6 +504,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Add dead space'
   String get addDeadSpace => 'Add dead space';
 
+  /// en: 'Suggested'
+  String get suggested => 'Suggested';
+
   /// en: 'Standard'
   String get deadSpaceStandard => 'Standard';
 
@@ -1360,6 +1363,7 @@ extension on Translations {
       'intakeRecorded' => 'Intake recorded',
       'deadSpace' => 'Dead space',
       'addDeadSpace' => 'Add dead space',
+      'suggested' => 'Suggested',
       'deadSpaceStandard' => 'Standard',
       'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
       'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
