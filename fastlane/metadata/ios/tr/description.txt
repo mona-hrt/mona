@@ -1,0 +1,22 @@
+Hormon yolculuğunuzu takip etmenize, anlamanıza ve yönetmenize yardımcı olmak üzere tasarlanmış, tamamen yerel ve açık kaynaklı bir uygulama olan Mona ile hormonal sağlığınızın kontrolünü elinize alın.
+
+Mona’yı farklı kılan özellikler:
+
+- Tamamen gizli: Tüm verileriniz cihazınızda kalır. Hiçbir veri sunuculara gönderilmez.
+- Açık kaynak: Uygulama tamamen açık kaynaklıdır; bu sayede maksimum şeffaflık sağlanır ve topluluktan katkı alınabilir.
+- Ömür boyu ücretsiz: Abonelik yok, premium özellik yok. Mona herkes için ücretsizdir.
+
+İlaç hatırlatıcıları:
+
+- İlaç rejimlerinizi ekleyin
+- Yaklaşan her doz için ayrıntılı bilgi alın (miktar, tarih, yan etki, atlanan dozlar)
+- Hiçbir dozu kaçırmamanız için bildirimler alın
+
+İlaç stoğunuzu verimli bir şekilde yönetin:
+
+- Stoktaki her ilacı takip edin
+- Miktarlar her alımla birlikte otomatik olarak güncellenir
+
+Hormon seviyeleri grafiği:
+
+- Estradiol monoterapisi gören kullanıcılar için, zaman içinde simüle edilmiş hormon seviyelerini görselleştirin
