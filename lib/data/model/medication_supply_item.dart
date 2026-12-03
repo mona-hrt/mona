@@ -68,10 +68,6 @@ class MedicationSupplyItem extends SupplyItem
         dosePerUnit > Decimal.zero;
   }
 
-  bool canUseDose(Decimal doseToUse) {
-    return usedDose + doseToUse <= totalDose;
-  }
-
   double getRatio() {
     return (remainingDose *
             totalDose.inverse.toDecimal(scaleOnInfinitePrecision: 10))

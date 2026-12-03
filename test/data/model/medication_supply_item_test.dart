@@ -148,41 +148,6 @@ void main() {
       });
     });
 
-    group('canUseDose', () {
-      test('returns true when the sum stays within totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '20');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(80));
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('returns true at exactly totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '0');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(100));
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('returns false when the sum exceeds totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '20');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(81));
-
-        // Assert
-        expect(result, isFalse);
-      });
-    });
-
     group('getRatio', () {
       test('returns 1.0 when nothing has been used', () {
         // Arrange
