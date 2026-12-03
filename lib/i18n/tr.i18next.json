@@ -329,5 +329,7 @@
   "mustBeBetween1And28": "1 ve 28 arasında olmalı",
   "mustBeAtMost": "En fazla {{max}} olmalı",
   "invalidTotalAmount": "Geçersiz toplam miktar",
-  "cannotExceedTotalCapacity": "Toplam kapasiteyi geçemezsin"
+  "cannotExceedTotalCapacity": "Toplam kapasiteyi geçemezsin",
+  "LevelsCalibration": "Kalibrasyon",
+  "LevelsCalibrationDescription": "Simülatörü kan tahlillerini baz alarak kalibre et"
 }
