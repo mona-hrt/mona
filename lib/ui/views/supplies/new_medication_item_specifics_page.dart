@@ -157,9 +157,7 @@ class _NewMedicationItemSpecificsPageState
   }
 
   void _closeAll() {
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    Navigator.of(context, rootNavigator: true).pop();
   }
 
   void _addItem() async {
@@ -181,9 +179,7 @@ class _NewMedicationItemSpecificsPageState
         await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
 
     if (!mounted) return;
-    Navigator.of(context)
-      ..pop()
-      ..pop(created);
+    Navigator.of(context, rootNavigator: true).pop(created);
   }
 
   @override

@@ -4,7 +4,6 @@
 
 import 'package:clock/clock.dart';
 import 'package:dart_mappable/dart_mappable.dart';
-import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/util/validators.dart';
 
@@ -30,19 +29,6 @@ enum OtherSupplyType {
   bandage;
 }
 
-Decimal? deadSpaceOf(SyringeType? syringeType, NeedleType? needleType) =>
-    switch ((syringeType, needleType)) {
-      (SyringeType.standard, NeedleType.standard) => Decimal.fromInt(92),
-      (SyringeType.lowDeadSpace, NeedleType.standard) => Decimal.fromInt(59),
-      (
-        SyringeType.standard || SyringeType.lowDeadSpace,
-        NeedleType.lowDeadSpace,
-      ) =>
-        Decimal.fromInt(17),
-      (SyringeType.fixedNeedle, _) => Decimal.fromInt(3),
-      _ => null,
-    };
-
 @MappableClass(includeSubClasses: [Syringe, Needle, OtherSupplyItem])
 sealed class ConsumableSupplyItem extends SupplyItem
     with ConsumableSupplyItemMappable {
@@ -59,7 +45,8 @@ sealed class ConsumableSupplyItem extends SupplyItem
   }) : id = id ?? clock.now().millisecondsSinceEpoch;
 
   // coverage:ignore-start
-  static String? validateAmount(String? value) => requiredPositiveInt(value);
+  static String? validateAmount(String? value) =>
+      requiredStrictlyPositiveInt(value);
   // coverage:ignore-end
 }
 

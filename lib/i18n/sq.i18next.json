@@ -146,7 +146,7 @@
   "takeMedication": "Merr {{scheduleName}}",
   "takeIntake": "Regjistro marrjen",
   "intakeRecorded": "Marrja u regjistrua",
-  "needleDeadSpace": "Hapësira e vdekur e gjilpërës",
+  "deadSpace": "Hapësira e vdekur",
   "notes": "Shënime",
   "microliters": "μL",
   "milliliters": "mL",

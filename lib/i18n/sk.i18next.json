@@ -107,7 +107,7 @@
   "takeMedication": "Vezmi {{scheduleName}}",
   "takeIntake": "Vezmi dávku",
   "intakeRecorded": "Dávka zaznamenaná",
-  "needleDeadSpace": "Mŕtvy priestor ihly",
+  "deadSpace": "Mŕtvy priestor",
   "notes": "Poznámky",
   "microliters": "μL",
   "milliliters": "mL",

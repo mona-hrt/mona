@@ -8,9 +8,11 @@ import 'package:clock/clock.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:m3e_core/m3e_core.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -22,6 +24,7 @@ import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
+import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
@@ -31,6 +34,7 @@ import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/ui/widgets/injection_type_picker.dart';
 import 'package:mona/ui/widgets/intake_supply_picker.dart';
 import 'package:mona/ui/widgets/placement_picker.dart';
+import 'package:mona/ui/widgets/wasted_amount_tile.dart';
 import 'package:mona/util/regex_patterns.dart';
 import 'package:mona/util/string_parsing.dart';
 import 'package:provider/provider.dart';
@@ -50,9 +54,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _takenDoseController;
   late Decimal _takenDose;
   late Decimal _wastedAmount; // in mL
-  late TextEditingController _wastedAmountController;
-  late Decimal _deadSpace; // in μL
-  late TextEditingController _deadSpaceController;
+  DeadSpace? _deadSpace;
   List<Placement> _selectedPlacements = [];
   bool _hasInitializedSide = false;
   SupplyItem? _selectedSupplyItem;
@@ -64,13 +66,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  String? get _wastedAmountError =>
-      MedicationIntake.validateWastedAmount(_wastedAmountController.text);
-
-  String? get _deadSpaceError =>
-      MedicationIntake.validateDeadSpace(_deadSpaceController.text);
-
-  bool get _isFormValid => _takenDoseError == null && _deadSpaceError == null;
+  bool get _isFormValid => _takenDoseError == null;
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
@@ -156,28 +152,24 @@ class _EditIntakePageState extends State<EditIntakePage> {
     }
   }
 
-  void _onWastedAmountChanged() {
-    final wasted = _wastedAmountController.text.toDecimalOrNull;
-
-    if (wasted != null) {
-      setState(() {
-        _wastedAmount = wasted;
-      });
-    } else {
-      setState(() {});
-    }
+  void _onWastedAmountChanged(Decimal wastedAmount) {
+    setState(() {
+      _wastedAmount = wastedAmount;
+    });
   }
 
-  void _onDeadSpaceChanged() {
-    final deadSpace = _deadSpaceController.text.toDecimalOrNull;
+  void _onDeadSpaceChanged(DeadSpace? deadSpace) {
+    setState(() {
+      _deadSpace = deadSpace;
+    });
+  }
 
-    if (deadSpace != null) {
-      setState(() {
-        _deadSpace = deadSpace;
-      });
-    } else {
-      setState(() {});
-    }
+  void _onConsumablesChanged(List<ConsumableSupplyItem> consumables) {
+    setState(() {
+      _selectedConsumables = consumables;
+      _deadSpace = MedicationIntakeManager.updatedDeadSpaceWithConsumables(
+          _deadSpace, consumables);
+    });
   }
 
   void _onInjectionTypeChanged(InjectionType type) {
@@ -198,20 +190,15 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _takenDate = widget.intake.takenDateTime?.toLocal() ?? clock.now();
     _takenDose = widget.intake.takenDose;
     _wastedAmount = widget.intake.wastedAmount ?? Decimal.zero;
-    _deadSpace = widget.intake.deadSpace ?? Decimal.zero;
+    _deadSpace = widget.intake.deadSpace;
     _injectionType = widget.intake.injectionType;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
-    _wastedAmountController =
-        TextEditingController(text: _wastedAmount.toString());
-    _deadSpaceController = TextEditingController(text: _deadSpace.toString());
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
   }
 
   @override
   void dispose() {
     _takenDoseController.dispose();
-    _wastedAmountController.dispose();
-    _deadSpaceController.dispose();
     _notesController.dispose();
     super.dispose();
   }
@@ -277,7 +264,6 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
-            FormSpacer(),
             FormTextField(
               controller: _takenDoseController,
               label: t.takenAmount,
@@ -317,34 +303,29 @@ class _EditIntakePageState extends State<EditIntakePage> {
               consumableOptions: supplyItemProvider.consumableItems,
               onRemoveMedication: () =>
                   setState(() => _selectedSupplyItem = null),
-              onRemoveConsumableAt: (index) => setState(() {
-                final list = [..._selectedConsumables]..removeAt(index);
-                _selectedConsumables = list;
-              }),
+              onRemoveConsumableAt: (index) => _onConsumablesChanged(
+                  [..._selectedConsumables]..removeAt(index)),
               onAddMedication: (item) =>
                   setState(() => _selectedSupplyItem = item),
-              onAddConsumable: (consumable) => setState(() =>
-                  _selectedConsumables = [..._selectedConsumables, consumable]),
+              onAddConsumable: (consumable) =>
+                  _onConsumablesChanged([..._selectedConsumables, consumable]),
             ),
             FormSpacer(),
             if (_isInjection) ...[
-              FormTextField(
-                controller: _wastedAmountController,
-                label: t.wastedAmount,
-                onChanged: _onWastedAmountChanged,
-                inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: t.milliliters,
-                errorText: _wastedAmountError,
-                regexFormatter: RegexPatterns.floatNumber,
-              ),
-              FormTextField(
-                controller: _deadSpaceController,
-                label: t.needleDeadSpace,
-                onChanged: _onDeadSpaceChanged,
-                inputType: TextInputType.numberWithOptions(decimal: true),
-                suffixText: t.microliters,
-                errorText: _deadSpaceError,
-                regexFormatter: RegexPatterns.floatNumber,
+              M3ESegmentedColumn(
+                padding: EdgeInsets.zero,
+                margin: EdgeInsets.symmetric(vertical: 8),
+                children: [
+                  DeadSpacePicker(
+                    deadSpace: _deadSpace,
+                    consumables: _selectedConsumables,
+                    onChanged: _onDeadSpaceChanged,
+                  ),
+                  WastedAmountTile(
+                    value: _wastedAmount,
+                    onChanged: _onWastedAmountChanged,
+                  ),
+                ],
               ),
               FormSpacer(),
             ],

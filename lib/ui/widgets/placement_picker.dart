@@ -43,6 +43,9 @@ class PlacementPicker extends StatelessWidget {
                 .map((option) => FilterChip(
                       label: Text(option.localizedName),
                       selected: selected.contains(option),
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
                       onSelected: (s) => _toggle(option),
                     ))
                 .toList(),

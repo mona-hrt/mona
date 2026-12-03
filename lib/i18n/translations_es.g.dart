@@ -264,7 +264,7 @@ class TranslationsEs extends Translations
   @override
   String get intakeRecorded => 'Toma registrada';
   @override
-  String get needleDeadSpace => 'Espacio muerto de la aguja';
+  String get deadSpace => 'Espacio muerto';
   @override
   String get notes => 'Notas';
   @override
@@ -918,7 +918,7 @@ extension on TranslationsEs {
           'Tomar ${scheduleName}',
       'takeIntake' => 'Registrar toma',
       'intakeRecorded' => 'Toma registrada',
-      'needleDeadSpace' => 'Espacio muerto de la aguja',
+      'deadSpace' => 'Espacio muerto',
       'notes' => 'Notas',
       'microliters' => 'μL',
       'milliliters' => 'mL',

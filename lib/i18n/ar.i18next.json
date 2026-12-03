@@ -197,7 +197,7 @@
   "takeMedication": "تناول {{scheduleName}}",
   "takeIntake": "تسجيل تناول الجرعة",
   "intakeRecorded": "تم تسجيل الجرعة",
-  "needleDeadSpace": "الحيز الميت في الإبرة",
+  "deadSpace": "الحيز الميت",
   "notes": "ملاحظات",
   "injectionType": "نوع الحقن",
   "intramuscular": "حقن عضلي",

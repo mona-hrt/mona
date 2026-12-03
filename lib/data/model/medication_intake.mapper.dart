@@ -19,6 +19,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
         DecimalStringMapper(),
         TimeOfDayMapper(),
       ]);
+      DeadSpaceMapper.ensureInitialized();
       MoleculeMapper.ensureInitialized();
       AdministrationRouteMapper.ensureInitialized();
       EsterMapper.ensureInitialized();
@@ -55,11 +56,12 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
     _$wastedAmount,
     opt: true,
   );
-  static Decimal? _$deadSpace(MedicationIntake v) => v.deadSpace;
-  static const Field<MedicationIntake, Decimal> _f$deadSpace = Field(
+  static DeadSpace? _$deadSpace(MedicationIntake v) => v.deadSpace;
+  static const Field<MedicationIntake, DeadSpace> _f$deadSpace = Field(
     'deadSpace',
     _$deadSpace,
     opt: true,
+    hook: JsonStringHook(),
   );
   static DateTime? _$takenDateTime(MedicationIntake v) => v.takenDateTime;
   static const Field<MedicationIntake, DateTime> _f$takenDateTime = Field(
@@ -244,6 +246,7 @@ extension MedicationIntakeValueCopy<$R, $Out>
 
 abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
+  DeadSpaceCopyWith<$R, DeadSpace, DeadSpace>? get deadSpace;
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>
       get consumableSupplyItemIds;
@@ -254,7 +257,7 @@ abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
     TimeOfDay? scheduledTime,
     Decimal? takenDose,
     Decimal? wastedAmount,
-    Decimal? deadSpace,
+    DeadSpace? deadSpace,
     DateTime? takenDateTime,
     String? takenTimeZone,
     int? scheduleId,
@@ -281,6 +284,9 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
   @override
   late final ClassMapperBase<MedicationIntake> $mapper =
       MedicationIntakeMapper.ensureInitialized();
+  @override
+  DeadSpaceCopyWith<$R, DeadSpace, DeadSpace>? get deadSpace =>
+      $value.deadSpace?.copyWith.$chain((v) => call(deadSpace: v));
   @override
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule =>
       $value.molecule.copyWith.$chain((v) => call(molecule: v));
