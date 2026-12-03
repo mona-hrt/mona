@@ -1,0 +1,4 @@
+New:
+
+- Calibration is coming to Mona! The estradiol simulator now uses blood tests to give you a more accurate estimation.
+- Daily and weekly schedules now don't send notifications when they're already taken.

@@ -33,7 +33,9 @@ class FormDateField extends StatelessWidget {
             text: date.format(DateFormat.yMMMd(context.intlLanguageTag))),
         keyboardType: TextInputType.datetime,
         decoration: InputDecoration(
-          border: OutlineInputBorder(),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(24)),
+          ),
           labelText: label,
           errorText: errorText,
           suffixIcon: errorText != null

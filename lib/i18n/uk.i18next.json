@@ -107,7 +107,7 @@
   "takeMedication": "Прийняти {{scheduleName}}",
   "takeIntake": "Прийняти препарат",
   "intakeRecorded": "Прийом записано",
-  "needleDeadSpace": "Мертва зона голки",
+  "deadSpace": "Мертва зона",
   "notes": "Примітки",
   "microliters": "μL",
   "milliliters": "mL",

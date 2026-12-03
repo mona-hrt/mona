@@ -10,6 +10,8 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/widgets/dropdowns/consumable_type_dropdown.dart';
+import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
+import 'package:mona/ui/widgets/dropdowns/syringe_type_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
@@ -31,6 +33,8 @@ class _NewConsumableItemSpecificsPageState
     extends State<NewConsumableItemSpecificsPage> {
   late TextEditingController _amountController;
   ConsumableType? _consumableType;
+  SyringeType? _syringeType;
+  NeedleType? _needleType;
 
   String? get _amountError =>
       ConsumableSupplyItem.validateAmount(_amountController.text);
@@ -42,9 +46,7 @@ class _NewConsumableItemSpecificsPageState
   void _refresh() => setState(() {});
 
   void _closeAll() {
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    Navigator.of(context, rootNavigator: true).pop();
   }
 
   ConsumableSupplyItem _buildItem(ConsumableType type) {
@@ -53,8 +55,10 @@ class _NewConsumableItemSpecificsPageState
     OtherSupplyItem other(OtherSupplyType otherSupplyType) => OtherSupplyItem(
         name: name, amount: amount, otherSupplyType: otherSupplyType);
     return switch (type) {
-      ConsumableType.syringe => Syringe(name: name, amount: amount),
-      ConsumableType.needle => Needle(name: name, amount: amount),
+      ConsumableType.syringe =>
+        Syringe(name: name, amount: amount, syringeType: _syringeType),
+      ConsumableType.needle =>
+        Needle(name: name, amount: amount, needleType: _needleType),
       ConsumableType.wipe => other(OtherSupplyType.wipe),
       ConsumableType.gloves => other(OtherSupplyType.gloves),
       ConsumableType.bandage => other(OtherSupplyType.bandage),
@@ -67,9 +71,7 @@ class _NewConsumableItemSpecificsPageState
         await Provider.of<SupplyItemProvider>(context, listen: false).add(item);
 
     if (!mounted) return;
-    Navigator.of(context)
-      ..pop()
-      ..pop(created);
+    Navigator.of(context, rootNavigator: true).pop(created);
   }
 
   @override
@@ -101,6 +103,20 @@ class _NewConsumableItemSpecificsPageState
           onChanged: (value) => setState(() => _consumableType = value),
           label: t.supplyType,
         ),
+        if (_consumableType == ConsumableType.syringe)
+          FormDropdownField<SyringeType?>(
+            value: _syringeType,
+            items: syringeTypeDropdownMenuItems(),
+            onChanged: (value) => setState(() => _syringeType = value),
+            label: t.syringeType,
+          ),
+        if (_consumableType == ConsumableType.needle)
+          FormDropdownField<NeedleType?>(
+            value: _needleType,
+            items: needleTypeDropdownMenuItems(),
+            onChanged: (value) => setState(() => _needleType = value),
+            label: t.needleType,
+          ),
         FormTextField(
           controller: _amountController,
           label: t.amount,

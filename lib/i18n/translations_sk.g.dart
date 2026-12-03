@@ -264,7 +264,7 @@ class TranslationsSk extends Translations
   @override
   String get intakeRecorded => 'Dávka zaznamenaná';
   @override
-  String get needleDeadSpace => 'Mŕtvy priestor ihly';
+  String get deadSpace => 'Mŕtvy priestor';
   @override
   String get notes => 'Poznámky';
   @override
@@ -589,6 +589,14 @@ class TranslationsSk extends Translations
   @override
   String get unitNgPerMl => 'ng/mL';
   @override
+  String get getInvolved => 'Zapojte sa';
+  @override
+  String get reportBug => 'Nahlásiť chybu';
+  @override
+  String get reportBugDescription => 'Otvorte problém na GitHub';
+  @override
+  String get translateApp => 'Preložiť aplikáciu';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
         count,
@@ -898,7 +906,7 @@ extension on TranslationsSk {
           'Vezmi ${scheduleName}',
       'takeIntake' => 'Vezmi dávku',
       'intakeRecorded' => 'Dávka zaznamenaná',
-      'needleDeadSpace' => 'Mŕtvy priestor ihly',
+      'deadSpace' => 'Mŕtvy priestor',
       'notes' => 'Poznámky',
       'microliters' => 'μL',
       'milliliters' => 'mL',
@@ -1064,6 +1072,10 @@ extension on TranslationsSk {
         'Ak chcete začať, pridajte výsledok krvného testu alebo zaznamenajte injekciu estradiolu',
       'estradiolLevelsTitle' => 'Hodnoty estradiolu',
       'unitNgPerMl' => 'ng/mL',
+      'getInvolved' => 'Zapojte sa',
+      'reportBug' => 'Nahlásiť chybu',
+      'reportBugDescription' => 'Otvorte problém na GitHub',
+      'translateApp' => 'Preložiť aplikáciu',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sk'))(
             count,

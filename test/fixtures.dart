@@ -10,6 +10,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
@@ -132,7 +133,7 @@ MedicationIntake aMedicationIntake({
   int? medicationSupplyItemId,
   List<int> consumableSupplyItemIds = const [],
   Decimal? wastedAmount,
-  Decimal? deadSpace,
+  DeadSpace? deadSpace,
   AdministrationRoute administrationRoute = AdministrationRoute.oral,
   Ester? ester,
   List<Placement> placements = const [],

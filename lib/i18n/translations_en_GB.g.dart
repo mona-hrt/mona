@@ -336,7 +336,11 @@ class TranslationsEnGb extends Translations
   @override
   String get wastedAmount => 'Wasted amount';
   @override
+  String get addWastedAmount => 'Add wasted amount';
+  @override
   String get none => 'None';
+  @override
+  String get clear => 'Clear';
   @override
   String get supplyItem => 'Supply item';
   @override
@@ -355,7 +359,23 @@ class TranslationsEnGb extends Translations
   @override
   String get intakeRecorded => 'Intake recorded';
   @override
-  String get needleDeadSpace => 'Needle dead space';
+  String get deadSpace => 'Dead space';
+  @override
+  String get addDeadSpace => 'Add dead space';
+  @override
+  String get suggested => 'Suggested';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+  @override
+  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+  @override
+  String get deadSpaceCustom => 'Custom';
+  @override
+  String get enterDeadSpace => 'Enter a dead space';
   @override
   String get notes => 'Notes';
   @override
@@ -454,11 +474,29 @@ class TranslationsEnGb extends Translations
   @override
   String get bandage => 'Bandages';
   @override
+  String get syringeType => 'Syringe type';
+  @override
+  String get needleType => 'Needle type';
+  @override
+  String get notSpecified => 'Not specified';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Low dead space';
+  @override
+  String get syringeTypeFixedNeedle => 'Fixed needle';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Low dead space';
+  @override
   String get add => 'Add';
   @override
   String get save => 'Save';
   @override
   String get cancel => 'Cancel';
+  @override
+  String get ok => 'OK';
   @override
   String get next => 'Next';
   @override
@@ -987,7 +1025,9 @@ extension on TranslationsEnGb {
       'amount' => 'Amount',
       'takenAmount' => 'Taken amount',
       'wastedAmount' => 'Wasted amount',
+      'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
+      'clear' => 'Clear',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',
       'noItemsToAdd' => 'No items available',
@@ -997,7 +1037,15 @@ extension on TranslationsEnGb {
           'Take ${scheduleName}',
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
-      'needleDeadSpace' => 'Needle dead space',
+      'deadSpace' => 'Dead space',
+      'addDeadSpace' => 'Add dead space',
+      'suggested' => 'Suggested',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
+      'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
+      'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+      'deadSpaceCustom' => 'Custom',
+      'enterDeadSpace' => 'Enter a dead space',
       'notes' => 'Notes',
       'injectionType' => 'Injection type',
       'intramuscular' => 'Intramuscular',
@@ -1048,9 +1096,18 @@ extension on TranslationsEnGb {
       'needle' => 'Needles',
       'gloves' => 'Gloves',
       'bandage' => 'Bandages',
+      'syringeType' => 'Syringe type',
+      'needleType' => 'Needle type',
+      'notSpecified' => 'Not specified',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Low dead space',
+      'syringeTypeFixedNeedle' => 'Fixed needle',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Low dead space',
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',
+      'ok' => 'OK',
       'next' => 'Next',
       'delete' => 'Delete',
       'deleteElement' => 'Delete this item?',

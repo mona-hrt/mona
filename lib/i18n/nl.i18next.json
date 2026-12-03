@@ -271,7 +271,7 @@
   "hrtWidgetPreviewSample": "8 maanden op HRT",
   "hrtWidgetPreviewIntakeSample": "16 innames geregistreerd",
   "supplyItem": "Voorraaditem",
-  "needleDeadSpace": "Dode ruimte van de naald",
+  "deadSpace": "Dode ruimte",
   "adminRoute": "Toedieningsweg",
   "dosePerUnitLabel": "Dosis per {{unit}}",
   "bandageRemaining_one": "Nog 1 verband over",

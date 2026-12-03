@@ -10,6 +10,9 @@ import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/dropdowns/needle_type_dropdown.dart';
+import 'package:mona/ui/widgets/dropdowns/syringe_type_dropdown.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
 import 'package:mona/ui/widgets/forms/model_form.dart';
 import 'package:mona/util/regex_patterns.dart';
@@ -29,6 +32,8 @@ class _EditItemPageState extends State<EditItemPage> {
   late TextEditingController _nameController;
   late TextEditingController _amountController;
   late SupplyItemProvider _supplyItemProvider;
+  SyringeType? _syringeType;
+  NeedleType? _needleType;
 
   String? get _nameError => SupplyItem.validateName(_nameController.text);
 
@@ -43,10 +48,15 @@ class _EditItemPageState extends State<EditItemPage> {
     if (!_isFormValid) return;
     if (!mounted) return;
 
-    final updatedItem = widget.item.copyWith(
-      name: _nameController.text,
-      amount: _amountController.text.toInt,
-    );
+    final name = _nameController.text;
+    final amount = _amountController.text.toInt;
+    final updatedItem = switch (widget.item) {
+      final Syringe item =>
+        item.copyWith(name: name, amount: amount, syringeType: _syringeType),
+      final Needle item =>
+        item.copyWith(name: name, amount: amount, needleType: _needleType),
+      final OtherSupplyItem item => item.copyWith(name: name, amount: amount),
+    };
     _supplyItemProvider.updateItem(updatedItem);
 
     Navigator.of(context).pop();
@@ -73,6 +83,9 @@ class _EditItemPageState extends State<EditItemPage> {
     _nameController = TextEditingController(text: widget.item.name);
     _supplyItemProvider =
         Provider.of<SupplyItemProvider>(context, listen: false);
+    final item = widget.item;
+    if (item is Syringe) _syringeType = item.syringeType;
+    if (item is Needle) _needleType = item.needleType;
   }
 
   @override
@@ -102,6 +115,20 @@ class _EditItemPageState extends State<EditItemPage> {
           inputType: TextInputType.text,
           errorText: _nameError,
         ),
+        if (widget.item is Syringe)
+          FormDropdownField<SyringeType?>(
+            value: _syringeType,
+            items: syringeTypeDropdownMenuItems(),
+            onChanged: (value) => setState(() => _syringeType = value),
+            label: t.syringeType,
+          ),
+        if (widget.item is Needle)
+          FormDropdownField<NeedleType?>(
+            value: _needleType,
+            items: needleTypeDropdownMenuItems(),
+            onChanged: (value) => setState(() => _needleType = value),
+            label: t.needleType,
+          ),
         FormTextField(
             controller: _amountController,
             label: t.amount,
