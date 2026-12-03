@@ -43,8 +43,7 @@ void main() {
       final id = await db.insert('supply_items', {
         'type': 'medication',
         'name': 'Test Item',
-        'totalDose': '100',
-        'usedDose': '0',
+        'boxes': '[{"total":"100","used":"0"}]',
         'dosePerUnit': '10',
         'molecule': '{"name":"estradiol","unit":"mg"}',
         'administrationRoute': 'oral',
@@ -60,11 +59,11 @@ void main() {
       expect(
         [
           item.first['name'],
-          item.first['totalDose'],
+          item.first['boxes'],
         ],
         [
           'Test Item',
-          '100',
+          '[{"total":"100","used":"0"}]',
         ],
       );
     });
@@ -74,7 +73,7 @@ void main() {
       final id = await db.insert('supply_items', {
         'type': 'other',
         'name': 'Test other Item',
-        'amount': 5,
+        'boxes': '[{"total":"5","used":"0"}]',
         'otherSupplyType': 'wipe',
       });
 
@@ -89,7 +88,7 @@ void main() {
           item.single,
           allOf(
             containsPair('name', 'Test other Item'),
-            containsPair('amount', 5),
+            containsPair('boxes', '[{"total":"5","used":"0"}]'),
             containsPair('otherSupplyType', 'wipe'),
           ));
     });
@@ -98,8 +97,7 @@ void main() {
       final supplyItemId = await db.insert('supply_items', {
         'type': 'medication',
         'name': 'Test Item',
-        'totalDose': '100',
-        'usedDose': '10',
+        'boxes': '[{"total":"100","used":"10"}]',
         'dosePerUnit': '200',
         'molecule': '{"name":"progesterone","unit":"mg"}',
         'administrationRoute': 'oral',
@@ -166,8 +164,7 @@ void main() {
       final supplyItemId = await db.insert('supply_items', {
         'type': 'medication',
         'name': 'Test Item',
-        'totalDose': '100',
-        'usedDose': '10',
+        'boxes': '[{"total":"100","used":"10"}]',
         'dosePerUnit': '200',
         'molecule': '{"name":"progesterone","unit":"mg"}',
         'administrationRoute': 'oral',
