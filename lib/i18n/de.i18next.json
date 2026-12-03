@@ -103,7 +103,7 @@
   "takeMedication": "{{scheduleName}} einnehmen",
   "takeIntake": "Einnahme erfassen",
   "intakeRecorded": "Einnahme erfasst",
-  "needleDeadSpace": "Totraum der Nadel",
+  "deadSpace": "Totraum",
   "notes": "Notizen",
   "microliters": "μL",
   "milliliters": "mL",

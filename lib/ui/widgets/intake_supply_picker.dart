@@ -13,6 +13,7 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
 import 'package:mona/ui/views/supplies/new_item_page.dart';
+import 'package:mona/ui/widgets/nested_navigator.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
 
 class IntakeSupplyPicker extends StatelessWidget {
@@ -104,7 +105,7 @@ class IntakeSupplyPicker extends StatelessWidget {
                 final created = await Navigator.of(context).push(
                   MaterialPageRoute<SupplyItem?>(
                     fullscreenDialog: true,
-                    builder: (_) => NewItemPage(),
+                    builder: (_) => NestedNavigator(initialPage: NewItemPage()),
                   ),
                 );
                 if (created is ConsumableSupplyItem) {

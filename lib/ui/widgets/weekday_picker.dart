@@ -49,6 +49,9 @@ class WeekdayPicker extends StatelessWidget {
                 label: Text(_weekdayName(weekdayFormat, day)),
                 selected: isSelected,
                 showCheckmark: false,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
                 onSelected: (selected) => onDayToggled(day, selected),
               );
             }).toList(),

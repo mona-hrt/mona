@@ -26,7 +26,9 @@ class FormDropdownField<T> extends StatelessWidget {
         initialValue: value,
         decoration: InputDecoration(
           labelText: label,
-          border: const OutlineInputBorder(),
+          border: const OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(24)),
+          ),
         ),
         items: items,
         onChanged: onChanged,

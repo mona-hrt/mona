@@ -87,9 +87,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
   void _refresh() => setState(() {});
 
   void _closeAll() {
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    Navigator.of(context, rootNavigator: true).pop();
   }
 
   Future<void> _addTime() async {
@@ -178,9 +176,7 @@ class _NewScheduleSchedulingPageState extends State<NewScheduleSchedulingPage> {
     Provider.of<MedicationScheduleProvider>(context, listen: false)
         .add(schedule);
 
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    Navigator.of(context, rootNavigator: true).pop();
   }
 
   @override

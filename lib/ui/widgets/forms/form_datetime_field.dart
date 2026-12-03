@@ -38,7 +38,9 @@ class FormDateTimeField extends StatelessWidget {
               controller: TextEditingController(
                   text: DateFormat.yMMMd(locale).format(datetime)),
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                ),
                 labelText: label,
                 errorText: errorText,
                 suffixIcon: errorText != null
@@ -55,7 +57,9 @@ class FormDateTimeField extends StatelessWidget {
               controller:
                   TextEditingController(text: timeFormat.format(datetime)),
               decoration: InputDecoration(
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                ),
                 errorText: errorText,
                 suffixIcon: errorText != null
                     ? Icon(Symbols.error_rounded)

@@ -14,6 +14,7 @@ import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/injection_params.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/delivery_form.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -78,12 +79,26 @@ class DemoData {
   }
 
   void _addConsumableSupplies() {
-    _syringes =
-        _consumable(Syringe(id: _id(), name: 'Syringes 1 mL', amount: 24));
-    _fillNeedles =
-        _consumable(Needle(id: _id(), name: 'Fill needles 18G', amount: 31));
-    _imNeedles = _consumable(Needle(id: _id(), name: 'Needles 23G', amount: 6));
-    _scNeedles = _consumable(Needle(id: _id(), name: 'Needles 27G', amount: 3));
+    _syringes = _consumable(Syringe(
+        id: _id(),
+        name: 'Syringes 1 mL',
+        amount: 24,
+        syringeType: SyringeType.standard));
+    _fillNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Fill needles 18G',
+        amount: 31,
+        needleType: NeedleType.standard));
+    _imNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Needles 23G',
+        amount: 6,
+        needleType: NeedleType.lowDeadSpace));
+    _scNeedles = _consumable(Needle(
+        id: _id(),
+        name: 'Needles 27G',
+        amount: 3,
+        needleType: NeedleType.lowDeadSpace));
     _wipes = _consumable(_other('Alcohol wipes', OtherSupplyType.wipe, 87));
     _bandages = _consumable(_other('Bandages', OtherSupplyType.bandage, 12));
     _consumable(_other('Nitrile gloves', OtherSupplyType.gloves, 0));
@@ -161,7 +176,7 @@ class DemoData {
         placements: [
           subcutaneous ? scSites[i % 4] : (i.isEven ? _leftThigh : _rightThigh)
         ],
-        deadSpace: subcutaneous ? Decimal.fromInt(10) : null,
+        deadSpace: subcutaneous ? CustomDeadSpace(Decimal.fromInt(10)) : null,
         wastedAmount: i == 20 ? Decimal.parse('0.05') : null,
         consumableSupplyItemIds: [
           _syringes.id,
@@ -520,8 +535,8 @@ class DemoData {
       taken[i] = intake;
       used += intake.takenDose +
           supply.getDose(intake.wastedAmount ?? Decimal.zero) +
-          supply.getDose(
-              (intake.deadSpace ?? Decimal.zero) * microlitersToMilliliters);
+          supply.getDose((intake.deadSpace?.value ?? Decimal.zero) *
+              microlitersToMilliliters);
     }
 
     supplyItems.add(supply.copyWith(
@@ -563,7 +578,7 @@ class DemoData {
     InjectionType? injectionType,
     List<Placement> placements = const [],
     List<int> consumableSupplyItemIds = const [],
-    Decimal? deadSpace,
+    DeadSpace? deadSpace,
     Decimal? wastedAmount,
     String? notes,
   }) =>

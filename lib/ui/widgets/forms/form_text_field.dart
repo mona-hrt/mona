@@ -51,7 +51,9 @@ class FormTextField extends StatelessWidget {
               ]
             : null,
         decoration: InputDecoration(
-          border: OutlineInputBorder(),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(24)),
+          ),
           labelText: label,
           suffixText: suffixText,
           errorText: errorText,

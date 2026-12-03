@@ -149,7 +149,7 @@
   "takeMedication": "Przyjmij {{scheduleName}}",
   "takeIntake": "Odnotuj przyjęcie",
   "intakeRecorded": "Przyjęcie odnotowane",
-  "needleDeadSpace": "Martwa przestrzeń igły",
+  "deadSpace": "Martwa przestrzeń",
   "notes": "Notatki",
   "microliters": "μL",
   "milliliters": "mL",

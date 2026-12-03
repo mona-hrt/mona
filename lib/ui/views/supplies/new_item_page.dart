@@ -65,6 +65,7 @@ class _NewItemPageState extends State<NewItemPage> {
       submitButtonKey: const ValueKey('newItemNext'),
       isFormValid: _isFormValid,
       saveChanges: _next,
+      closeAll: () => Navigator.of(context, rootNavigator: true).pop(),
       fields: [
         FormTextField(
           controller: _nameController,

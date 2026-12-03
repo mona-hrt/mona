@@ -149,7 +149,7 @@
   "takeMedication": "{{scheduleName}}",
   "takeIntake": "सेवन करें",
   "intakeRecorded": "दर्ज करना",
-  "needleDeadSpace": "सुई मृत अंतरिक्ष",
+  "deadSpace": "मृत अंतरिक्ष",
   "notes": "नोट",
   "microliters": "μL",
   "milliliters": "एमएल",

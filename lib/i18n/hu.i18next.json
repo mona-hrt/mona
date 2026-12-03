@@ -157,7 +157,7 @@
   "takeMedication": "Vedd be {{scheduleName}}-t",
   "takeIntake": "Bevevés",
   "intakeRecorded": "Bevitel feljegyezve",
-  "needleDeadSpace": "Tű holttér",
+  "deadSpace": "Holttér",
   "notes": "Megjegyzés",
   "injectionType": "Injekció típusa",
   "intramuscular": "Izomba adott",
