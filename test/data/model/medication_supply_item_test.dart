@@ -51,30 +51,6 @@ void main() {
       });
     });
 
-    group('isUsed', () {
-      test('is true when usedDose is greater than zero', () {
-        // Arrange
-        final item = makeMed(usedDose: '1');
-
-        // Act
-        final result = item.isUsed;
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('is false when usedDose is zero', () {
-        // Arrange
-        final item = makeMed(usedDose: '0');
-
-        // Act
-        final result = item.isUsed;
-
-        // Assert
-        expect(result, isFalse);
-      });
-    });
-
     group('isValid', () {
       test('returns true for a fully valid item', () {
         // Arrange
