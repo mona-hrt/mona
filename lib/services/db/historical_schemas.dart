@@ -494,6 +494,24 @@ const String _medicationIntakesV24 = '''
     )
     ''';
 
+const String _supplyItemsV26 = '''
+    CREATE TABLE supply_items(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      type TEXT NOT NULL,
+      name TEXT NOT NULL,
+      boxes TEXT NOT NULL,
+      dosePerUnit TEXT,
+      molecule TEXT,
+      administrationRoute TEXT,
+      ester TEXT,
+      otherSupplyType TEXT,
+      deliveryForm TEXT,
+      dosingBasis TEXT,
+      syringeType TEXT,
+      needleType TEXT
+    )
+    ''';
+
 const Map<int, List<String>> _historicalSchemas = {
   4: [
     _supplyItemsV4,
@@ -623,6 +641,12 @@ const Map<int, List<String>> _historicalSchemas = {
   ],
   25: [
     _supplyItemsV24,
+    _medicationIntakesV24,
+    _medicationSchedulesV21,
+    _bloodTestsV20,
+  ],
+  26: [
+    _supplyItemsV26,
     _medicationIntakesV24,
     _medicationSchedulesV21,
     _bloodTestsV20,

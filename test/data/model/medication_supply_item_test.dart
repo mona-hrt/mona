@@ -51,30 +51,6 @@ void main() {
       });
     });
 
-    group('isUsed', () {
-      test('is true when usedDose is greater than zero', () {
-        // Arrange
-        final item = makeMed(usedDose: '1');
-
-        // Act
-        final result = item.isUsed;
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('is false when usedDose is zero', () {
-        // Arrange
-        final item = makeMed(usedDose: '0');
-
-        // Act
-        final result = item.isUsed;
-
-        // Assert
-        expect(result, isFalse);
-      });
-    });
-
     group('isValid', () {
       test('returns true for a fully valid item', () {
         // Arrange
@@ -142,41 +118,6 @@ void main() {
 
         // Act
         final result = item.isValid();
-
-        // Assert
-        expect(result, isFalse);
-      });
-    });
-
-    group('canUseDose', () {
-      test('returns true when the sum stays within totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '20');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(80));
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('returns true at exactly totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '0');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(100));
-
-        // Assert
-        expect(result, isTrue);
-      });
-
-      test('returns false when the sum exceeds totalDose', () {
-        // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '20');
-
-        // Act
-        final result = item.canUseDose(Decimal.fromInt(81));
 
         // Assert
         expect(result, isFalse);

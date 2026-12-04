@@ -57,7 +57,6 @@ class MedicationSupplyItem extends SupplyItem
   })  : usedDose = usedDose ?? Decimal.zero,
         id = id ?? clock.now().millisecondsSinceEpoch;
 
-  bool get isUsed => usedDose > Decimal.zero;
   Decimal get remainingDose => totalDose - usedDose;
 
   bool isValid() {
@@ -66,10 +65,6 @@ class MedicationSupplyItem extends SupplyItem
         usedDose <= totalDose &&
         name != '' &&
         dosePerUnit > Decimal.zero;
-  }
-
-  bool canUseDose(Decimal doseToUse) {
-    return usedDose + doseToUse <= totalDose;
   }
 
   double getRatio() {
