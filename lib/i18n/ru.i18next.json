@@ -107,7 +107,7 @@
   "takeMedication": "Принять {{scheduleName}}",
   "takeIntake": "Записать приём",
   "intakeRecorded": "Приём записан",
-  "needleDeadSpace": "Мёртвое (пустое) пространство иглы",
+  "deadSpace": "Мёртвое (пустое) пространство",
   "notes": "Заметки",
   "microliters": "мкл",
   "milliliters": "мл",

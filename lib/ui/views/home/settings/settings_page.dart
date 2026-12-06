@@ -185,7 +185,8 @@ class _SettingsPageState extends State<SettingsPage>
 
   Widget _sectionHeader(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding:
+          const EdgeInsets.symmetric(horizontal: contentInset, vertical: 8.0),
       child: Text(title),
     );
   }

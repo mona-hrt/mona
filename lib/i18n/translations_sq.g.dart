@@ -330,7 +330,7 @@ class TranslationsSq extends Translations
   @override
   String get intakeRecorded => 'Marrja u regjistrua';
   @override
-  String get needleDeadSpace => 'Hapësira e vdekur e gjilpërës';
+  String get deadSpace => 'Hapësira e vdekur';
   @override
   String get notes => 'Shënime';
   @override
@@ -952,7 +952,7 @@ extension on TranslationsSq {
           'Merr ${scheduleName}',
       'takeIntake' => 'Regjistro marrjen',
       'intakeRecorded' => 'Marrja u regjistrua',
-      'needleDeadSpace' => 'Hapësira e vdekur e gjilpërës',
+      'deadSpace' => 'Hapësira e vdekur',
       'notes' => 'Shënime',
       'microliters' => 'μL',
       'milliliters' => 'mL',

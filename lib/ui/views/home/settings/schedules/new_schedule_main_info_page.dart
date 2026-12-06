@@ -174,6 +174,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
       submitButtonKey: const ValueKey('newScheduleNext'),
       isFormValid: _isFormValid,
       saveChanges: _next,
+      closeAll: () => Navigator.of(context, rootNavigator: true).pop(),
       avatar: Symbols.prescriptions_rounded,
       fields: <Widget>[
         FormTextField(

@@ -464,8 +464,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Wasted amount'
   String get wastedAmount => 'Wasted amount';
 
+  /// en: 'Add wasted amount'
+  String get addWastedAmount => 'Add wasted amount';
+
   /// en: 'None'
   String get none => 'None';
+
+  /// en: 'Clear'
+  String get clear => 'Clear';
 
   /// en: 'Supply item'
   String get supplyItem => 'Supply item';
@@ -492,8 +498,32 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Intake recorded'
   String get intakeRecorded => 'Intake recorded';
 
-  /// en: 'Needle dead space'
-  String get needleDeadSpace => 'Needle dead space';
+  /// en: 'Dead space'
+  String get deadSpace => 'Dead space';
+
+  /// en: 'Add dead space'
+  String get addDeadSpace => 'Add dead space';
+
+  /// en: 'Suggested'
+  String get suggested => 'Suggested';
+
+  /// en: 'Standard'
+  String get deadSpaceStandard => 'Standard';
+
+  /// en: 'Low dead space syringe'
+  String get deadSpaceLowDeadSpaceSyringe => 'Low dead space syringe';
+
+  /// en: 'Low dead space needle'
+  String get deadSpaceLowDeadSpaceNeedle => 'Low dead space needle';
+
+  /// en: 'Fixed needle syringe'
+  String get deadSpaceFixedNeedle => 'Fixed needle syringe';
+
+  /// en: 'Custom'
+  String get deadSpaceCustom => 'Custom';
+
+  /// en: 'Enter a dead space'
+  String get enterDeadSpace => 'Enter a dead space';
 
   /// en: 'Notes'
   String get notes => 'Notes';
@@ -638,6 +668,30 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Bandages'
   String get bandage => 'Bandages';
 
+  /// en: 'Syringe type'
+  String get syringeType => 'Syringe type';
+
+  /// en: 'Needle type'
+  String get needleType => 'Needle type';
+
+  /// en: 'Not specified'
+  String get notSpecified => 'Not specified';
+
+  /// en: 'Standard'
+  String get syringeTypeStandard => 'Standard';
+
+  /// en: 'Low dead space'
+  String get syringeTypeLowDeadSpace => 'Low dead space';
+
+  /// en: 'Fixed needle'
+  String get syringeTypeFixedNeedle => 'Fixed needle';
+
+  /// en: 'Standard'
+  String get needleTypeStandard => 'Standard';
+
+  /// en: 'Low dead space'
+  String get needleTypeLowDeadSpace => 'Low dead space';
+
   /// en: 'Add'
   String get add => 'Add';
 
@@ -646,6 +700,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Cancel'
   String get cancel => 'Cancel';
+
+  /// en: 'OK'
+  String get ok => 'OK';
 
   /// en: 'Next'
   String get next => 'Next';
@@ -1292,7 +1349,9 @@ extension on Translations {
       'amount' => 'Amount',
       'takenAmount' => 'Taken amount',
       'wastedAmount' => 'Wasted amount',
+      'addWastedAmount' => 'Add wasted amount',
       'none' => 'None',
+      'clear' => 'Clear',
       'supplyItem' => 'Supply item',
       'chooseItem' => 'Choose an item',
       'noItemsToAdd' => 'No items available',
@@ -1302,7 +1361,15 @@ extension on Translations {
           'Take ${scheduleName}',
       'takeIntake' => 'Take intake',
       'intakeRecorded' => 'Intake recorded',
-      'needleDeadSpace' => 'Needle dead space',
+      'deadSpace' => 'Dead space',
+      'addDeadSpace' => 'Add dead space',
+      'suggested' => 'Suggested',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Low dead space syringe',
+      'deadSpaceLowDeadSpaceNeedle' => 'Low dead space needle',
+      'deadSpaceFixedNeedle' => 'Fixed needle syringe',
+      'deadSpaceCustom' => 'Custom',
+      'enterDeadSpace' => 'Enter a dead space',
       'notes' => 'Notes',
       'injectionType' => 'Injection type',
       'intramuscular' => 'Intramuscular',
@@ -1353,9 +1420,18 @@ extension on Translations {
       'needle' => 'Needles',
       'gloves' => 'Gloves',
       'bandage' => 'Bandages',
+      'syringeType' => 'Syringe type',
+      'needleType' => 'Needle type',
+      'notSpecified' => 'Not specified',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Low dead space',
+      'syringeTypeFixedNeedle' => 'Fixed needle',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Low dead space',
       'add' => 'Add',
       'save' => 'Save',
       'cancel' => 'Cancel',
+      'ok' => 'OK',
       'next' => 'Next',
       'delete' => 'Delete',
       'deleteElement' => 'Delete this item?',

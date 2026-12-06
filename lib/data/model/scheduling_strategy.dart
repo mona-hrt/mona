@@ -162,7 +162,7 @@ class IntervalDaysSchedule extends SchedulingStrategy
   }
 
   static String? validateIntervalDays(String? value) =>
-      requiredPositiveInt(value) ??
+      requiredStrictlyPositiveInt(value) ??
       (value!.toInt > maxIntervalDays
           ? t.mustBeAtMost(max: maxIntervalDays)
           : null);
@@ -209,7 +209,7 @@ class DynamicIntervalSchedule extends SchedulingStrategy
   }
 
   static String? validateIntervalDays(String? value) =>
-      requiredPositiveInt(value) ??
+      requiredStrictlyPositiveInt(value) ??
       (value!.toInt > maxIntervalDays
           ? t.mustBeAtMost(max: maxIntervalDays)
           : null);
@@ -481,11 +481,11 @@ class MonthlySchedule extends SchedulingStrategy with MonthlyScheduleMappable {
   }
 
   static String? validateDayOfMonth(String? value) =>
-      requiredPositiveInt(value) ??
+      requiredStrictlyPositiveInt(value) ??
       (value!.toInt > 28 ? t.mustBeBetween1And28 : null);
 
   static String? validateIntervalMonths(String? value) =>
-      requiredPositiveInt(value) ??
+      requiredStrictlyPositiveInt(value) ??
       (value!.toInt > maxIntervalMonths
           ? t.mustBeAtMost(max: maxIntervalMonths)
           : null);

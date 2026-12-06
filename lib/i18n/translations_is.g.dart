@@ -284,8 +284,6 @@ class TranslationsIs extends Translations
   @override
   String get intakeRecorded => 'Inntak skráð';
   @override
-  String get needleDeadSpace => 'Nálardauður rými';
-  @override
   String get notes => 'Glósur';
   @override
   String get microliters => 'μL';
@@ -948,7 +946,6 @@ extension on TranslationsIs {
           'Taktu ${scheduleName}',
       'takeIntake' => 'Taktu inntak',
       'intakeRecorded' => 'Inntak skráð',
-      'needleDeadSpace' => 'Nálardauður rými',
       'notes' => 'Glósur',
       'microliters' => 'μL',
       'milliliters' => 'mL',

@@ -159,7 +159,7 @@ void main() {
       expect(results, expected);
     });
 
-    test('positiveInt works correctly', () {
+    test('strictlyPositiveInt works correctly', () {
       // Arrange
       final cases = [
         // null / empty
@@ -191,7 +191,7 @@ void main() {
 
       // Act
       final results =
-          cases.map((c) => positiveInt(c['value'] as String?)).toList();
+          cases.map((c) => strictlyPositiveInt(c['value'] as String?)).toList();
       final expected = cases.map((c) => c['expected'] as Matcher).toList();
 
       // Assert
@@ -311,8 +311,9 @@ void main() {
       ];
 
       // Act
-      final results =
-          cases.map((c) => requiredPositiveInt(c['value'] as String?)).toList();
+      final results = cases
+          .map((c) => requiredStrictlyPositiveInt(c['value'] as String?))
+          .toList();
       final expected = cases.map((c) => c['expected'] as Matcher).toList();
 
       // Assert

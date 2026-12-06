@@ -345,7 +345,11 @@ class TranslationsFr extends Translations
   @override
   String get wastedAmount => 'Quantité perdue';
   @override
+  String get addWastedAmount => 'Ajouter une quantité perdue';
+  @override
   String get none => 'Aucun';
+  @override
+  String get clear => 'Effacer';
   @override
   String get supplyItem => 'Consommable';
   @override
@@ -364,7 +368,23 @@ class TranslationsFr extends Translations
   @override
   String get intakeRecorded => 'Prise enregistrée';
   @override
-  String get needleDeadSpace => 'Espace mort de l\'aiguille';
+  String get deadSpace => 'Espace mort';
+  @override
+  String get addDeadSpace => 'Ajouter un espace mort';
+  @override
+  String get suggested => 'Suggéré';
+  @override
+  String get deadSpaceStandard => 'Standard';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'Seringue à faible espace mort';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'Aiguille à faible espace mort';
+  @override
+  String get deadSpaceFixedNeedle => 'Seringue à aiguille sertie';
+  @override
+  String get deadSpaceCustom => 'Personnalisé';
+  @override
+  String get enterDeadSpace => 'Saisir un espace mort';
   @override
   String get notes => 'Notes';
   @override
@@ -465,11 +485,29 @@ class TranslationsFr extends Translations
   @override
   String get bandage => 'Pansements';
   @override
+  String get syringeType => 'Type de seringue';
+  @override
+  String get needleType => 'Type d\'aiguille';
+  @override
+  String get notSpecified => 'Non précisé';
+  @override
+  String get syringeTypeStandard => 'Standard';
+  @override
+  String get syringeTypeLowDeadSpace => 'Faible espace mort';
+  @override
+  String get syringeTypeFixedNeedle => 'Aiguille sertie';
+  @override
+  String get needleTypeStandard => 'Standard';
+  @override
+  String get needleTypeLowDeadSpace => 'Faible espace mort';
+  @override
   String get add => 'Ajouter';
   @override
   String get save => 'Enregistrer';
   @override
   String get cancel => 'Annuler';
+  @override
+  String get ok => 'OK';
   @override
   String get next => 'Suivant';
   @override
@@ -1031,7 +1069,9 @@ extension on TranslationsFr {
       'amount' => 'Quantité',
       'takenAmount' => 'Quantité prise',
       'wastedAmount' => 'Quantité perdue',
+      'addWastedAmount' => 'Ajouter une quantité perdue',
       'none' => 'Aucun',
+      'clear' => 'Effacer',
       'supplyItem' => 'Consommable',
       'chooseItem' => 'Choisir un consommable',
       'noItemsToAdd' => 'Aucun élément disponible',
@@ -1041,7 +1081,15 @@ extension on TranslationsFr {
           'Prendre ${scheduleName}',
       'takeIntake' => 'Prendre',
       'intakeRecorded' => 'Prise enregistrée',
-      'needleDeadSpace' => 'Espace mort de l\'aiguille',
+      'deadSpace' => 'Espace mort',
+      'addDeadSpace' => 'Ajouter un espace mort',
+      'suggested' => 'Suggéré',
+      'deadSpaceStandard' => 'Standard',
+      'deadSpaceLowDeadSpaceSyringe' => 'Seringue à faible espace mort',
+      'deadSpaceLowDeadSpaceNeedle' => 'Aiguille à faible espace mort',
+      'deadSpaceFixedNeedle' => 'Seringue à aiguille sertie',
+      'deadSpaceCustom' => 'Personnalisé',
+      'enterDeadSpace' => 'Saisir un espace mort',
       'notes' => 'Notes',
       'injectionType' => 'Type d\'injection',
       'intramuscular' => 'Intramusculaire',
@@ -1094,9 +1142,18 @@ extension on TranslationsFr {
       'needle' => 'Aiguilles',
       'gloves' => 'Gants',
       'bandage' => 'Pansements',
+      'syringeType' => 'Type de seringue',
+      'needleType' => 'Type d\'aiguille',
+      'notSpecified' => 'Non précisé',
+      'syringeTypeStandard' => 'Standard',
+      'syringeTypeLowDeadSpace' => 'Faible espace mort',
+      'syringeTypeFixedNeedle' => 'Aiguille sertie',
+      'needleTypeStandard' => 'Standard',
+      'needleTypeLowDeadSpace' => 'Faible espace mort',
       'add' => 'Ajouter',
       'save' => 'Enregistrer',
       'cancel' => 'Annuler',
+      'ok' => 'OK',
       'next' => 'Suivant',
       'delete' => 'Supprimer',
       'deleteElement' => 'Supprimer cet élément ?',

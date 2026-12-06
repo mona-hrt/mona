@@ -23,7 +23,7 @@ String? positiveDecimal(String? value) {
       : null;
 }
 
-String? positiveInt(String? value) {
+String? strictlyPositiveInt(String? value) {
   if (value.isEmpty) return null;
 
   return value.toIntOrZero <= 0 ? t.mustBePositiveNumber : null;
@@ -42,8 +42,8 @@ String? requiredStrictlyPositiveDecimal(String? value) =>
 String? requiredPositiveDecimal(String? value) =>
     requiredString(value) ?? positiveDecimal(value);
 
-String? requiredPositiveInt(String? value) =>
-    requiredString(value) ?? positiveInt(value);
+String? requiredStrictlyPositiveInt(String? value) =>
+    requiredString(value) ?? strictlyPositiveInt(value);
 
 String? requiredMolecule(Molecule? value) =>
     value == null ? t.requiredField : null;

@@ -113,7 +113,7 @@
   "takeMedication": "Tomar {{scheduleName}}",
   "takeIntake": "Rexistrar toma",
   "intakeRecorded": "Toma rexistrada",
-  "needleDeadSpace": "Espazo morto da agulla",
+  "deadSpace": "Espazo morto",
   "notes": "Notas",
   "microliters": "μL",
   "milliliters": "mL",

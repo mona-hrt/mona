@@ -350,7 +350,7 @@ class TranslationsAr extends Translations
   @override
   String get intakeRecorded => 'تم تسجيل الجرعة';
   @override
-  String get needleDeadSpace => 'الحيز الميت في الإبرة';
+  String get deadSpace => 'الحيز الميت';
   @override
   String get notes => 'ملاحظات';
   @override
@@ -1086,7 +1086,7 @@ extension on TranslationsAr {
           'تناول ${scheduleName}',
       'takeIntake' => 'تسجيل تناول الجرعة',
       'intakeRecorded' => 'تم تسجيل الجرعة',
-      'needleDeadSpace' => 'الحيز الميت في الإبرة',
+      'deadSpace' => 'الحيز الميت',
       'notes' => 'ملاحظات',
       'injectionType' => 'نوع الحقن',
       'intramuscular' => 'حقن عضلي',
