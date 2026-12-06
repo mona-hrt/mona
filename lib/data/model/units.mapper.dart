@@ -33,6 +33,8 @@ class EstradiolUnitMapper extends EnumMapper<EstradiolUnit> {
         return EstradiolUnit.pmol_L;
       case "ng/L":
         return EstradiolUnit.ng_L;
+      case "nmol/L":
+        return EstradiolUnit.nmol_L;
       default:
         throw MapperException.unknownEnumValue(value);
     }
@@ -47,6 +49,8 @@ class EstradiolUnitMapper extends EnumMapper<EstradiolUnit> {
         return "pmol/L";
       case EstradiolUnit.ng_L:
         return "ng/L";
+      case EstradiolUnit.nmol_L:
+        return "nmol/L";
     }
   }
 }
