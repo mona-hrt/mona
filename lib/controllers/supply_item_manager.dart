@@ -27,24 +27,44 @@ class SupplyItemManager {
       doseToUse = -item.usedDose;
     }
 
+    final box = item.boxes.single;
+
     await _supplyItemProvider.updateItem(item.copyWith(
-      usedDose: item.usedDose + doseToUse,
+      boxes: [box.copyWith(used: box.used + doseToUse)],
     ));
   }
 
   /// Uses [quantity] units of the [ConsumableSupplyItem] and updates the database.
   Future<void> use(ConsumableSupplyItem item, {int quantity = 1}) async {
-    final updatedAmount =
-        item.amount - quantity < 0 ? 0 : item.amount - quantity;
+    if (quantity == 0) {
+      return;
+    }
+
+    Decimal decimalQuantity = Decimal.fromInt(quantity);
+
+    if (item.usedAmount + decimalQuantity > item.totalAmount) {
+      decimalQuantity = (item.totalAmount - item.usedAmount);
+    }
+
+    final box = item.boxes.single;
+
     await _supplyItemProvider.updateItem(item.copyWith(
-      amount: updatedAmount,
+      boxes: [box.copyWith(used: box.used + decimalQuantity)],
     ));
   }
 
   /// Puts back [quantity] units of the [ConsumableSupplyItem] and updates the database.
   Future<void> putBack(ConsumableSupplyItem item, {int quantity = 1}) async {
+    Decimal decimalQuantity = Decimal.fromInt(quantity);
+
+    if (item.usedAmount - decimalQuantity < Decimal.zero) {
+      decimalQuantity = item.usedAmount;
+    }
+
+    final box = item.boxes.single;
+
     await _supplyItemProvider.updateItem(item.copyWith(
-      amount: item.amount + quantity,
+      boxes: [box.copyWith(used: box.used - decimalQuantity)],
     ));
   }
 

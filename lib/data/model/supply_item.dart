@@ -5,6 +5,7 @@
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/util/validators.dart';
 
 part 'supply_item.mapper.dart';
@@ -16,6 +17,7 @@ part 'supply_item.mapper.dart';
 abstract class SupplyItem with SupplyItemMappable {
   int get id;
   String get name;
+  List<SupplyBox> get boxes;
 
   // coverage:ignore-start
   static String? validateName(String? value) => requiredString(value);

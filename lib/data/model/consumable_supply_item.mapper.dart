@@ -166,6 +166,7 @@ class ConsumableSupplyItemMapper
       SyringeMapper.ensureInitialized();
       NeedleMapper.ensureInitialized();
       OtherSupplyItemMapper.ensureInitialized();
+      SupplyBoxMapper.ensureInitialized();
     }
     return _instance!;
   }
@@ -184,17 +185,18 @@ class ConsumableSupplyItemMapper
     'name',
     _$name,
   );
-  static int _$amount(ConsumableSupplyItem v) => v.amount;
-  static const Field<ConsumableSupplyItem, int> _f$amount = Field(
-    'amount',
-    _$amount,
+  static List<SupplyBox> _$boxes(ConsumableSupplyItem v) => v.boxes;
+  static const Field<ConsumableSupplyItem, List<SupplyBox>> _f$boxes = Field(
+    'boxes',
+    _$boxes,
+    hook: JsonStringHook(),
   );
 
   @override
   final MappableFields<ConsumableSupplyItem> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #amount: _f$amount,
+    #boxes: _f$boxes,
   };
 
   @override
@@ -235,8 +237,10 @@ abstract class ConsumableSupplyItemCopyWith<
     $R,
     $In extends ConsumableSupplyItem,
     $Out> implements SupplyItemCopyWith<$R, $In, $Out> {
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes;
   @override
-  $R call({int? id, String? name, int? amount});
+  $R call({int? id, String? name, List<SupplyBox>? boxes});
   ConsumableSupplyItemCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
   );
@@ -250,6 +254,7 @@ class SyringeMapper extends SubClassMapperBase<Syringe> {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = SyringeMapper._());
       ConsumableSupplyItemMapper.ensureInitialized().addSubMapper(_instance!);
+      SupplyBoxMapper.ensureInitialized();
       SyringeTypeMapper.ensureInitialized();
     }
     return _instance!;
@@ -262,8 +267,12 @@ class SyringeMapper extends SubClassMapperBase<Syringe> {
   static const Field<Syringe, int> _f$id = Field('id', _$id, opt: true);
   static String _$name(Syringe v) => v.name;
   static const Field<Syringe, String> _f$name = Field('name', _$name);
-  static int _$amount(Syringe v) => v.amount;
-  static const Field<Syringe, int> _f$amount = Field('amount', _$amount);
+  static List<SupplyBox> _$boxes(Syringe v) => v.boxes;
+  static const Field<Syringe, List<SupplyBox>> _f$boxes = Field(
+    'boxes',
+    _$boxes,
+    hook: JsonStringHook(),
+  );
   static SyringeType? _$syringeType(Syringe v) => v.syringeType;
   static const Field<Syringe, SyringeType> _f$syringeType = Field(
     'syringeType',
@@ -275,7 +284,7 @@ class SyringeMapper extends SubClassMapperBase<Syringe> {
   final MappableFields<Syringe> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #amount: _f$amount,
+    #boxes: _f$boxes,
     #syringeType: _f$syringeType,
   };
 
@@ -291,7 +300,7 @@ class SyringeMapper extends SubClassMapperBase<Syringe> {
     return Syringe(
       id: data.dec(_f$id),
       name: data.dec(_f$name),
-      amount: data.dec(_f$amount),
+      boxes: data.dec(_f$boxes),
       syringeType: data.dec(_f$syringeType),
     );
   }
@@ -354,7 +363,15 @@ extension SyringeValueCopy<$R, $Out> on ObjectCopyWith<$R, Syringe, $Out> {
 abstract class SyringeCopyWith<$R, $In extends Syringe, $Out>
     implements ConsumableSupplyItemCopyWith<$R, $In, $Out> {
   @override
-  $R call({int? id, String? name, int? amount, SyringeType? syringeType});
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes;
+  @override
+  $R call({
+    int? id,
+    String? name,
+    List<SupplyBox>? boxes,
+    SyringeType? syringeType,
+  });
   SyringeCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
 
@@ -367,17 +384,24 @@ class _SyringeCopyWithImpl<$R, $Out>
   late final ClassMapperBase<Syringe> $mapper =
       SyringeMapper.ensureInitialized();
   @override
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes => ListCopyWith(
+            $value.boxes,
+            (v, t) => v.copyWith.$chain(t),
+            (v) => call(boxes: v),
+          );
+  @override
   $R call({
     Object? id = $none,
     String? name,
-    int? amount,
+    List<SupplyBox>? boxes,
     Object? syringeType = $none,
   }) =>
       $apply(
         FieldCopyWithData({
           if (id != $none) #id: id,
           if (name != null) #name: name,
-          if (amount != null) #amount: amount,
+          if (boxes != null) #boxes: boxes,
           if (syringeType != $none) #syringeType: syringeType,
         }),
       );
@@ -385,7 +409,7 @@ class _SyringeCopyWithImpl<$R, $Out>
   Syringe $make(CopyWithData data) => Syringe(
         id: data.get(#id, or: $value.id),
         name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
+        boxes: data.get(#boxes, or: $value.boxes),
         syringeType: data.get(#syringeType, or: $value.syringeType),
       );
 
@@ -402,6 +426,7 @@ class NeedleMapper extends SubClassMapperBase<Needle> {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = NeedleMapper._());
       ConsumableSupplyItemMapper.ensureInitialized().addSubMapper(_instance!);
+      SupplyBoxMapper.ensureInitialized();
       NeedleTypeMapper.ensureInitialized();
     }
     return _instance!;
@@ -414,8 +439,12 @@ class NeedleMapper extends SubClassMapperBase<Needle> {
   static const Field<Needle, int> _f$id = Field('id', _$id, opt: true);
   static String _$name(Needle v) => v.name;
   static const Field<Needle, String> _f$name = Field('name', _$name);
-  static int _$amount(Needle v) => v.amount;
-  static const Field<Needle, int> _f$amount = Field('amount', _$amount);
+  static List<SupplyBox> _$boxes(Needle v) => v.boxes;
+  static const Field<Needle, List<SupplyBox>> _f$boxes = Field(
+    'boxes',
+    _$boxes,
+    hook: JsonStringHook(),
+  );
   static NeedleType? _$needleType(Needle v) => v.needleType;
   static const Field<Needle, NeedleType> _f$needleType = Field(
     'needleType',
@@ -427,7 +456,7 @@ class NeedleMapper extends SubClassMapperBase<Needle> {
   final MappableFields<Needle> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #amount: _f$amount,
+    #boxes: _f$boxes,
     #needleType: _f$needleType,
   };
 
@@ -443,7 +472,7 @@ class NeedleMapper extends SubClassMapperBase<Needle> {
     return Needle(
       id: data.dec(_f$id),
       name: data.dec(_f$name),
-      amount: data.dec(_f$amount),
+      boxes: data.dec(_f$boxes),
       needleType: data.dec(_f$needleType),
     );
   }
@@ -495,7 +524,15 @@ extension NeedleValueCopy<$R, $Out> on ObjectCopyWith<$R, Needle, $Out> {
 abstract class NeedleCopyWith<$R, $In extends Needle, $Out>
     implements ConsumableSupplyItemCopyWith<$R, $In, $Out> {
   @override
-  $R call({int? id, String? name, int? amount, NeedleType? needleType});
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes;
+  @override
+  $R call({
+    int? id,
+    String? name,
+    List<SupplyBox>? boxes,
+    NeedleType? needleType,
+  });
   NeedleCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
 
@@ -506,17 +543,24 @@ class _NeedleCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Needle, $Out>
   @override
   late final ClassMapperBase<Needle> $mapper = NeedleMapper.ensureInitialized();
   @override
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes => ListCopyWith(
+            $value.boxes,
+            (v, t) => v.copyWith.$chain(t),
+            (v) => call(boxes: v),
+          );
+  @override
   $R call({
     Object? id = $none,
     String? name,
-    int? amount,
+    List<SupplyBox>? boxes,
     Object? needleType = $none,
   }) =>
       $apply(
         FieldCopyWithData({
           if (id != $none) #id: id,
           if (name != null) #name: name,
-          if (amount != null) #amount: amount,
+          if (boxes != null) #boxes: boxes,
           if (needleType != $none) #needleType: needleType,
         }),
       );
@@ -524,7 +568,7 @@ class _NeedleCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Needle, $Out>
   Needle $make(CopyWithData data) => Needle(
         id: data.get(#id, or: $value.id),
         name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
+        boxes: data.get(#boxes, or: $value.boxes),
         needleType: data.get(#needleType, or: $value.needleType),
       );
 
@@ -541,6 +585,7 @@ class OtherSupplyItemMapper extends SubClassMapperBase<OtherSupplyItem> {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = OtherSupplyItemMapper._());
       ConsumableSupplyItemMapper.ensureInitialized().addSubMapper(_instance!);
+      SupplyBoxMapper.ensureInitialized();
       OtherSupplyTypeMapper.ensureInitialized();
     }
     return _instance!;
@@ -553,10 +598,11 @@ class OtherSupplyItemMapper extends SubClassMapperBase<OtherSupplyItem> {
   static const Field<OtherSupplyItem, int> _f$id = Field('id', _$id, opt: true);
   static String _$name(OtherSupplyItem v) => v.name;
   static const Field<OtherSupplyItem, String> _f$name = Field('name', _$name);
-  static int _$amount(OtherSupplyItem v) => v.amount;
-  static const Field<OtherSupplyItem, int> _f$amount = Field(
-    'amount',
-    _$amount,
+  static List<SupplyBox> _$boxes(OtherSupplyItem v) => v.boxes;
+  static const Field<OtherSupplyItem, List<SupplyBox>> _f$boxes = Field(
+    'boxes',
+    _$boxes,
+    hook: JsonStringHook(),
   );
   static OtherSupplyType _$otherSupplyType(OtherSupplyItem v) =>
       v.otherSupplyType;
@@ -567,7 +613,7 @@ class OtherSupplyItemMapper extends SubClassMapperBase<OtherSupplyItem> {
   final MappableFields<OtherSupplyItem> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #amount: _f$amount,
+    #boxes: _f$boxes,
     #otherSupplyType: _f$otherSupplyType,
   };
 
@@ -583,7 +629,7 @@ class OtherSupplyItemMapper extends SubClassMapperBase<OtherSupplyItem> {
     return OtherSupplyItem(
       id: data.dec(_f$id),
       name: data.dec(_f$name),
-      amount: data.dec(_f$amount),
+      boxes: data.dec(_f$boxes),
       otherSupplyType: data.dec(_f$otherSupplyType),
     );
   }
@@ -651,10 +697,13 @@ extension OtherSupplyItemValueCopy<$R, $Out>
 abstract class OtherSupplyItemCopyWith<$R, $In extends OtherSupplyItem, $Out>
     implements ConsumableSupplyItemCopyWith<$R, $In, $Out> {
   @override
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes;
+  @override
   $R call({
     int? id,
     String? name,
-    int? amount,
+    List<SupplyBox>? boxes,
     OtherSupplyType? otherSupplyType,
   });
   OtherSupplyItemCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
@@ -671,17 +720,24 @@ class _OtherSupplyItemCopyWithImpl<$R, $Out>
   late final ClassMapperBase<OtherSupplyItem> $mapper =
       OtherSupplyItemMapper.ensureInitialized();
   @override
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes => ListCopyWith(
+            $value.boxes,
+            (v, t) => v.copyWith.$chain(t),
+            (v) => call(boxes: v),
+          );
+  @override
   $R call({
     Object? id = $none,
     String? name,
-    int? amount,
+    List<SupplyBox>? boxes,
     OtherSupplyType? otherSupplyType,
   }) =>
       $apply(
         FieldCopyWithData({
           if (id != $none) #id: id,
           if (name != null) #name: name,
-          if (amount != null) #amount: amount,
+          if (boxes != null) #boxes: boxes,
           if (otherSupplyType != null) #otherSupplyType: otherSupplyType,
         }),
       );
@@ -689,7 +745,7 @@ class _OtherSupplyItemCopyWithImpl<$R, $Out>
   OtherSupplyItem $make(CopyWithData data) => OtherSupplyItem(
         id: data.get(#id, or: $value.id),
         name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
+        boxes: data.get(#boxes, or: $value.boxes),
         otherSupplyType: data.get(#otherSupplyType, or: $value.otherSupplyType),
       );
 

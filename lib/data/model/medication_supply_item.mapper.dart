@@ -21,6 +21,7 @@ class MedicationSupplyItemMapper
         DateStringMapper(),
         DecimalStringMapper(),
       ]);
+      SupplyBoxMapper.ensureInitialized();
       MoleculeMapper.ensureInitialized();
       AdministrationRouteMapper.ensureInitialized();
       EsterMapper.ensureInitialized();
@@ -44,21 +45,16 @@ class MedicationSupplyItemMapper
     'name',
     _$name,
   );
-  static Decimal _$totalDose(MedicationSupplyItem v) => v.totalDose;
-  static const Field<MedicationSupplyItem, Decimal> _f$totalDose = Field(
-    'totalDose',
-    _$totalDose,
+  static List<SupplyBox> _$boxes(MedicationSupplyItem v) => v.boxes;
+  static const Field<MedicationSupplyItem, List<SupplyBox>> _f$boxes = Field(
+    'boxes',
+    _$boxes,
+    hook: JsonStringHook(),
   );
   static Decimal _$dosePerUnit(MedicationSupplyItem v) => v.dosePerUnit;
   static const Field<MedicationSupplyItem, Decimal> _f$dosePerUnit = Field(
     'dosePerUnit',
     _$dosePerUnit,
-  );
-  static Decimal _$usedDose(MedicationSupplyItem v) => v.usedDose;
-  static const Field<MedicationSupplyItem, Decimal> _f$usedDose = Field(
-    'usedDose',
-    _$usedDose,
-    opt: true,
   );
   static Molecule _$molecule(MedicationSupplyItem v) => v.molecule;
   static const Field<MedicationSupplyItem, Molecule> _f$molecule = Field(
@@ -90,9 +86,8 @@ class MedicationSupplyItemMapper
   final MappableFields<MedicationSupplyItem> fields = const {
     #id: _f$id,
     #name: _f$name,
-    #totalDose: _f$totalDose,
+    #boxes: _f$boxes,
     #dosePerUnit: _f$dosePerUnit,
-    #usedDose: _f$usedDose,
     #molecule: _f$molecule,
     #administrationRoute: _f$administrationRoute,
     #ester: _f$ester,
@@ -111,9 +106,8 @@ class MedicationSupplyItemMapper
     return MedicationSupplyItem(
       id: data.dec(_f$id),
       name: data.dec(_f$name),
-      totalDose: data.dec(_f$totalDose),
+      boxes: data.dec(_f$boxes),
       dosePerUnit: data.dec(_f$dosePerUnit),
-      usedDose: data.dec(_f$usedDose),
       molecule: data.dec(_f$molecule),
       administrationRoute: data.dec(_f$administrationRoute),
       ester: data.dec(_f$ester),
@@ -184,14 +178,15 @@ abstract class MedicationSupplyItemCopyWith<
     $R,
     $In extends MedicationSupplyItem,
     $Out> implements SupplyItemCopyWith<$R, $In, $Out> {
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes;
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   @override
   $R call({
     int? id,
     String? name,
-    Decimal? totalDose,
+    List<SupplyBox>? boxes,
     Decimal? dosePerUnit,
-    Decimal? usedDose,
     Molecule? molecule,
     AdministrationRoute? administrationRoute,
     Ester? ester,
@@ -212,15 +207,21 @@ class _MedicationSupplyItemCopyWithImpl<$R, $Out>
   late final ClassMapperBase<MedicationSupplyItem> $mapper =
       MedicationSupplyItemMapper.ensureInitialized();
   @override
+  ListCopyWith<$R, SupplyBox, SupplyBoxCopyWith<$R, SupplyBox, SupplyBox>>
+      get boxes => ListCopyWith(
+            $value.boxes,
+            (v, t) => v.copyWith.$chain(t),
+            (v) => call(boxes: v),
+          );
+  @override
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule =>
       $value.molecule.copyWith.$chain((v) => call(molecule: v));
   @override
   $R call({
     Object? id = $none,
     String? name,
-    Decimal? totalDose,
+    List<SupplyBox>? boxes,
     Decimal? dosePerUnit,
-    Object? usedDose = $none,
     Molecule? molecule,
     AdministrationRoute? administrationRoute,
     Object? ester = $none,
@@ -231,9 +232,8 @@ class _MedicationSupplyItemCopyWithImpl<$R, $Out>
         FieldCopyWithData({
           if (id != $none) #id: id,
           if (name != null) #name: name,
-          if (totalDose != null) #totalDose: totalDose,
+          if (boxes != null) #boxes: boxes,
           if (dosePerUnit != null) #dosePerUnit: dosePerUnit,
-          if (usedDose != $none) #usedDose: usedDose,
           if (molecule != null) #molecule: molecule,
           if (administrationRoute != null)
             #administrationRoute: administrationRoute,
@@ -246,9 +246,8 @@ class _MedicationSupplyItemCopyWithImpl<$R, $Out>
   MedicationSupplyItem $make(CopyWithData data) => MedicationSupplyItem(
         id: data.get(#id, or: $value.id),
         name: data.get(#name, or: $value.name),
-        totalDose: data.get(#totalDose, or: $value.totalDose),
+        boxes: data.get(#boxes, or: $value.boxes),
         dosePerUnit: data.get(#dosePerUnit, or: $value.dosePerUnit),
-        usedDose: data.get(#usedDose, or: $value.usedDose),
         molecule: data.get(#molecule, or: $value.molecule),
         administrationRoute: data.get(
           #administrationRoute,

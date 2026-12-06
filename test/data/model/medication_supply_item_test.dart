@@ -5,43 +5,19 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
-import 'package:mona/data/model/delivery_form.dart';
-import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 
-MedicationSupplyItem makeMed({
-  int id = 1,
-  String name = 'Med',
-  String totalDose = '100',
-  String usedDose = '0',
-  String dosePerUnit = '1',
-  Molecule? molecule,
-  AdministrationRoute route = AdministrationRoute.oral,
-  Ester? ester,
-  DeliveryForm? deliveryForm,
-}) {
-  return MedicationSupplyItem(
-    id: id,
-    name: name,
-    totalDose: Decimal.parse(totalDose),
-    usedDose: Decimal.parse(usedDose),
-    dosePerUnit: Decimal.parse(dosePerUnit),
-    molecule: molecule ?? KnownMolecules.estradiol,
-    administrationRoute: route,
-    ester: ester,
-    deliveryForm: deliveryForm,
-    dosingBasis: DosingBasis.mass,
-  );
-}
+import '../../fixtures.dart';
 
 void main() {
   group('MedicationSupplyItem', () {
     group('remainingDose', () {
       test('returns totalDose minus usedDose', () {
         // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '30');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('100'), usedDose: Decimal.parse('30'));
 
         // Act
         final remaining = item.remainingDose;
@@ -54,11 +30,11 @@ void main() {
     group('isValid', () {
       test('returns true for a fully valid item', () {
         // Arrange
-        final item = makeMed(
+        final item = aMedicationSupplyItem(
           name: 'Valid',
-          totalDose: '100',
-          usedDose: '50',
-          dosePerUnit: '10',
+          totalDose: Decimal.parse('100'),
+          usedDose: Decimal.parse('50'),
+          dosePerUnit: Decimal.parse('10'),
         );
 
         // Act
@@ -70,7 +46,7 @@ void main() {
 
       test('returns false when name is empty', () {
         // Arrange
-        final item = makeMed(name: '');
+        final item = aMedicationSupplyItem(name: '');
 
         // Act
         final result = item.isValid();
@@ -81,7 +57,8 @@ void main() {
 
       test('returns false when totalDose is zero', () {
         // Arrange
-        final item = makeMed(totalDose: '0');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('0'), usedDose: Decimal.parse('0'));
 
         // Act
         final result = item.isValid();
@@ -92,7 +69,8 @@ void main() {
 
       test('returns false when usedDose is negative', () {
         // Arrange
-        final item = makeMed(totalDose: '10', usedDose: '-1');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('10'), usedDose: Decimal.parse('-1'));
 
         // Act
         final result = item.isValid();
@@ -103,7 +81,8 @@ void main() {
 
       test('returns false when usedDose exceeds totalDose', () {
         // Arrange
-        final item = makeMed(totalDose: '10', usedDose: '11');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('10'), usedDose: Decimal.parse('11'));
 
         // Act
         final result = item.isValid();
@@ -114,7 +93,7 @@ void main() {
 
       test('returns false when concentration is zero', () {
         // Arrange
-        final item = makeMed(dosePerUnit: '0');
+        final item = aMedicationSupplyItem(dosePerUnit: Decimal.parse('0'));
 
         // Act
         final result = item.isValid();
@@ -127,7 +106,8 @@ void main() {
     group('getRatio', () {
       test('returns 1.0 when nothing has been used', () {
         // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '0');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('100'), usedDose: Decimal.parse('0'));
 
         // Act
         final ratio = item.getRatio();
@@ -138,7 +118,8 @@ void main() {
 
       test('returns 0.0 when fully used', () {
         // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '100');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('100'), usedDose: Decimal.parse('100'));
 
         // Act
         final ratio = item.getRatio();
@@ -149,7 +130,8 @@ void main() {
 
       test('returns 0.5 when half used', () {
         // Arrange
-        final item = makeMed(totalDose: '100', usedDose: '50');
+        final item = aMedicationSupplyItem(
+            totalDose: Decimal.parse('100'), usedDose: Decimal.parse('50'));
 
         // Act
         final ratio = item.getRatio();
@@ -162,7 +144,7 @@ void main() {
     group('getAmount', () {
       test('returns dose divided by concentration', () {
         // Arrange
-        final item = makeMed(dosePerUnit: '2.5');
+        final item = aMedicationSupplyItem(dosePerUnit: Decimal.parse('2.5'));
 
         // Act
         final amount = item.getAmount(Decimal.fromInt(10));
@@ -173,7 +155,7 @@ void main() {
 
       test('returns zero for a zero dose', () {
         // Arrange
-        final item = makeMed(dosePerUnit: '2.5');
+        final item = aMedicationSupplyItem(dosePerUnit: Decimal.parse('2.5'));
 
         // Act
         final amount = item.getAmount(Decimal.zero);
@@ -186,7 +168,7 @@ void main() {
     group('getDose', () {
       test('returns amount times concentration', () {
         // Arrange
-        final item = makeMed(dosePerUnit: '2.5');
+        final item = aMedicationSupplyItem(dosePerUnit: Decimal.parse('2.5'));
 
         // Act
         final dose = item.getDose(Decimal.parse('4'));
@@ -197,7 +179,7 @@ void main() {
 
       test('returns zero for a zero amount', () {
         // Arrange
-        final item = makeMed(dosePerUnit: '2.5');
+        final item = aMedicationSupplyItem(dosePerUnit: Decimal.parse('2.5'));
 
         // Act
         final dose = item.getDose(Decimal.zero);

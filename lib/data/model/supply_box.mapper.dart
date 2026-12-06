@@ -15,6 +15,7 @@ class SupplyBoxMapper extends ClassMapperBase<SupplyBox> {
   static SupplyBoxMapper ensureInitialized() {
     if (_instance == null) {
       MapperContainer.globals.use(_instance = SupplyBoxMapper._());
+      MapperContainer.globals.useAll([DecimalStringMapper()]);
     }
     return _instance!;
   }
@@ -25,7 +26,11 @@ class SupplyBoxMapper extends ClassMapperBase<SupplyBox> {
   static Decimal _$total(SupplyBox v) => v.total;
   static const Field<SupplyBox, Decimal> _f$total = Field('total', _$total);
   static Decimal _$used(SupplyBox v) => v.used;
-  static const Field<SupplyBox, Decimal> _f$used = Field('used', _$used);
+  static const Field<SupplyBox, Decimal> _f$used = Field(
+    'used',
+    _$used,
+    opt: true,
+  );
 
   @override
   final MappableFields<SupplyBox> fields = const {
@@ -109,10 +114,10 @@ class _SupplyBoxCopyWithImpl<$R, $Out>
   late final ClassMapperBase<SupplyBox> $mapper =
       SupplyBoxMapper.ensureInitialized();
   @override
-  $R call({Decimal? total, Decimal? used}) => $apply(
+  $R call({Decimal? total, Object? used = $none}) => $apply(
         FieldCopyWithData({
           if (total != null) #total: total,
-          if (used != null) #used: used,
+          if (used != $none) #used: used,
         }),
       );
   @override

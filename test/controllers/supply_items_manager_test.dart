@@ -88,7 +88,7 @@ void main() {
         await manager.use(item);
 
         // Assert
-        expect(updatedItem.amount, item.amount - 1);
+        expect(updatedItem.remainingAmount, item.remainingAmount - Decimal.one);
       });
 
       test('clamps amount at zero when already empty', () async {
@@ -103,7 +103,18 @@ void main() {
         await manager.use(item);
 
         // Assert
-        expect(updatedItem.amount, 0);
+        expect(updatedItem.remainingAmount, Decimal.zero);
+      });
+
+      test('does not update the item for a zero quantity', () async {
+        // Arrange
+        final item = aConsumableSupplyItem(amount: 5);
+
+        // Act
+        await manager.use(item, quantity: 0);
+
+        // Assert
+        verifyNever(mockSupplyItemProvider.updateItem(any));
       });
     });
 
@@ -120,7 +131,22 @@ void main() {
         await manager.putBack(item);
 
         // Assert
-        expect(updatedItem.amount, item.amount + 1);
+        expect(updatedItem.remainingAmount, item.remainingAmount + Decimal.one);
+      });
+
+      test('keeps used at zero when nothing was used', () async {
+        // Arrange
+        late ConsumableSupplyItem updatedItem;
+        final item = aConsumableSupplyItem(amount: 5, used: 0);
+        when(mockSupplyItemProvider.updateItem(any)).thenAnswer((inv) async {
+          updatedItem = inv.positionalArguments.first as ConsumableSupplyItem;
+        });
+
+        // Act
+        await manager.putBack(item);
+
+        // Assert
+        expect(updatedItem.usedAmount, Decimal.zero);
       });
     });
 

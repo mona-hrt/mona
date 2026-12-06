@@ -171,11 +171,17 @@ class _EditItemPageState extends State<EditItemPage> {
     final ester = _useEsterField ? _ester : null;
     final dosingBasis = _supportsReleaseRate ? _dosingBasis : DosingBasis.mass;
 
+    final updatedBoxes = [
+      widget.item.boxes.single.copyWith(
+        total: totalDose,
+        used: usedDose,
+      )
+    ];
+
     final updatedItem = widget.item.copyWith(
       name: _nameController.text,
-      totalDose: totalDose,
+      boxes: updatedBoxes,
       dosePerUnit: dosePerUnit,
-      usedDose: usedDose,
       molecule: _molecule,
       administrationRoute: _administrationRoute,
       ester: ester,

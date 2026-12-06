@@ -98,14 +98,18 @@ extension MedicationSupplyItemL10n on MedicationSupplyItem {
 }
 
 extension ConsumableSupplyItemL10n on ConsumableSupplyItem {
-  String get localizedSummary => switch (this) {
-        Syringe() => t.syringeRemaining(count: amount),
-        Needle() => t.needleRemaining(count: amount),
-        OtherSupplyItem(otherSupplyType: OtherSupplyType.wipe) =>
-          t.wipeRemaining(count: amount),
-        OtherSupplyItem(otherSupplyType: OtherSupplyType.gloves) =>
-          t.glovesRemaining(count: amount),
-        OtherSupplyItem(otherSupplyType: OtherSupplyType.bandage) =>
-          t.bandageRemaining(count: amount),
-      };
+  String get localizedSummary {
+    final amount = remainingAmount.toDouble().toInt();
+
+    return switch (this) {
+      Syringe() => t.syringeRemaining(count: amount),
+      Needle() => t.needleRemaining(count: amount),
+      OtherSupplyItem(otherSupplyType: OtherSupplyType.wipe) =>
+        t.wipeRemaining(count: amount),
+      OtherSupplyItem(otherSupplyType: OtherSupplyType.gloves) =>
+        t.glovesRemaining(count: amount),
+      OtherSupplyItem(otherSupplyType: OtherSupplyType.bandage) =>
+        t.bandageRemaining(count: amount),
+    };
+  }
 }

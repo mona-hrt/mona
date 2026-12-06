@@ -19,6 +19,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -298,8 +299,8 @@ void main() {
           expect(
             updatedItems,
             unorderedMatches([
-              _consumable(id: syringe.id, amount: syringe.amount - 1),
-              _consumable(id: needle.id, amount: needle.amount - 1),
+              _consumable(id: syringe.id, amount: 4),
+              _consumable(id: needle.id, amount: 2),
             ]),
           );
         });
@@ -574,8 +575,8 @@ void main() {
           expect(
             updatedItems,
             unorderedMatches([
-              _consumable(id: syringe.id, amount: syringe.amount + 1),
-              _consumable(id: needle.id, amount: needle.amount + 1),
+              _consumable(id: syringe.id, amount: 6),
+              _consumable(id: needle.id, amount: 4),
             ]),
           );
         });
@@ -1631,8 +1632,14 @@ void main() {
         (
           'a standard syringe and a standard needle',
           [
-            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
-            Needle(name: 'n', amount: 1, needleType: NeedleType.standard),
+            Syringe(
+                name: 's',
+                boxes: [SupplyBox(total: Decimal.one)],
+                syringeType: SyringeType.standard),
+            Needle(
+                name: 'n',
+                boxes: [SupplyBox(total: Decimal.one)],
+                needleType: NeedleType.standard),
           ],
           DeadSpacePreset.standard,
         ),
@@ -1640,46 +1647,69 @@ void main() {
           'a low dead space syringe and a standard needle',
           [
             Syringe(
-                name: 's', amount: 1, syringeType: SyringeType.lowDeadSpace),
-            Needle(name: 'n', amount: 1, needleType: NeedleType.standard),
+                name: 's',
+                boxes: [SupplyBox(total: Decimal.one)],
+                syringeType: SyringeType.lowDeadSpace),
+            Needle(
+                name: 'n',
+                boxes: [SupplyBox(total: Decimal.one)],
+                needleType: NeedleType.standard),
           ],
           DeadSpacePreset.lowDeadSpaceSyringe,
         ),
         (
           'a standard syringe with a standard and a low dead space needle',
           [
-            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
-            Needle(name: 'n1', amount: 1, needleType: NeedleType.standard),
-            Needle(name: 'n2', amount: 1, needleType: NeedleType.lowDeadSpace),
+            Syringe(
+                name: 's',
+                boxes: [SupplyBox(total: Decimal.one)],
+                syringeType: SyringeType.standard),
+            Needle(
+                name: 'n1',
+                boxes: [SupplyBox(total: Decimal.one)],
+                needleType: NeedleType.standard),
+            Needle(
+                name: 'n2',
+                boxes: [SupplyBox(total: Decimal.one)],
+                needleType: NeedleType.lowDeadSpace),
           ],
           DeadSpacePreset.lowDeadSpaceNeedle,
         ),
         (
           'a fixed-needle syringe alone',
           [
-            Syringe(name: 's', amount: 1, syringeType: SyringeType.fixedNeedle),
+            Syringe(
+                name: 's',
+                boxes: [SupplyBox(total: Decimal.one)],
+                syringeType: SyringeType.fixedNeedle),
           ],
           DeadSpacePreset.fixedNeedle,
         ),
         (
           'a standard syringe alone',
           [
-            Syringe(name: 's', amount: 1, syringeType: SyringeType.standard),
+            Syringe(
+                name: 's',
+                boxes: [SupplyBox(total: Decimal.one)],
+                syringeType: SyringeType.standard),
           ],
           null,
         ),
         (
           'a low dead space needle alone',
           [
-            Needle(name: 'n', amount: 1, needleType: NeedleType.lowDeadSpace),
+            Needle(
+                name: 'n',
+                boxes: [SupplyBox(total: Decimal.one)],
+                needleType: NeedleType.lowDeadSpace),
           ],
           null,
         ),
         (
           'an untyped syringe and an untyped needle',
           [
-            Syringe(name: 's', amount: 1),
-            Needle(name: 'n', amount: 1),
+            Syringe(name: 's', boxes: [SupplyBox(total: Decimal.one)]),
+            Needle(name: 'n', boxes: [SupplyBox(total: Decimal.one)]),
           ],
           null,
         ),
@@ -1702,7 +1732,10 @@ void main() {
 
     group('updatedDeadSpaceWithConsumables', () {
       final fixedNeedleSyringe = [
-        Syringe(name: 's', amount: 1, syringeType: SyringeType.fixedNeedle),
+        Syringe(
+            name: 's',
+            boxes: [SupplyBox(total: Decimal.one)],
+            syringeType: SyringeType.fixedNeedle),
       ];
       final standard = PresetDeadSpace(DeadSpacePreset.standard);
       final custom = CustomDeadSpace(Decimal.fromInt(40));
@@ -1793,9 +1826,8 @@ void main() {
 
 TypeMatcher<ConsumableSupplyItem> _consumable(
         {required int id, required int amount}) =>
-    isA<ConsumableSupplyItem>()
-        .having((g) => g.id, 'id', id)
-        .having((g) => g.amount, 'amount', amount);
+    isA<ConsumableSupplyItem>().having((g) => g.id, 'id', id).having(
+        (g) => g.remainingAmount, 'remainingAmount', Decimal.fromInt(amount));
 
 TypeMatcher<MedicationSupplyItem> _medication({
   required int id,

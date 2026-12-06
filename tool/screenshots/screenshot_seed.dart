@@ -12,6 +12,7 @@ import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/services/db/app_database.dart';
@@ -183,8 +184,7 @@ Future<void> _insertSupplies(Database db) async {
   final vial = MedicationSupplyItem(
     id: 401,
     name: 'Estradiol Enanthate 20 mg/mL',
-    totalDose: _d('200'),
-    usedDose: _d('40'),
+    boxes: [SupplyBox(total: _d('200'), used: _d('40'))],
     dosePerUnit: _d('20'),
     molecule: KnownMolecules.estradiol,
     administrationRoute: AdministrationRoute.injection,
@@ -195,8 +195,7 @@ Future<void> _insertSupplies(Database db) async {
   final gel = MedicationSupplyItem(
     id: 402,
     name: 'Estradiol gel 0.06%',
-    totalDose: _d('80'),
-    usedDose: _d('25'),
+    boxes: [SupplyBox(total: _d('80'), used: _d('25'))],
     dosePerUnit: _d('0.6'),
     molecule: KnownMolecules.estradiol,
     administrationRoute: AdministrationRoute.gel,
@@ -206,13 +205,13 @@ Future<void> _insertSupplies(Database db) async {
   final syringes = Syringe(
     id: 403,
     name: 'Syringes',
-    amount: 30,
+    boxes: [SupplyBox(total: _d('30'))],
   );
 
   final needles = Needle(
     id: 404,
     name: 'Needles',
-    amount: 25,
+    boxes: [SupplyBox(total: _d('25'))],
   );
 
   for (final item in <SupplyItem>[vial, gel, syringes, needles]) {
