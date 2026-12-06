@@ -1,15 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Hexyliae
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
+import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -346,6 +350,33 @@ class _SettingsPageState extends State<SettingsPage>
                 value: preferencesService.hrtCounterEnabled,
                 onChanged: (value) =>
                     preferencesService.setHrtCounterEnabled(value),
+              ),
+              TappableListTile(
+                title: t.hrtStartDate,
+                subtitle: preferencesService.hrtStartDate
+                        ?.format(DateFormat.yMMMd(context.intlLanguageTag)) ??
+                    t.hrtStartDateDefault,
+                trailing: preferencesService.hrtStartDate == null
+                    ? const Icon(Symbols.calendar_today_rounded)
+                    : IconButton(
+                        icon: const Icon(Symbols.close_rounded),
+                        tooltip: t.clear,
+                        onPressed: () =>
+                            preferencesService.setHrtStartDate(null),
+                      ),
+                onTap: () async {
+                  final picked = await showDatePicker(
+                    context: context,
+                    initialDate:
+                        (preferencesService.hrtStartDate ?? Date.today())
+                            .toDateTime(),
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime.now(),
+                  );
+                  if (picked == null) return;
+                  await preferencesService.setHrtStartDate(Date(
+                      year: picked.year, month: picked.month, day: picked.day));
+                },
               ),
             ],
           ),

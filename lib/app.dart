@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Robin Hirst "RobinHirst11"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -74,6 +75,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
+      _preferencesService.addListener(_regenerateHomeWidget);
       _regenerateHomeWidget();
 
       _medicationScheduleProvider.addListener(_routeLaunchTap);
@@ -92,6 +94,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _preferencesService.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
+      _preferencesService.removeListener(_regenerateHomeWidget);
       _medicationScheduleProvider.removeListener(_routeLaunchTap);
       _medicationIntakeProvider.removeListener(_routeLaunchTap);
     }
@@ -111,6 +114,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     _homeWidgetService.sync(
       _medicationIntakeProvider,
       _localeProvider,
+      hrtStartDate: _preferencesService.hrtStartDate,
     );
   }
 
