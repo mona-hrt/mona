@@ -7,6 +7,7 @@
 import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
@@ -27,7 +28,7 @@ import 'package:provider/provider.dart';
 
 class _ChartConstants {
   static const double maxYPadding = 1.1;
-  static const double maxYClamp = 50;
+  static const int maxYClampPgMl = 50;
   static const double labelFontSize = 12;
   static const double titleFontSize = 14;
   static const double axesPadding = 8.0;
@@ -105,7 +106,10 @@ class _MainGraphState extends State<MainGraph> {
     final double dataMinY = [...spots, ...bloodSpots]
         .map((s) => s.y)
         .fold(double.infinity, math.min);
-    final double computedMaxY = math.max(dataMaxY, _ChartConstants.maxYClamp);
+    final double maxYClamp = EstradiolUnit.pg_mL
+        .convert(Decimal.fromInt(_ChartConstants.maxYClampPgMl), unit)
+        .toDouble();
+    final double computedMaxY = math.max(dataMaxY, maxYClamp);
     final double maxY =
         widget.isPanning ? (_lastMaxY ?? computedMaxY) : computedMaxY;
     final double minY =
