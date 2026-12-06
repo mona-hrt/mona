@@ -31,12 +31,21 @@
         "https://i.imgur.com/vuSqW2l.png",
         "https://i.imgur.com/5cjzlB0.png"
       ],
-      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.26.0/mona-1.26.0.ipa",
-      "size": 11957537,
-      "version": "1.26.0",
-      "versionDate": "2026-11-29T15:47:48Z",
-      "versionDescription": "New:\n\n- Calibration is coming to Mona! The estradiol simulator now uses blood tests to give you a more accurate estimation.\n- Daily and weekly schedules now don't send notifications when they're already taken.",
+      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.27.0/mona-1.27.0.ipa",
+      "size": 12015213,
+      "version": "1.27.0",
+      "versionDate": "2026-12-06T18:13:51Z",
+      "versionDescription": "New:\n\n- You can now specify the dead space of your syringes and needles.\n- When taking a medication, easy to use presets have been added to the dead space option. Adding syringe and needle items automatically picks the correct dead space.",
       "versions": [
+        {
+          "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.27.0/mona-1.27.0.ipa",
+          "size": 12015213,
+          "version": "1.27.0",
+          "buildVersion": "38",
+          "date": "2026-12-06T18:13:51Z",
+          "localizedDescription": "New:\n\n- You can now specify the dead space of your syringes and needles.\n- When taking a medication, easy to use presets have been added to the dead space option. Adding syringe and needle items automatically picks the correct dead space.",
+          "minOSVersion": "13.0"
+        },
         {
           "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.26.0/mona-1.26.0.ipa",
           "size": 11957537,

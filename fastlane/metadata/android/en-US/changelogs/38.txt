@@ -1,0 +1,4 @@
+New:
+
+- You can now specify the dead space of your syringes and needles.
+- When taking a medication, easy to use presets have been added to the dead space option. Adding syringe and needle items automatically picks the correct dead space.
