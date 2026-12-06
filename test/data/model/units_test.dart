@@ -45,6 +45,30 @@ void main() {
         into: EstradiolUnit.pmol_L,
         expected: '734.2'
       ),
+      (
+        value: '200',
+        from: EstradiolUnit.pg_mL,
+        into: EstradiolUnit.nmol_L,
+        expected: '0.7342'
+      ),
+      (
+        value: '0.7',
+        from: EstradiolUnit.nmol_L,
+        into: EstradiolUnit.pg_mL,
+        expected: '190.68'
+      ),
+      (
+        value: '0.7',
+        from: EstradiolUnit.nmol_L,
+        into: EstradiolUnit.pmol_L,
+        expected: '700'
+      ),
+      (
+        value: '700',
+        from: EstradiolUnit.pmol_L,
+        into: EstradiolUnit.nmol_L,
+        expected: '0.7'
+      ),
     ];
 
     for (final c in estradiolCases) {
