@@ -157,7 +157,6 @@
   "takeMedication": "{{scheduleName}} al",
   "takeIntake": "Alımı yap",
   "intakeRecorded": "Giriş kaydedildi",
-  "needleDeadSpace": "İğne ölü alanı",
   "notes": "Notlar",
   "injectionType": "Enjeksiyon tipi",
   "intramuscular": "Kas içi",

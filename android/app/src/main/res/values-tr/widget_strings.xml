@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">HRT\'deki Süre</string>
+    <string name="hrt_widget_description">Ne zamandır HRT\'de olduğunu ve kaç giriş yaptığını göster</string>
+    <string name="hrt_home_widget_placeholder">İlk girişini yapmak için Mona\'yı aç</string>
+    <string name="hrt_widget_preview_sample">8 aydır HRT\'de</string>
+    <string name="hrt_widget_preview_intake_sample">16 giriş yapıldı</string>
+</resources>

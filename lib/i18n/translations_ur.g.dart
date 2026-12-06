@@ -54,7 +54,7 @@ class TranslationsUr extends Translations
 
   // Translations
   @override
-  String get appTitle => 'Mona';
+  String get appTitle => 'مونا';
   @override
   String get nav_home => 'مونا';
   @override
@@ -320,7 +320,7 @@ class TranslationsUr extends Translations
   @override
   String get noItemsToAdd => 'کوئی شے دستیاب نہیں';
   @override
-  String get injectionSide => 'ٹیکا';
+  String get injectionSide => 'ٹیکا سائیڈ';
   @override
   String get deleteIntake => 'اس مدخل کو حذف کیا جائے؟';
   @override
@@ -330,6 +330,374 @@ class TranslationsUr extends Translations
   String get takeIntake => 'مدخل لیجیے';
   @override
   String get intakeRecorded => 'مدخل ریکارڈ ہوا';
+  @override
+  String get getInvolved => 'منصوبے کا حصہ بنیں';
+  @override
+  String get reportBug => 'خطا درج کریں';
+  @override
+  String get reportBugDescription => 'گٹ حب پر مسئلہ کھو لیں';
+  @override
+  String get translateApp => 'اس ایپ کا ترجمہ کریں';
+  @override
+  String get translateAppDescription =>
+      'مونا کو ویب لٹ پر ترجمہ کرنے میں مدد کریں';
+  @override
+  String get missingTranslation => 'کوئی ترجمہ غائب ہے؟';
+  @override
+  String get donate => 'عطیہ کریں';
+  @override
+  String get donateDescription =>
+      '\u202B\u202B\u202Bمونا کی Ko-fi پر پاسداری کریں';
+  @override
+  String get backupSaved => 'ذخیرہ حفظ ہوا';
+  @override
+  String get secretSettings => 'خفیہ ترتیبات';
+  @override
+  String get slimeMode => 'سلائم اسلوب';
+  @override
+  String get LevelsCalibration => 'قطر سنجی';
+  @override
+  String get LevelsCalibrationDescription => 'بلڈ ٹیسٹ کی بنا پر قطر سنجی';
+  @override
+  String get notes => '\u202Bکیفیت نامہ (نوٹس)';
+  @override
+  String get injectionType => 'ٹیکا کی قسم';
+  @override
+  String get intramuscular => '\u202Bعضلاتی (intramuscular)';
+  @override
+  String get subcutaneous => 'زیر جلدی';
+  @override
+  String get microliters => 'μL';
+  @override
+  String get milliliters => 'mL';
+  @override
+  String get empty_levels =>
+      'شروعات کے لئے بلڈ ٹیسٹ یا ایسٹراڈیول (مہیجۂ زن) ٹیکا شامل کریں';
+  @override
+  String get bloodTestsTitle => 'بلڈ ٹیسٹس';
+  @override
+  String get estradiolLevelsTitle => 'ایسٹراڈیول (مہیجۂ زن) سطحیں';
+  @override
+  String get week => 'ہفتہ';
+  @override
+  String get twoWeeks => '۲ ہفتے';
+  @override
+  String get threeMonths => '۳ مہینے';
+  @override
+  String get sixMonths => '۶ مہینے';
+  @override
+  String get month => 'مہینہ';
+  @override
+  String get year => 'سال';
+  @override
+  String get empty_blood_tests =>
+      '\u202B\u202B\u202B\u202B\u202Bلیے گئے بلڈ ٹیسٹس ادھر نمودار ہوں گے۔ شامل بٹن کو استعمال کر کے شروعات کریں!';
+  @override
+  String get addBloodTest => 'بلڈ ٹیسٹ شامل کریں';
+  @override
+  String get editBloodTest => 'بلڈ ٹیسٹ کی ترمیم';
+  @override
+  String get newBloodTest => 'نیا بلڈ ٹیسٹ';
+  @override
+  String get deleteBloodTest => 'اس بلڈ ٹیسٹ کو ہرج کیا جائے؟';
+  @override
+  String get estradiolLevelLabel => 'ایسٹراڈیول (مہیجۂ زن) سطح';
+  @override
+  String get testosteroneLevelLabel => 'ٹیسٹاسٹیرون سطح';
+  @override
+  String get bloodTestDateLabel => 'ٹیسٹ کی تاریخ';
+  @override
+  String chartNowConcentration({required Object value}) =>
+      'ابھی \u202B${value}';
+  @override
+  String chartBloodTestLevelTooltip(
+          {required Object date, required Object level}) =>
+      '\u202B\u202B\u202B${date}: ${level}';
+  @override
+  String chartLevelTooltip({required Object date, required Object level}) =>
+      '\u202B\u202B${date}: ${level}';
+  @override
+  String get empty_supplies =>
+      'کوئی سپلائِ نہیں۔ شروع کرنے کے لئے شے شامل کریں۔';
+  @override
+  String get newItem => 'نئی شے';
+  @override
+  String get adminRoute => 'انتظامیہ رستہ';
+  @override
+  String get totalAmount => 'کل مقدار';
+  @override
+  String get concentration => 'مرکوزیت';
+  @override
+  String dosePerUnitLabel({required Object unit}) =>
+      'خوراک فی \u202B\u202B\u202B${unit}';
+  @override
+  String get editItem => 'شے کی ترمیم کریں';
+  @override
+  String get usedAmount => 'استعمال شدہ مقدار';
+  @override
+  String deleteItem({required Object name}) =>
+      '\u202B\u202B\u202B${name} کو ہرج کیا جائے؟';
+  @override
+  String get allItemsFilter => 'کل';
+  @override
+  String get medicationItemsFilter => 'دوا';
+  @override
+  String get genericItems => 'قابل صرف (کنسیومیبلز)';
+  @override
+  String get medicationItemType => 'دوا';
+  @override
+  String get genericItemType => 'قابل صرف (کنسیومیبل)';
+  @override
+  String get supplyType => 'قسم';
+  @override
+  String get syringe => 'محاقن (سرنجیں)';
+  @override
+  String get wipe => 'وائپپس';
+  @override
+  String get needle => 'سوئیاں';
+  @override
+  String get gloves => 'بند دستے';
+  @override
+  String get bandage => 'پٹیاں';
+  @override
+  String get addWastedAmount => 'ضائع کردہ مقدار شامل کریں';
+  @override
+  String get clear => 'صاف';
+  @override
+  String get deadSpace => 'مردہ جگہ';
+  @override
+  String get addDeadSpace => 'مردہ جگہ شامل کریں';
+  @override
+  String get suggested => 'تجویز کردہ';
+  @override
+  String get deadSpaceStandard => 'معیاری';
+  @override
+  String get deadSpaceLowDeadSpaceSyringe => 'کم مردہ جگہ ولی سرنج';
+  @override
+  String get deadSpaceLowDeadSpaceNeedle => 'کم مردہ جگہ والی سوئی';
+  @override
+  String get deadSpaceFixedNeedle => 'مقرر کردہ سوئی سرنج';
+  @override
+  String get deadSpaceCustom => 'حسب ضرورت';
+  @override
+  String get enterDeadSpace => 'مردہ جگہ درج کریں';
+  @override
+  String get syringeType => 'سرنج کی قسم';
+  @override
+  String get needleType => 'سوئی کی قسم';
+  @override
+  String get notSpecified => 'متعین نہیں کردہ';
+  @override
+  String get syringeTypeStandard => 'معیاری';
+  @override
+  String get syringeTypeLowDeadSpace => 'کم مردہ جگہ';
+  @override
+  String get syringeTypeFixedNeedle => 'مقرر کردہ سوئی';
+  @override
+  String get needleTypeStandard => 'معیاری';
+  @override
+  String get needleTypeLowDeadSpace => 'کم مردہ جگہ';
+  @override
+  String get add => 'شامل';
+  @override
+  String get save => 'حفظ';
+  @override
+  String get cancel => 'منسوخ';
+  @override
+  String get ok => 'ٹھیک ہے';
+  @override
+  String get next => 'اگلا';
+  @override
+  String get delete => 'حذف';
+  @override
+  String get deleteElement => 'اس شے کو حذف کیا جائے؟';
+  @override
+  String get irreversibleAction => 'اس کاروائی کو سلجھایا نہیں جا سکتا۔';
+  @override
+  String get name => 'نام';
+  @override
+  String get molecule => 'سالمہ (مولیکیول)';
+  @override
+  String get ester => 'اسٹر';
+  @override
+  String get estradiol => 'ایسٹراڈیول (مہیجۂ زن)';
+  @override
+  String get progesterone => 'پروجیسٹرون';
+  @override
+  String get testosterone => 'ٹیسٹاسٹیرون';
+  @override
+  String get nandrolone => 'نینڈرولون';
+  @override
+  String get dihydrotestosterone => 'ڈائی ہائیڈرو ٹیسٹوسٹیرون';
+  @override
+  String get spironolactone => 'اسپیرونولیکٹون';
+  @override
+  String get cyproteroneAcetate => 'سائپروٹیرون ایسیٹیٹ';
+  @override
+  String get leuprorelinAcetate => 'لیوپروریلن ایسیٹیٹ';
+  @override
+  String get bicalutamide => 'بائیکالوٹامائیڈ';
+  @override
+  String get decapeptyl => 'ڈیکاپیپٹائل';
+  @override
+  String get raloxifene => 'رالوکسیفین';
+  @override
+  String get tamoxifen => 'ٹاموکسیفن';
+  @override
+  String get finasteride => 'فناسٹرائیڈ';
+  @override
+  String get dutasteride => 'ڈوٹاسٹرائیڈ';
+  @override
+  String get minoxidil => 'مینوکسڈل';
+  @override
+  String get pioglitazone => 'پیوگلیٹازون';
+  @override
+  String get enanthate => 'اینانتھیٹ';
+  @override
+  String get valerate => 'ویلیریٹ';
+  @override
+  String get cypionate => 'سائپونیٹ';
+  @override
+  String get undecylate => 'انڈی سائیکلیٹ';
+  @override
+  String get benzoate => 'بینزوئٹ';
+  @override
+  String get cypionateSuspension => 'سائپونیٹ سسپنشن';
+  @override
+  String get medicationEstradiolEnanthate => 'ایسٹراڈیول اینانتھیٹ';
+  @override
+  String get medicationEstradiolValerate => 'ایسٹراڈیول ویلیریٹ';
+  @override
+  String get medicationEstradiolCypionate => 'ایسٹراڈیول سائپیونیٹ';
+  @override
+  String get medicationEstradiolUndecylate => 'ایسٹراڈیول انڈیسائلیٹ';
+  @override
+  String get medicationEstradiolBenzoate => 'ایسٹراڈیول بینزوئٹ';
+  @override
+  String get medicationEstradiolCypionateSuspension =>
+      'ایسٹراڈیول سائپیونیٹ سسپنشن';
+  @override
+  String get medicationTestosteroneEnanthate => 'ٹیسٹوسٹیرون اینانتھیٹ';
+  @override
+  String get medicationTestosteroneValerate => 'ٹیسٹوسٹیرون ویلیریٹ';
+  @override
+  String get medicationTestosteroneCypionate => 'ٹیسٹوسٹیرون سائپونیٹ';
+  @override
+  String get medicationTestosteroneUndecylate => 'ٹیسٹوسٹیرون انڈیسائلیٹ';
+  @override
+  String get medicationTestosteroneBenzoate => 'ٹیسٹوسٹیرون بینزوئٹ';
+  @override
+  String get medicationTestosteroneCypionateSuspension =>
+      'ٹیسٹوسٹیرون سائپیونیٹ سسپنشن';
+  @override
+  String get injection => 'ٹیکا';
+  @override
+  String get oral => 'زبانی';
+  @override
+  String get sublingual => 'زیر زبان';
+  @override
+  String get patch => 'پیچ';
+  @override
+  String get gel => 'جیل';
+  @override
+  String get implant => 'نصبه (امپلانٹ)';
+  @override
+  String get suppository => 'شافہ';
+  @override
+  String get transdermalSpray => 'ٹرانسڈرمل اسپرے';
+  @override
+  String get transdermalDrops => 'ٹرانسڈرمل قطرے';
+  @override
+  String get deliveryForm => 'شکل';
+  @override
+  String get deliveryFormPump => 'پمپ';
+  @override
+  String get deliveryFormSachet => 'ساشے';
+  @override
+  String get deliveryFormGram => 'ٹیوب';
+  @override
+  String get unitMilligram => 'mg';
+  @override
+  String get unitMicrogramPerDay => 'µg/\u202B\u202Bدن';
+  @override
+  String get unitPgPerMl => 'pg/mL';
+  @override
+  String get unitPmolPerL => 'pmol/L';
+  @override
+  String get unitNgPerDl => 'ng/dL';
+  @override
+  String get unitNmolPerL => 'nmol/L';
+  @override
+  String get unitNgPerMl => 'ng/mL';
+  @override
+  String get unitNgPerL => 'ng/L';
+  @override
+  String get unitMicrogramPerL => 'µg/L';
+  @override
+  String get valueComparisonEqual => 'برابر';
+  @override
+  String get valueComparisonBelow => 'کم یا برابر';
+  @override
+  String get valueComparisonAbove => 'زیادہ یا برابر';
+  @override
+  String get injectionSideLeft => 'بائیں';
+  @override
+  String get injectionSideRight => 'دائیں';
+  @override
+  String get placementLeft => 'بائیں جانب';
+  @override
+  String get placementRight => 'دائیں جانب';
+  @override
+  String get placementLeftThigh => 'بائیں ران';
+  @override
+  String get placementRightThigh => 'دائیں ران';
+  @override
+  String get placementLeftArm => 'بایاں بازو';
+  @override
+  String get placementRightArm => 'دایاں بازو';
+  @override
+  String get placementLeftButtock => 'بایاں کولھا';
+  @override
+  String get placementRightButtock => 'دایاں کولھا';
+  @override
+  String get placementLeftAbdomen => 'بایاں بطن';
+  @override
+  String get placementRightAbdomen => 'دایاں بطن';
+  @override
+  String get applicationSites => 'لگانے کی جگاہیں';
+  @override
+  String get applicationSitesDescription =>
+      'ان جگہوں کا انتظام کریں جہاں آپ لگاتے ہیں';
+  @override
+  String get applicationSitesInstructions =>
+      'ان جگہوں کا انتظام کریں جہاں آپ لگاتے ہیں۔ جگہیں آپ کی مدخل تاریخ کی بنیاد پر تجویز کی جاتی ہیں۔ دیر تک دبا کر ترتیب دیں۔';
+  @override
+  String get addApplicationSite => 'جگہ شامل کریں';
+  @override
+  String get customSiteLabel => 'حسب ضرورت جگہ کا نام';
+  @override
+  String get noApplicationSitesYet => 'ابھی تک کوئی جگہ نہیں';
+  @override
+  String get addSiteToGetStarted => 'شروعات کرنے کے لئے نیچے جگہ شامل کریں۔';
+  @override
+  String get placementSuggestionPerScheduleTitle =>
+      'شیڈول کی بنا پر تجویز کیا جائے';
+  @override
+  String get placementSuggestionPerScheduleDescription =>
+      'اگلی جگہ کی تجویز کو اس صرف اس شیڈول کی تاریخ کی بنیاد پر کیا جائے۔';
+  @override
+  String get requiredField => 'فیلڈ درکار';
+  @override
+  String get mustBePositiveNumber => 'مثبت نمبر ہونا چاہیے';
+  @override
+  String get mustBeBetween1And28 => '۱ تا ۲۸ کے درمیاں میں ہونا چاہیے';
+  @override
+  String mustBeAtMost({required Object max}) =>
+      '\u202Bزیادہ سے زیادہ ${max} ہونا چاہیے';
+  @override
+  String get invalidTotalAmount => 'نا جائز کل مقدار';
+  @override
+  String get cannotExceedTotalCapacity => 'کل گنجائش سے تجاوز نہیں کیا جا سکتا';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
@@ -401,6 +769,111 @@ class TranslationsUr extends Translations
         one: 'اک مدخل لاگ شدہ',
         other: '\u202B${count} مدخل لاگ شدہ',
       );
+  @override
+  String remaining({required num count, required Object unit}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'اک باقی',
+        other: '\u202B${count} ${unit} باقی',
+      );
+  @override
+  String syringeRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: '۱ سرنج باقی',
+        other: '${count} سرنجیں باقی',
+      );
+  @override
+  String wipeRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'اک وائپ باقی',
+        other: '${count} وائپس باقی',
+      );
+  @override
+  String needleRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: '۱ سوئیں باقی',
+        other: '\u202B${count} سوئیاں باقی',
+      );
+  @override
+  String glovesRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: '۱ بند دستا باقی',
+        other: '\u202B${count} بند دستے باقی',
+      );
+  @override
+  String bandageRemaining({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'ا پٹی باقی',
+        other: '\u202B${count} پٹیاں باقی',
+      );
+  @override
+  String administrationRouteUnitMl({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'ml',
+        other: 'ml',
+      );
+  @override
+  String administrationRouteUnitPill({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'گولی',
+        other: 'گولیاں',
+      );
+  @override
+  String administrationRouteUnitPatch({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'پیچ',
+        other: 'پیچز',
+      );
+  @override
+  String administrationRouteUnitPump({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'پمپ',
+        other: 'پمپس',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'ساشا',
+        other: 'ساشے',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'گرام',
+        other: 'گرام',
+      );
+  @override
+  String administrationRouteUnitImplant({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'نصبه (امپلانٹ)',
+        other: 'نصبے (امپلانٹز)',
+      );
+  @override
+  String administrationRouteUnitSuppository({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'شافہ',
+        other: 'شافے',
+      );
+  @override
+  String administrationRouteUnitSpray({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+        count,
+        one: 'اسپرے',
+        other: 'اسپریز',
+      );
 }
 
 /// The flat map containing all translations for locale <ur>.
@@ -411,7 +884,7 @@ class TranslationsUr extends Translations
 extension on TranslationsUr {
   dynamic _flatMapFunction(String path) {
     return switch (path) {
-      'appTitle' => 'Mona',
+      'appTitle' => 'مونا',
       'nav_home' => 'مونا',
       'nav_intakes' => 'مدخل',
       'nav_levels' => 'لیولز',
@@ -554,12 +1027,200 @@ extension on TranslationsUr {
       'supplyItem' => 'سپلائی شے',
       'chooseItem' => 'شے منتخب کیجیے',
       'noItemsToAdd' => 'کوئی شے دستیاب نہیں',
-      'injectionSide' => 'ٹیکا',
+      'injectionSide' => 'ٹیکا سائیڈ',
       'deleteIntake' => 'اس مدخل کو حذف کیا جائے؟',
       'takeMedication' => ({required Object scheduleName}) =>
           '\u202B${scheduleName} لیجیے',
       'takeIntake' => 'مدخل لیجیے',
       'intakeRecorded' => 'مدخل ریکارڈ ہوا',
+      'getInvolved' => 'منصوبے کا حصہ بنیں',
+      'reportBug' => 'خطا درج کریں',
+      'reportBugDescription' => 'گٹ حب پر مسئلہ کھو لیں',
+      'translateApp' => 'اس ایپ کا ترجمہ کریں',
+      'translateAppDescription' => 'مونا کو ویب لٹ پر ترجمہ کرنے میں مدد کریں',
+      'missingTranslation' => 'کوئی ترجمہ غائب ہے؟',
+      'donate' => 'عطیہ کریں',
+      'donateDescription' => '\u202B\u202B\u202Bمونا کی Ko-fi پر پاسداری کریں',
+      'backupSaved' => 'ذخیرہ حفظ ہوا',
+      'secretSettings' => 'خفیہ ترتیبات',
+      'slimeMode' => 'سلائم اسلوب',
+      'LevelsCalibration' => 'قطر سنجی',
+      'LevelsCalibrationDescription' => 'بلڈ ٹیسٹ کی بنا پر قطر سنجی',
+      'notes' => '\u202Bکیفیت نامہ (نوٹس)',
+      'injectionType' => 'ٹیکا کی قسم',
+      'intramuscular' => '\u202Bعضلاتی (intramuscular)',
+      'subcutaneous' => 'زیر جلدی',
+      'microliters' => 'μL',
+      'milliliters' => 'mL',
+      'empty_levels' =>
+        'شروعات کے لئے بلڈ ٹیسٹ یا ایسٹراڈیول (مہیجۂ زن) ٹیکا شامل کریں',
+      'bloodTestsTitle' => 'بلڈ ٹیسٹس',
+      'estradiolLevelsTitle' => 'ایسٹراڈیول (مہیجۂ زن) سطحیں',
+      'week' => 'ہفتہ',
+      'twoWeeks' => '۲ ہفتے',
+      'threeMonths' => '۳ مہینے',
+      'sixMonths' => '۶ مہینے',
+      'month' => 'مہینہ',
+      'year' => 'سال',
+      'empty_blood_tests' =>
+        '\u202B\u202B\u202B\u202B\u202Bلیے گئے بلڈ ٹیسٹس ادھر نمودار ہوں گے۔ شامل بٹن کو استعمال کر کے شروعات کریں!',
+      'addBloodTest' => 'بلڈ ٹیسٹ شامل کریں',
+      'editBloodTest' => 'بلڈ ٹیسٹ کی ترمیم',
+      'newBloodTest' => 'نیا بلڈ ٹیسٹ',
+      'deleteBloodTest' => 'اس بلڈ ٹیسٹ کو ہرج کیا جائے؟',
+      'estradiolLevelLabel' => 'ایسٹراڈیول (مہیجۂ زن) سطح',
+      'testosteroneLevelLabel' => 'ٹیسٹاسٹیرون سطح',
+      'bloodTestDateLabel' => 'ٹیسٹ کی تاریخ',
+      'chartNowConcentration' => ({required Object value}) =>
+          'ابھی \u202B${value}',
+      'chartBloodTestLevelTooltip' => (
+              {required Object date, required Object level}) =>
+          '\u202B\u202B\u202B${date}: ${level}',
+      'chartLevelTooltip' => ({required Object date, required Object level}) =>
+          '\u202B\u202B${date}: ${level}',
+      'empty_supplies' => 'کوئی سپلائِ نہیں۔ شروع کرنے کے لئے شے شامل کریں۔',
+      'newItem' => 'نئی شے',
+      'adminRoute' => 'انتظامیہ رستہ',
+      'totalAmount' => 'کل مقدار',
+      'concentration' => 'مرکوزیت',
+      'dosePerUnitLabel' => ({required Object unit}) =>
+          'خوراک فی \u202B\u202B\u202B${unit}',
+      'editItem' => 'شے کی ترمیم کریں',
+      'usedAmount' => 'استعمال شدہ مقدار',
+      'deleteItem' => ({required Object name}) =>
+          '\u202B\u202B\u202B${name} کو ہرج کیا جائے؟',
+      'allItemsFilter' => 'کل',
+      'medicationItemsFilter' => 'دوا',
+      'genericItems' => 'قابل صرف (کنسیومیبلز)',
+      'medicationItemType' => 'دوا',
+      'genericItemType' => 'قابل صرف (کنسیومیبل)',
+      'supplyType' => 'قسم',
+      'syringe' => 'محاقن (سرنجیں)',
+      'wipe' => 'وائپپس',
+      'needle' => 'سوئیاں',
+      'gloves' => 'بند دستے',
+      'bandage' => 'پٹیاں',
+      'addWastedAmount' => 'ضائع کردہ مقدار شامل کریں',
+      'clear' => 'صاف',
+      'deadSpace' => 'مردہ جگہ',
+      'addDeadSpace' => 'مردہ جگہ شامل کریں',
+      'suggested' => 'تجویز کردہ',
+      'deadSpaceStandard' => 'معیاری',
+      'deadSpaceLowDeadSpaceSyringe' => 'کم مردہ جگہ ولی سرنج',
+      'deadSpaceLowDeadSpaceNeedle' => 'کم مردہ جگہ والی سوئی',
+      'deadSpaceFixedNeedle' => 'مقرر کردہ سوئی سرنج',
+      'deadSpaceCustom' => 'حسب ضرورت',
+      'enterDeadSpace' => 'مردہ جگہ درج کریں',
+      'syringeType' => 'سرنج کی قسم',
+      'needleType' => 'سوئی کی قسم',
+      'notSpecified' => 'متعین نہیں کردہ',
+      'syringeTypeStandard' => 'معیاری',
+      'syringeTypeLowDeadSpace' => 'کم مردہ جگہ',
+      'syringeTypeFixedNeedle' => 'مقرر کردہ سوئی',
+      'needleTypeStandard' => 'معیاری',
+      'needleTypeLowDeadSpace' => 'کم مردہ جگہ',
+      'add' => 'شامل',
+      'save' => 'حفظ',
+      'cancel' => 'منسوخ',
+      'ok' => 'ٹھیک ہے',
+      'next' => 'اگلا',
+      'delete' => 'حذف',
+      'deleteElement' => 'اس شے کو حذف کیا جائے؟',
+      'irreversibleAction' => 'اس کاروائی کو سلجھایا نہیں جا سکتا۔',
+      'name' => 'نام',
+      'molecule' => 'سالمہ (مولیکیول)',
+      'ester' => 'اسٹر',
+      'estradiol' => 'ایسٹراڈیول (مہیجۂ زن)',
+      'progesterone' => 'پروجیسٹرون',
+      'testosterone' => 'ٹیسٹاسٹیرون',
+      'nandrolone' => 'نینڈرولون',
+      'dihydrotestosterone' => 'ڈائی ہائیڈرو ٹیسٹوسٹیرون',
+      'spironolactone' => 'اسپیرونولیکٹون',
+      'cyproteroneAcetate' => 'سائپروٹیرون ایسیٹیٹ',
+      'leuprorelinAcetate' => 'لیوپروریلن ایسیٹیٹ',
+      'bicalutamide' => 'بائیکالوٹامائیڈ',
+      'decapeptyl' => 'ڈیکاپیپٹائل',
+      'raloxifene' => 'رالوکسیفین',
+      'tamoxifen' => 'ٹاموکسیفن',
+      'finasteride' => 'فناسٹرائیڈ',
+      'dutasteride' => 'ڈوٹاسٹرائیڈ',
+      'minoxidil' => 'مینوکسڈل',
+      'pioglitazone' => 'پیوگلیٹازون',
+      'enanthate' => 'اینانتھیٹ',
+      'valerate' => 'ویلیریٹ',
+      'cypionate' => 'سائپونیٹ',
+      'undecylate' => 'انڈی سائیکلیٹ',
+      'benzoate' => 'بینزوئٹ',
+      'cypionateSuspension' => 'سائپونیٹ سسپنشن',
+      'medicationEstradiolEnanthate' => 'ایسٹراڈیول اینانتھیٹ',
+      'medicationEstradiolValerate' => 'ایسٹراڈیول ویلیریٹ',
+      'medicationEstradiolCypionate' => 'ایسٹراڈیول سائپیونیٹ',
+      'medicationEstradiolUndecylate' => 'ایسٹراڈیول انڈیسائلیٹ',
+      'medicationEstradiolBenzoate' => 'ایسٹراڈیول بینزوئٹ',
+      'medicationEstradiolCypionateSuspension' => 'ایسٹراڈیول سائپیونیٹ سسپنشن',
+      'medicationTestosteroneEnanthate' => 'ٹیسٹوسٹیرون اینانتھیٹ',
+      'medicationTestosteroneValerate' => 'ٹیسٹوسٹیرون ویلیریٹ',
+      'medicationTestosteroneCypionate' => 'ٹیسٹوسٹیرون سائپونیٹ',
+      'medicationTestosteroneUndecylate' => 'ٹیسٹوسٹیرون انڈیسائلیٹ',
+      'medicationTestosteroneBenzoate' => 'ٹیسٹوسٹیرون بینزوئٹ',
+      'medicationTestosteroneCypionateSuspension' =>
+        'ٹیسٹوسٹیرون سائپیونیٹ سسپنشن',
+      'injection' => 'ٹیکا',
+      'oral' => 'زبانی',
+      'sublingual' => 'زیر زبان',
+      'patch' => 'پیچ',
+      'gel' => 'جیل',
+      'implant' => 'نصبه (امپلانٹ)',
+      'suppository' => 'شافہ',
+      'transdermalSpray' => 'ٹرانسڈرمل اسپرے',
+      'transdermalDrops' => 'ٹرانسڈرمل قطرے',
+      'deliveryForm' => 'شکل',
+      'deliveryFormPump' => 'پمپ',
+      'deliveryFormSachet' => 'ساشے',
+      'deliveryFormGram' => 'ٹیوب',
+      'unitMilligram' => 'mg',
+      'unitMicrogramPerDay' => 'µg/\u202B\u202Bدن',
+      'unitPgPerMl' => 'pg/mL',
+      'unitPmolPerL' => 'pmol/L',
+      'unitNgPerDl' => 'ng/dL',
+      'unitNmolPerL' => 'nmol/L',
+      'unitNgPerMl' => 'ng/mL',
+      'unitNgPerL' => 'ng/L',
+      'unitMicrogramPerL' => 'µg/L',
+      'valueComparisonEqual' => 'برابر',
+      'valueComparisonBelow' => 'کم یا برابر',
+      'valueComparisonAbove' => 'زیادہ یا برابر',
+      'injectionSideLeft' => 'بائیں',
+      'injectionSideRight' => 'دائیں',
+      'placementLeft' => 'بائیں جانب',
+      'placementRight' => 'دائیں جانب',
+      'placementLeftThigh' => 'بائیں ران',
+      'placementRightThigh' => 'دائیں ران',
+      'placementLeftArm' => 'بایاں بازو',
+      'placementRightArm' => 'دایاں بازو',
+      'placementLeftButtock' => 'بایاں کولھا',
+      'placementRightButtock' => 'دایاں کولھا',
+      'placementLeftAbdomen' => 'بایاں بطن',
+      'placementRightAbdomen' => 'دایاں بطن',
+      'applicationSites' => 'لگانے کی جگاہیں',
+      'applicationSitesDescription' =>
+        'ان جگہوں کا انتظام کریں جہاں آپ لگاتے ہیں',
+      'applicationSitesInstructions' =>
+        'ان جگہوں کا انتظام کریں جہاں آپ لگاتے ہیں۔ جگہیں آپ کی مدخل تاریخ کی بنیاد پر تجویز کی جاتی ہیں۔ دیر تک دبا کر ترتیب دیں۔',
+      'addApplicationSite' => 'جگہ شامل کریں',
+      'customSiteLabel' => 'حسب ضرورت جگہ کا نام',
+      'noApplicationSitesYet' => 'ابھی تک کوئی جگہ نہیں',
+      'addSiteToGetStarted' => 'شروعات کرنے کے لئے نیچے جگہ شامل کریں۔',
+      'placementSuggestionPerScheduleTitle' => 'شیڈول کی بنا پر تجویز کیا جائے',
+      'placementSuggestionPerScheduleDescription' =>
+        'اگلی جگہ کی تجویز کو اس صرف اس شیڈول کی تاریخ کی بنیاد پر کیا جائے۔',
+      'requiredField' => 'فیلڈ درکار',
+      'mustBePositiveNumber' => 'مثبت نمبر ہونا چاہیے',
+      'mustBeBetween1And28' => '۱ تا ۲۸ کے درمیاں میں ہونا چاہیے',
+      'mustBeAtMost' => ({required Object max}) =>
+          '\u202Bزیادہ سے زیادہ ${max} ہونا چاہیے',
+      'invalidTotalAmount' => 'نا جائز کل مقدار',
+      'cannotExceedTotalCapacity' => 'کل گنجائش سے تجاوز نہیں کیا جا سکتا',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
             count,
@@ -620,6 +1281,96 @@ extension on TranslationsUr {
             count,
             one: 'اک مدخل لاگ شدہ',
             other: '\u202B${count} مدخل لاگ شدہ',
+          ),
+      'remaining' => ({required num count, required Object unit}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'اک باقی',
+            other: '\u202B${count} ${unit} باقی',
+          ),
+      'syringeRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: '۱ سرنج باقی',
+            other: '${count} سرنجیں باقی',
+          ),
+      'wipeRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'اک وائپ باقی',
+            other: '${count} وائپس باقی',
+          ),
+      'needleRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: '۱ سوئیں باقی',
+            other: '\u202B${count} سوئیاں باقی',
+          ),
+      'glovesRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: '۱ بند دستا باقی',
+            other: '\u202B${count} بند دستے باقی',
+          ),
+      'bandageRemaining' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'ا پٹی باقی',
+            other: '\u202B${count} پٹیاں باقی',
+          ),
+      'administrationRouteUnitMl' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'ml',
+            other: 'ml',
+          ),
+      'administrationRouteUnitPill' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'گولی',
+            other: 'گولیاں',
+          ),
+      'administrationRouteUnitPatch' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'پیچ',
+            other: 'پیچز',
+          ),
+      'administrationRouteUnitPump' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'پمپ',
+            other: 'پمپس',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'ساشا',
+            other: 'ساشے',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'گرام',
+            other: 'گرام',
+          ),
+      'administrationRouteUnitImplant' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'نصبه (امپلانٹ)',
+            other: 'نصبے (امپلانٹز)',
+          ),
+      'administrationRouteUnitSuppository' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'شافہ',
+            other: 'شافے',
+          ),
+      'administrationRouteUnitSpray' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ur'))(
+            count,
+            one: 'اسپرے',
+            other: 'اسپریز',
           ),
       _ => null,
     };

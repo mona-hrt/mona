@@ -564,6 +564,84 @@ class TranslationsTh extends Translations
   @override
   String get backupSaved => 'สำรองข้อมูลสำเร็จ';
   @override
+  String get anchorToLastIntakeDescription =>
+      'จัดเวลาการเทคครั้งต่อไปหลังจากการเทคครั้งส่าสุดเต็มตามระยะห่างที่ตั้งไว้';
+  @override
+  String get secretSettings => 'การตั้งค่าลับ';
+  @override
+  String get slimeMode => 'โหมด Slime';
+  @override
+  String get HrtCounter => 'ระยะเวลาที่เทคฮอร์โมนมาแล้ว';
+  @override
+  String get hrtWidgetPlaceholder => 'เปิด Mona เพื่อเพื่มการเทคครั้งแรก';
+  @override
+  String get hrtWidgetPreviewSample => 'เทคฮอร์โมนมาแล้ว 8 เดือน';
+  @override
+  String get hrtWidgetPreviewIntakeSample => 'บันทึกไปแล้ว 16 ครั้ง';
+  @override
+  String get startOfDay => 'เรื่มวัน';
+  @override
+  String startOfDayDescription({required Object time}) =>
+      'เวลาก่อน ${time} นับไปสู่วันที่แล้ว';
+  @override
+  String get chooseItem => 'เลือกของ';
+  @override
+  String get noItemsToAdd => 'ไม่มีของให้เลือก';
+  @override
+  String get injectionType => 'ชนิดการฉีดยา';
+  @override
+  String get intramuscular => 'ภายในกล้ามเนื้อ';
+  @override
+  String get subcutaneous => 'ใต้ผิวหนัง';
+  @override
+  String get empty_levels =>
+      'เพื่มผลตรวจเลือดหรือบันทึกการฉีดเอสตราไดออลเพื่อเรื่ม';
+  @override
+  String get estradiolLevelsTitle => 'ระดับเอสตราไดออล';
+  @override
+  String get week => 'สัปดาห์';
+  @override
+  String get twoWeeks => '2 สัปดาห์';
+  @override
+  String get threeMonths => '3 เดือน';
+  @override
+  String get sixMonths => '6 เดือน';
+  @override
+  String get month => 'เดือน';
+  @override
+  String get year => 'ปี';
+  @override
+  String dosePerUnitLabel({required Object unit}) => 'โดสยาต่อ ${unit}';
+  @override
+  String get deliveryForm => 'รูปแบบ';
+  @override
+  String get deliveryFormPump => 'ปั้ม';
+  @override
+  String get deliveryFormSachet => 'ซอง';
+  @override
+  String get deliveryFormGram => 'ท่อ';
+  @override
+  String get unitMicrogramPerDay => 'ไมโครกรัม/วัน';
+  @override
+  String get unitNgPerMl => 'นาโนกรัม/มิลลิลิตร';
+  @override
+  String get unitNgPerL => 'นาโนกรัม/ลิตร';
+  @override
+  String get unitMicrogramPerL => 'ไมโครกรัม/ลิตร';
+  @override
+  String get valueComparisonEqual => 'เท่ากับ';
+  @override
+  String get valueComparisonBelow => 'ที่หรือต่ำกว่า';
+  @override
+  String get valueComparisonAbove => 'ที่หรือสูงกว่า';
+  @override
+  String get applicationSites => 'สถานที่ใช้ยา';
+  @override
+  String get applicationSitesInstructions =>
+      'จัดการสถานที่ใช้ยาที่จะวนเรื่อยๆ สถานที่จะถูกแนะนำตามประวัติการเทค กดค้างเพื่อเรียงใหม่';
+  @override
+  String mustBeAtMost({required Object max}) => 'ได้มากที่สุด ${max}';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
@@ -701,6 +779,20 @@ class TranslationsTh extends Translations
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
         count,
         other: 'บันทึกไปแล้ว ${count} ครั้ง',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
+        count,
+        one: 'sachet',
+        other: 'ซอง',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
+        count,
+        one: 'gram',
+        other: 'กรัม',
       );
 }
 
@@ -976,6 +1068,46 @@ extension on TranslationsTh {
       'anchorToLastIntake' => 'คำนวณจากโดสก่อนหน้า',
       'getInvolved' => 'ช่วยเหลือเรา',
       'backupSaved' => 'สำรองข้อมูลสำเร็จ',
+      'anchorToLastIntakeDescription' =>
+        'จัดเวลาการเทคครั้งต่อไปหลังจากการเทคครั้งส่าสุดเต็มตามระยะห่างที่ตั้งไว้',
+      'secretSettings' => 'การตั้งค่าลับ',
+      'slimeMode' => 'โหมด Slime',
+      'HrtCounter' => 'ระยะเวลาที่เทคฮอร์โมนมาแล้ว',
+      'hrtWidgetPlaceholder' => 'เปิด Mona เพื่อเพื่มการเทคครั้งแรก',
+      'hrtWidgetPreviewSample' => 'เทคฮอร์โมนมาแล้ว 8 เดือน',
+      'hrtWidgetPreviewIntakeSample' => 'บันทึกไปแล้ว 16 ครั้ง',
+      'startOfDay' => 'เรื่มวัน',
+      'startOfDayDescription' => ({required Object time}) =>
+          'เวลาก่อน ${time} นับไปสู่วันที่แล้ว',
+      'chooseItem' => 'เลือกของ',
+      'noItemsToAdd' => 'ไม่มีของให้เลือก',
+      'injectionType' => 'ชนิดการฉีดยา',
+      'intramuscular' => 'ภายในกล้ามเนื้อ',
+      'subcutaneous' => 'ใต้ผิวหนัง',
+      'empty_levels' => 'เพื่มผลตรวจเลือดหรือบันทึกการฉีดเอสตราไดออลเพื่อเรื่ม',
+      'estradiolLevelsTitle' => 'ระดับเอสตราไดออล',
+      'week' => 'สัปดาห์',
+      'twoWeeks' => '2 สัปดาห์',
+      'threeMonths' => '3 เดือน',
+      'sixMonths' => '6 เดือน',
+      'month' => 'เดือน',
+      'year' => 'ปี',
+      'dosePerUnitLabel' => ({required Object unit}) => 'โดสยาต่อ ${unit}',
+      'deliveryForm' => 'รูปแบบ',
+      'deliveryFormPump' => 'ปั้ม',
+      'deliveryFormSachet' => 'ซอง',
+      'deliveryFormGram' => 'ท่อ',
+      'unitMicrogramPerDay' => 'ไมโครกรัม/วัน',
+      'unitNgPerMl' => 'นาโนกรัม/มิลลิลิตร',
+      'unitNgPerL' => 'นาโนกรัม/ลิตร',
+      'unitMicrogramPerL' => 'ไมโครกรัม/ลิตร',
+      'valueComparisonEqual' => 'เท่ากับ',
+      'valueComparisonBelow' => 'ที่หรือต่ำกว่า',
+      'valueComparisonAbove' => 'ที่หรือสูงกว่า',
+      'applicationSites' => 'สถานที่ใช้ยา',
+      'applicationSitesInstructions' =>
+        'จัดการสถานที่ใช้ยาที่จะวนเรื่อยๆ สถานที่จะถูกแนะนำตามประวัติการเทค กดค้างเพื่อเรียงใหม่',
+      'mustBeAtMost' => ({required Object max}) => 'ได้มากที่สุด ${max}',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,
@@ -1091,6 +1223,18 @@ extension on TranslationsTh {
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
             count,
             other: 'บันทึกไปแล้ว ${count} ครั้ง',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
+            count,
+            one: 'sachet',
+            other: 'ซอง',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('th'))(
+            count,
+            one: 'gram',
+            other: 'กรัม',
           ),
       _ => null,
     };
