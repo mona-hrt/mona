@@ -19,6 +19,7 @@ import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
@@ -149,7 +150,7 @@ class _MainGraphState extends State<MainGraph> {
                     dashArray: const [8, 4],
                   ),
                 ),
-                titlesData: _buildTitlesData(context),
+                titlesData: _buildTitlesData(context, unit),
                 borderData: FlBorderData(
                   show: true,
                   border: Border.all(color: theme.colorScheme.outlineVariant),
@@ -179,7 +180,7 @@ class _MainGraphState extends State<MainGraph> {
     if (todaySpot == null) return null;
 
     final nowLabel =
-        '${t.chartNowConcentration(value: todaySpot.y.toStringAsFixed(0))} ${unit.localizedName}';
+        '${t.chartNowConcentration(value: todaySpot.y.toStringAsFixed(unit.decimalsToDisplay))} ${unit.localizedName}';
 
     return ExtraLinesData(
       verticalLines: [
@@ -253,11 +254,11 @@ class _MainGraphState extends State<MainGraph> {
             String text;
             if (spot.barIndex == 0) {
               text =
-                  '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(1))} ${unit.localizedName}';
+                  '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(unit.decimalsToDisplay + 1))} ${unit.localizedName}';
             } else {
               final comparison = bloodTests.comparisonAt(spot.x);
               text =
-                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(1)}')} ${unit.localizedName}';
+                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(unit.decimalsToDisplay + 1)}')} ${unit.localizedName}';
             }
             return LineTooltipItem(
               text,
@@ -272,7 +273,7 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  FlTitlesData _buildTitlesData(BuildContext context) {
+  FlTitlesData _buildTitlesData(BuildContext context, EstradiolUnit unit) {
     return FlTitlesData(
       show: true,
       bottomTitles: AxisTitles(
@@ -301,7 +302,7 @@ class _MainGraphState extends State<MainGraph> {
           showTitles: true,
           reservedSize: _ChartConstants.leftReservedSize,
           getTitlesWidget: (value, meta) {
-            return Text(value.toStringAsFixed(0),
+            return Text(value.toStringAsFixed(unit.decimalsToDisplay),
                 style:
                     const TextStyle(fontSize: _ChartConstants.labelFontSize));
           },

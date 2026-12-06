@@ -17,6 +17,7 @@ import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
@@ -178,7 +179,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
               alignment: Alignment.centerRight,
               child: Text.rich(
                 TextSpan(
-                  text: nowLevel.toStringAsFixed(0),
+                  text: nowLevel.toStringAsFixed(unit.decimalsToDisplay),
                   style: theme.textTheme.headlineSmall
                       ?.copyWith(color: colorScheme.tertiary),
                   children: [
