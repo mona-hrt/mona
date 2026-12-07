@@ -1,13 +1,16 @@
 // SPDX-FileCopyrightText: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: alix "a1ix2"
+// SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/injection_params.dart';
+import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
@@ -16,15 +19,22 @@ import 'package:mona/util/fractional_days.dart';
 
 bool isSimulated(MedicationIntake intake) {
   if (!intake.isTaken ||
-      intake.administrationRoute != AdministrationRoute.injection ||
-      intake.ester == null ||
-      intake.molecule != KnownMolecules.estradiol) {
+      intake.molecule != KnownMolecules.estradiol ||
+      !(_isEsterInjection(intake) || _isReleaseRatePatch(intake))) {
     return false;
   }
 
   final dose = intake.takenDose.toDouble();
   return dose > 0 && dose.isFinite;
 }
+
+bool _isEsterInjection(MedicationIntake intake) =>
+    intake.administrationRoute == AdministrationRoute.injection &&
+    intake.ester != null;
+
+bool _isReleaseRatePatch(MedicationIntake intake) =>
+    intake.administrationRoute == AdministrationRoute.patch &&
+    intake.dosingBasis == DosingBasis.releaseRate;
 
 final double _inactiveDecay = math.log(1e6);
 const double _equalRatesThreshold = 1e-8;
@@ -40,6 +50,18 @@ double singleInjectionConcentration(
 
   final sum = _batemanSum(k1, k2, k3, elapsed);
   return dose * f * auc * k1 * k2 * k3 * sum;
+}
+
+/// Level in pg/mL, [elapsed] days after applying a patch releasing [rate]
+/// µg/day, removed after [wear] days.
+double patchConcentration(
+    InjectionParams params, double rate, double wear, double elapsed) {
+  // removing the patch is like a negative dose of what's left in it,
+  // which is e^(−k1 × wear) of the dose left in it.
+  final leftover = math.exp(-params.k1 * wear);
+  final level = singleInjectionConcentration(params, rate, elapsed) -
+      leftover * singleInjectionConcentration(params, rate, elapsed - wear);
+  return math.max(0.0, level);
 }
 
 /// Bateman sum S for the chain [k1] -> [k2] -> [k3], with t = [elapsed].
@@ -86,7 +108,35 @@ typedef _SimulationIntake = ({
   InjectionParams params,
   double dose,
   DateTime time,
+  double? wear, // days, null for injections
 });
+
+/// We don't track when a patch comes off, so we assume it's until the next logged one from that schedule.
+Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches) sync* {
+  for (final schedule in groupBy(patches, (p) => p.scheduleId).values) {
+    schedule.sortBy((p) => p.takenDateTime!);
+    final gaps = [
+      for (var i = 1; i < schedule.length; i++)
+        schedule[i]
+            .takenDateTime!
+            .difference(schedule[i - 1].takenDateTime!)
+            .inFractionalDays,
+    ];
+    final median = gaps.isEmpty ? 0.0 : ([...gaps]..sort())[gaps.length ~/ 2];
+    final weekly = median > 5.0;
+    final params = weekly ? patchOnceWeeklyParams : patchTwiceWeeklyParams;
+    final lastWear = weekly ? 7.0 : 3.5;
+
+    for (final (i, patch) in schedule.indexed) {
+      yield (
+        params: params,
+        dose: patch.takenDose.toDouble(),
+        time: patch.takenDateTime!,
+        wear: math.min(i < gaps.length ? gaps[i] : lastWear, 7.0),
+      );
+    }
+  }
+}
 
 class HormoneSimulation {
   final Map<Hormone, List<_SimulationIntake>> _intakes;
@@ -96,17 +146,26 @@ class HormoneSimulation {
       : _intakes = {
           Hormone.estradiol: [
             for (final intake in intakes)
-              if (isSimulated(intake))
+              if (isSimulated(intake) && _isEsterInjection(intake))
                 (
                   params: params[intake.ester!]!,
                   dose: intake.takenDose.toDouble(),
                   time: intake.takenDateTime!,
+                  wear: null,
                 ),
+            ..._patches([
+              for (final intake in intakes)
+                if (isSimulated(intake) && _isReleaseRatePatch(intake)) intake,
+            ]),
           ],
         };
 
-  double levelAt(Hormone hormone, DateTime t) => (_intakes[hormone] ?? const [])
-      .map((intake) => singleInjectionConcentration(intake.params, intake.dose,
-          t.difference(intake.time).inFractionalDays))
-      .fold(0.0, (sum, val) => sum + val);
+  double levelAt(Hormone hormone, DateTime t) =>
+      (_intakes[hormone] ?? const []).map((intake) {
+        final elapsed = t.difference(intake.time).inFractionalDays;
+        final wear = intake.wear;
+        return wear == null
+            ? singleInjectionConcentration(intake.params, intake.dose, elapsed)
+            : patchConcentration(intake.params, intake.dose, wear, elapsed);
+      }).fold(0.0, (sum, val) => sum + val);
 }

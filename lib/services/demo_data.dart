@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -64,18 +65,18 @@ class DemoData {
 
   DemoData.generate(this._timeZone) {
     _addConsumableSupplies();
-    final injections = [
+    final simulated = [
       ..._addEstradiolValerate(),
       ..._addEstradiolEnanthate(),
     ];
     _addSpironolactone();
     _addProgesterone();
-    _addEstradiolPatch();
+    simulated.addAll(_addEstradiolPatch());
     _addMinoxidil();
     _addFinasteride();
     _addDecapeptyl();
     _addEstradiolGel();
-    _addBloodTests(injections);
+    _addBloodTests(simulated);
   }
 
   void _addConsumableSupplies() {
@@ -252,7 +253,7 @@ class DemoData {
     );
   }
 
-  void _addEstradiolPatch() {
+  List<MedicationIntake> _addEstradiolPatch() {
     final changeDays = [_today.weekday, (_today.weekday + 3) % 7 + 1]..sort();
     final schedule = _schedule(
       'Estradiol patch',
@@ -287,6 +288,7 @@ class DemoData {
           name: 'Estradiol patch 100 µg/day', dosePerUnit: '100', units: 8),
       fromSupply: 5,
     );
+    return taken;
   }
 
   void _addMinoxidil() {
@@ -425,8 +427,8 @@ class DemoData {
     );
   }
 
-  void _addBloodTests(List<MedicationIntake> injections) {
-    final simulation = HormoneSimulation(injections, defaultInjectionParams);
+  void _addBloodTests(List<MedicationIntake> intakes) {
+    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
     const labScale = 1.6; // simulate labs being higher than model predictions
 
     const plan = [

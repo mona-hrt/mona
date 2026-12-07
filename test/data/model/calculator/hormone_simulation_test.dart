@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -9,11 +10,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/calculator/injection_params.dart';
+import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 
 import '../../../fixtures.dart';
+
+MedicationIntake aPatch({double day = 0.0, int? scheduleId = 1}) =>
+    aSimulatedInjection(day: day, dose: Decimal.fromInt(100)).copyWith(
+      administrationRoute: AdministrationRoute.patch,
+      ester: null,
+      dosingBasis: DosingBasis.releaseRate,
+      scheduleId: scheduleId,
+    );
 
 void main() {
   group('HormoneSimulation', () {
@@ -57,6 +68,62 @@ void main() {
       expect(level, closeTo(73.509, 1e-3));
     });
 
+    test('a patch is worn until the next one of its schedule', () {
+      // Arrange
+      final intakes = [aPatch(day: 0.0), aPatch(day: 3.5)];
+
+      // Act
+      final level = HormoneSimulation(intakes, defaultInjectionParams)
+          .levelAt(Hormone.estradiol, simulationDay(4.0));
+
+      // Assert
+      expect(
+          level,
+          closeTo(
+              patchConcentration(patchTwiceWeeklyParams, 100, 3.5, 4.0) +
+                  patchConcentration(patchTwiceWeeklyParams, 100, 3.5, 0.5),
+              1e-9));
+    });
+
+    test('patches of another schedule do not remove each other', () {
+      // Arrange
+      final intakes = [aPatch(day: 0.0), aPatch(day: 1.0, scheduleId: 2)];
+
+      // Act
+      final level = HormoneSimulation(intakes, defaultInjectionParams)
+          .levelAt(Hormone.estradiol, simulationDay(2.0));
+
+      // Assert
+      expect(
+          level,
+          closeTo(
+              patchConcentration(patchTwiceWeeklyParams, 100, 3.5, 2.0) +
+                  patchConcentration(patchTwiceWeeklyParams, 100, 3.5, 1.0),
+              1e-9));
+    });
+
+    test('weekly changes use the once weekly fit, with one missed change', () {
+      // Arrange
+      final intakes = [
+        aPatch(day: 0.0),
+        aPatch(day: 7.0),
+        aPatch(day: 21.0),
+      ];
+
+      // Act
+      final level = HormoneSimulation(intakes, defaultInjectionParams)
+          .levelAt(Hormone.estradiol, simulationDay(22.0));
+
+      // Assert
+      expect(
+          level,
+          closeTo(
+              patchConcentration(patchOnceWeeklyParams, 100, 7.0, 22.0) +
+                  patchConcentration(patchOnceWeeklyParams, 100, 7.0, 15.0) +
+                  patchConcentration(patchOnceWeeklyParams, 100, 7.0, 1.0),
+              1e-9));
+    });
+
     test('the testosterone level ignores estradiol doses', () {
       // Arrange
       final intakes = [aSimulatedInjection(ester: Ester.valerate)];
@@ -90,9 +157,19 @@ void main() {
         expected: false,
       ),
       (
-        intake: 'an estradiol patch',
+        intake: 'an estradiol patch dosed by mass',
         value:
             injection.copyWith(administrationRoute: AdministrationRoute.patch),
+        expected: false,
+      ),
+      (
+        intake: 'an estradiol patch dosed by release rate',
+        value: aPatch(),
+        expected: true,
+      ),
+      (
+        intake: 'an estradiol gel',
+        value: aPatch().copyWith(administrationRoute: AdministrationRoute.gel),
         expected: false,
       ),
       (
@@ -187,6 +264,73 @@ void main() {
 
       // Assert
       expect(level, closeTo(0.083385, 1e-6));
+    });
+  });
+
+  group('patchConcentration', () {
+    // Reference values from estrannaise.js e2Patch3C, 100 µg/day.
+    final cases = [
+      (
+        fit: 'twice weekly',
+        params: patchTwiceWeeklyParams,
+        wear: 3.5,
+        day: 1.0,
+        level: 88.390309
+      ),
+      (
+        fit: 'twice weekly',
+        params: patchTwiceWeeklyParams,
+        wear: 3.5,
+        day: 3.5,
+        level: 46.277661
+      ),
+      (
+        fit: 'twice weekly',
+        params: patchTwiceWeeklyParams,
+        wear: 3.5,
+        day: 4.0,
+        level: 13.366150
+      ),
+      (
+        fit: 'twice weekly',
+        params: patchTwiceWeeklyParams,
+        wear: 7.0,
+        day: 8.0,
+        level: 0.759080
+      ),
+      (
+        fit: 'once weekly',
+        params: patchOnceWeeklyParams,
+        wear: 7.0,
+        day: 5.0,
+        level: 74.302710
+      ),
+      (
+        fit: 'once weekly',
+        params: patchOnceWeeklyParams,
+        wear: 7.0,
+        day: 8.0,
+        level: 0.927839
+      ),
+    ];
+
+    for (final c in cases) {
+      test('${c.fit} worn ${c.wear} days is ${c.level} pg/mL on day ${c.day}',
+          () {
+        // Act
+        final level = patchConcentration(c.params, 100, c.wear, c.day);
+
+        // Assert
+        expect(level, closeTo(c.level, 1e-5));
+      });
+    }
+
+    test('is zero before the patch is applied', () {
+      // Act
+      final level = patchConcentration(patchTwiceWeeklyParams, 100, 3.5, -1);
+
+      // Assert
+      expect(level, 0.0);
     });
   });
 }
