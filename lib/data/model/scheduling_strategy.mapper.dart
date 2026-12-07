@@ -54,20 +54,12 @@ class SchedulingStrategyMapper extends ClassMapperBase<SchedulingStrategy> {
 mixin SchedulingStrategyMappable {
   String toJson();
   Map<String, dynamic> toMap();
-  SchedulingStrategyCopyWith<
-    SchedulingStrategy,
-    SchedulingStrategy,
-    SchedulingStrategy
-  >
-  get copyWith;
+  SchedulingStrategyCopyWith<SchedulingStrategy, SchedulingStrategy,
+      SchedulingStrategy> get copyWith;
 }
 
-abstract class SchedulingStrategyCopyWith<
-  $R,
-  $In extends SchedulingStrategy,
-  $Out
->
-    implements ClassCopyWith<$R, $In, $Out> {
+abstract class SchedulingStrategyCopyWith<$R, $In extends SchedulingStrategy,
+    $Out> implements ClassCopyWith<$R, $In, $Out> {
   $R call();
   SchedulingStrategyCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
@@ -99,7 +91,7 @@ class IntervalDaysScheduleMapper
   static List<TimeOfDay> _$notificationTimes(IntervalDaysSchedule v) =>
       v.notificationTimes;
   static const Field<IntervalDaysSchedule, List<TimeOfDay>>
-  _f$notificationTimes = Field(
+      _f$notificationTimes = Field(
     'notificationTimes',
     _$notificationTimes,
     opt: true,
@@ -150,16 +142,10 @@ mixin IntervalDaysScheduleMappable {
         .encodeMap<IntervalDaysSchedule>(this as IntervalDaysSchedule);
   }
 
-  IntervalDaysScheduleCopyWith<
-    IntervalDaysSchedule,
-    IntervalDaysSchedule,
-    IntervalDaysSchedule
-  >
-  get copyWith =>
-      _IntervalDaysScheduleCopyWithImpl<
-        IntervalDaysSchedule,
-        IntervalDaysSchedule
-      >(this as IntervalDaysSchedule, $identity, $identity);
+  IntervalDaysScheduleCopyWith<IntervalDaysSchedule, IntervalDaysSchedule,
+      IntervalDaysSchedule> get copyWith => _IntervalDaysScheduleCopyWithImpl<
+          IntervalDaysSchedule, IntervalDaysSchedule>(
+      this as IntervalDaysSchedule, $identity, $identity);
   @override
   String toString() {
     return IntervalDaysScheduleMapper.ensureInitialized().stringifyValue(
@@ -186,19 +172,17 @@ mixin IntervalDaysScheduleMappable {
 extension IntervalDaysScheduleValueCopy<$R, $Out>
     on ObjectCopyWith<$R, IntervalDaysSchedule, $Out> {
   IntervalDaysScheduleCopyWith<$R, IntervalDaysSchedule, $Out>
-  get $asIntervalDaysSchedule => $base.as(
-    (v, t, t2) => _IntervalDaysScheduleCopyWithImpl<$R, $Out>(v, t, t2),
-  );
+      get $asIntervalDaysSchedule => $base.as(
+            (v, t, t2) => _IntervalDaysScheduleCopyWithImpl<$R, $Out>(v, t, t2),
+          );
 }
 
 abstract class IntervalDaysScheduleCopyWith<
-  $R,
-  $In extends IntervalDaysSchedule,
-  $Out
->
-    implements SchedulingStrategyCopyWith<$R, $In, $Out> {
+    $R,
+    $In extends IntervalDaysSchedule,
+    $Out> implements SchedulingStrategyCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes;
+      get notificationTimes;
   @override
   $R call({int? intervalDays, List<TimeOfDay>? notificationTimes});
   IntervalDaysScheduleCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
@@ -216,31 +200,31 @@ class _IntervalDaysScheduleCopyWithImpl<$R, $Out>
       IntervalDaysScheduleMapper.ensureInitialized();
   @override
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes => ListCopyWith(
-    $value.notificationTimes,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(notificationTimes: v),
-  );
+      get notificationTimes => ListCopyWith(
+            $value.notificationTimes,
+            (v, t) => ObjectCopyWith(v, $identity, t),
+            (v) => call(notificationTimes: v),
+          );
   @override
   $R call({int? intervalDays, List<TimeOfDay>? notificationTimes}) => $apply(
-    FieldCopyWithData({
-      if (intervalDays != null) #intervalDays: intervalDays,
-      if (notificationTimes != null) #notificationTimes: notificationTimes,
-    }),
-  );
+        FieldCopyWithData({
+          if (intervalDays != null) #intervalDays: intervalDays,
+          if (notificationTimes != null) #notificationTimes: notificationTimes,
+        }),
+      );
   @override
   IntervalDaysSchedule $make(CopyWithData data) => IntervalDaysSchedule(
-    intervalDays: data.get(#intervalDays, or: $value.intervalDays),
-    notificationTimes: data.get(
-      #notificationTimes,
-      or: $value.notificationTimes,
-    ),
-  );
+        intervalDays: data.get(#intervalDays, or: $value.intervalDays),
+        notificationTimes: data.get(
+          #notificationTimes,
+          or: $value.notificationTimes,
+        ),
+      );
 
   @override
   IntervalDaysScheduleCopyWith<$R2, IntervalDaysSchedule, $Out2>
-  $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
-      _IntervalDaysScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+      $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
+          _IntervalDaysScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class DynamicIntervalScheduleMapper
@@ -270,7 +254,7 @@ class DynamicIntervalScheduleMapper
   static List<TimeOfDay> _$notificationTimes(DynamicIntervalSchedule v) =>
       v.notificationTimes;
   static const Field<DynamicIntervalSchedule, List<TimeOfDay>>
-  _f$notificationTimes = Field(
+      _f$notificationTimes = Field(
     'notificationTimes',
     _$notificationTimes,
     opt: true,
@@ -321,16 +305,11 @@ mixin DynamicIntervalScheduleMappable {
         .encodeMap<DynamicIntervalSchedule>(this as DynamicIntervalSchedule);
   }
 
-  DynamicIntervalScheduleCopyWith<
-    DynamicIntervalSchedule,
-    DynamicIntervalSchedule,
-    DynamicIntervalSchedule
-  >
-  get copyWith =>
-      _DynamicIntervalScheduleCopyWithImpl<
-        DynamicIntervalSchedule,
-        DynamicIntervalSchedule
-      >(this as DynamicIntervalSchedule, $identity, $identity);
+  DynamicIntervalScheduleCopyWith<DynamicIntervalSchedule,
+          DynamicIntervalSchedule, DynamicIntervalSchedule>
+      get copyWith => _DynamicIntervalScheduleCopyWithImpl<
+              DynamicIntervalSchedule, DynamicIntervalSchedule>(
+          this as DynamicIntervalSchedule, $identity, $identity);
   @override
   String toString() {
     return DynamicIntervalScheduleMapper.ensureInitialized().stringifyValue(
@@ -357,19 +336,18 @@ mixin DynamicIntervalScheduleMappable {
 extension DynamicIntervalScheduleValueCopy<$R, $Out>
     on ObjectCopyWith<$R, DynamicIntervalSchedule, $Out> {
   DynamicIntervalScheduleCopyWith<$R, DynamicIntervalSchedule, $Out>
-  get $asDynamicIntervalSchedule => $base.as(
-    (v, t, t2) => _DynamicIntervalScheduleCopyWithImpl<$R, $Out>(v, t, t2),
-  );
+      get $asDynamicIntervalSchedule => $base.as(
+            (v, t, t2) =>
+                _DynamicIntervalScheduleCopyWithImpl<$R, $Out>(v, t, t2),
+          );
 }
 
 abstract class DynamicIntervalScheduleCopyWith<
-  $R,
-  $In extends DynamicIntervalSchedule,
-  $Out
->
-    implements SchedulingStrategyCopyWith<$R, $In, $Out> {
+    $R,
+    $In extends DynamicIntervalSchedule,
+    $Out> implements SchedulingStrategyCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes;
+      get notificationTimes;
   @override
   $R call({int? intervalDays, List<TimeOfDay>? notificationTimes});
   DynamicIntervalScheduleCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
@@ -388,31 +366,31 @@ class _DynamicIntervalScheduleCopyWithImpl<$R, $Out>
       DynamicIntervalScheduleMapper.ensureInitialized();
   @override
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes => ListCopyWith(
-    $value.notificationTimes,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(notificationTimes: v),
-  );
+      get notificationTimes => ListCopyWith(
+            $value.notificationTimes,
+            (v, t) => ObjectCopyWith(v, $identity, t),
+            (v) => call(notificationTimes: v),
+          );
   @override
   $R call({int? intervalDays, List<TimeOfDay>? notificationTimes}) => $apply(
-    FieldCopyWithData({
-      if (intervalDays != null) #intervalDays: intervalDays,
-      if (notificationTimes != null) #notificationTimes: notificationTimes,
-    }),
-  );
+        FieldCopyWithData({
+          if (intervalDays != null) #intervalDays: intervalDays,
+          if (notificationTimes != null) #notificationTimes: notificationTimes,
+        }),
+      );
   @override
   DynamicIntervalSchedule $make(CopyWithData data) => DynamicIntervalSchedule(
-    intervalDays: data.get(#intervalDays, or: $value.intervalDays),
-    notificationTimes: data.get(
-      #notificationTimes,
-      or: $value.notificationTimes,
-    ),
-  );
+        intervalDays: data.get(#intervalDays, or: $value.intervalDays),
+        notificationTimes: data.get(
+          #notificationTimes,
+          or: $value.notificationTimes,
+        ),
+      );
 
   @override
   DynamicIntervalScheduleCopyWith<$R2, DynamicIntervalSchedule, $Out2>
-  $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
-      _DynamicIntervalScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+      $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
+          _DynamicIntervalScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class DailyScheduleMapper extends SubClassMapperBase<DailySchedule> {
@@ -491,11 +469,11 @@ mixin DailyScheduleMappable {
   }
 
   DailyScheduleCopyWith<DailySchedule, DailySchedule, DailySchedule>
-  get copyWith => _DailyScheduleCopyWithImpl<DailySchedule, DailySchedule>(
-    this as DailySchedule,
-    $identity,
-    $identity,
-  );
+      get copyWith => _DailyScheduleCopyWithImpl<DailySchedule, DailySchedule>(
+            this as DailySchedule,
+            $identity,
+            $identity,
+          );
   @override
   String toString() {
     return DailyScheduleMapper.ensureInitialized().stringifyValue(
@@ -528,7 +506,7 @@ extension DailyScheduleValueCopy<$R, $Out>
 abstract class DailyScheduleCopyWith<$R, $In extends DailySchedule, $Out>
     implements SchedulingStrategyCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get intakeTimes;
+      get intakeTimes;
   @override
   $R call({List<TimeOfDay>? intakeTimes, bool? notify});
   DailyScheduleCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
@@ -544,28 +522,29 @@ class _DailyScheduleCopyWithImpl<$R, $Out>
       DailyScheduleMapper.ensureInitialized();
   @override
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get intakeTimes => ListCopyWith(
-    $value.intakeTimes,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(intakeTimes: v),
-  );
+      get intakeTimes => ListCopyWith(
+            $value.intakeTimes,
+            (v, t) => ObjectCopyWith(v, $identity, t),
+            (v) => call(intakeTimes: v),
+          );
   @override
   $R call({List<TimeOfDay>? intakeTimes, bool? notify}) => $apply(
-    FieldCopyWithData({
-      if (intakeTimes != null) #intakeTimes: intakeTimes,
-      if (notify != null) #notify: notify,
-    }),
-  );
+        FieldCopyWithData({
+          if (intakeTimes != null) #intakeTimes: intakeTimes,
+          if (notify != null) #notify: notify,
+        }),
+      );
   @override
   DailySchedule $make(CopyWithData data) => DailySchedule(
-    intakeTimes: data.get(#intakeTimes, or: $value.intakeTimes),
-    notify: data.get(#notify, or: $value.notify),
-  );
+        intakeTimes: data.get(#intakeTimes, or: $value.intakeTimes),
+        notify: data.get(#notify, or: $value.notify),
+      );
 
   @override
   DailyScheduleCopyWith<$R2, DailySchedule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) => _DailyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) =>
+      _DailyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class WeeklyScheduleMapper extends SubClassMapperBase<WeeklySchedule> {
@@ -641,11 +620,12 @@ mixin WeeklyScheduleMappable {
   }
 
   WeeklyScheduleCopyWith<WeeklySchedule, WeeklySchedule, WeeklySchedule>
-  get copyWith => _WeeklyScheduleCopyWithImpl<WeeklySchedule, WeeklySchedule>(
-    this as WeeklySchedule,
-    $identity,
-    $identity,
-  );
+      get copyWith =>
+          _WeeklyScheduleCopyWithImpl<WeeklySchedule, WeeklySchedule>(
+            this as WeeklySchedule,
+            $identity,
+            $identity,
+          );
   @override
   String toString() {
     return WeeklyScheduleMapper.ensureInitialized().stringifyValue(
@@ -679,7 +659,7 @@ abstract class WeeklyScheduleCopyWith<$R, $In extends WeeklySchedule, $Out>
     implements SchedulingStrategyCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>> get daysOfWeek;
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes;
+      get notificationTimes;
   @override
   $R call({List<int>? daysOfWeek, List<TimeOfDay>? notificationTimes});
   WeeklyScheduleCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
@@ -704,11 +684,11 @@ class _WeeklyScheduleCopyWithImpl<$R, $Out>
       );
   @override
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes => ListCopyWith(
-    $value.notificationTimes,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(notificationTimes: v),
-  );
+      get notificationTimes => ListCopyWith(
+            $value.notificationTimes,
+            (v, t) => ObjectCopyWith(v, $identity, t),
+            (v) => call(notificationTimes: v),
+          );
   @override
   $R call({List<int>? daysOfWeek, List<TimeOfDay>? notificationTimes}) =>
       $apply(
@@ -719,17 +699,18 @@ class _WeeklyScheduleCopyWithImpl<$R, $Out>
       );
   @override
   WeeklySchedule $make(CopyWithData data) => WeeklySchedule(
-    daysOfWeek: data.get(#daysOfWeek, or: $value.daysOfWeek),
-    notificationTimes: data.get(
-      #notificationTimes,
-      or: $value.notificationTimes,
-    ),
-  );
+        daysOfWeek: data.get(#daysOfWeek, or: $value.daysOfWeek),
+        notificationTimes: data.get(
+          #notificationTimes,
+          or: $value.notificationTimes,
+        ),
+      );
 
   @override
   WeeklyScheduleCopyWith<$R2, WeeklySchedule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) => _WeeklyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) =>
+      _WeeklyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class MonthlyScheduleMapper extends SubClassMapperBase<MonthlySchedule> {
@@ -813,12 +794,12 @@ mixin MonthlyScheduleMappable {
   }
 
   MonthlyScheduleCopyWith<MonthlySchedule, MonthlySchedule, MonthlySchedule>
-  get copyWith =>
-      _MonthlyScheduleCopyWithImpl<MonthlySchedule, MonthlySchedule>(
-        this as MonthlySchedule,
-        $identity,
-        $identity,
-      );
+      get copyWith =>
+          _MonthlyScheduleCopyWithImpl<MonthlySchedule, MonthlySchedule>(
+            this as MonthlySchedule,
+            $identity,
+            $identity,
+          );
   @override
   String toString() {
     return MonthlyScheduleMapper.ensureInitialized().stringifyValue(
@@ -851,7 +832,7 @@ extension MonthlyScheduleValueCopy<$R, $Out>
 abstract class MonthlyScheduleCopyWith<$R, $In extends MonthlySchedule, $Out>
     implements SchedulingStrategyCopyWith<$R, $In, $Out> {
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes;
+      get notificationTimes;
   @override
   $R call({
     int? dayOfMonth,
@@ -873,37 +854,39 @@ class _MonthlyScheduleCopyWithImpl<$R, $Out>
       MonthlyScheduleMapper.ensureInitialized();
   @override
   ListCopyWith<$R, TimeOfDay, ObjectCopyWith<$R, TimeOfDay, TimeOfDay>>
-  get notificationTimes => ListCopyWith(
-    $value.notificationTimes,
-    (v, t) => ObjectCopyWith(v, $identity, t),
-    (v) => call(notificationTimes: v),
-  );
+      get notificationTimes => ListCopyWith(
+            $value.notificationTimes,
+            (v, t) => ObjectCopyWith(v, $identity, t),
+            (v) => call(notificationTimes: v),
+          );
   @override
   $R call({
     int? dayOfMonth,
     int? intervalMonths,
     List<TimeOfDay>? notificationTimes,
-  }) => $apply(
-    FieldCopyWithData({
-      if (dayOfMonth != null) #dayOfMonth: dayOfMonth,
-      if (intervalMonths != null) #intervalMonths: intervalMonths,
-      if (notificationTimes != null) #notificationTimes: notificationTimes,
-    }),
-  );
+  }) =>
+      $apply(
+        FieldCopyWithData({
+          if (dayOfMonth != null) #dayOfMonth: dayOfMonth,
+          if (intervalMonths != null) #intervalMonths: intervalMonths,
+          if (notificationTimes != null) #notificationTimes: notificationTimes,
+        }),
+      );
   @override
   MonthlySchedule $make(CopyWithData data) => MonthlySchedule(
-    dayOfMonth: data.get(#dayOfMonth, or: $value.dayOfMonth),
-    intervalMonths: data.get(#intervalMonths, or: $value.intervalMonths),
-    notificationTimes: data.get(
-      #notificationTimes,
-      or: $value.notificationTimes,
-    ),
-  );
+        dayOfMonth: data.get(#dayOfMonth, or: $value.dayOfMonth),
+        intervalMonths: data.get(#intervalMonths, or: $value.intervalMonths),
+        notificationTimes: data.get(
+          #notificationTimes,
+          or: $value.notificationTimes,
+        ),
+      );
 
   @override
   MonthlyScheduleCopyWith<$R2, MonthlySchedule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) => _MonthlyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) =>
+      _MonthlyScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class AsNeededScheduleMapper extends SubClassMapperBase<AsNeededSchedule> {
@@ -960,12 +943,12 @@ mixin AsNeededScheduleMappable {
   }
 
   AsNeededScheduleCopyWith<AsNeededSchedule, AsNeededSchedule, AsNeededSchedule>
-  get copyWith =>
-      _AsNeededScheduleCopyWithImpl<AsNeededSchedule, AsNeededSchedule>(
-        this as AsNeededSchedule,
-        $identity,
-        $identity,
-      );
+      get copyWith =>
+          _AsNeededScheduleCopyWithImpl<AsNeededSchedule, AsNeededSchedule>(
+            this as AsNeededSchedule,
+            $identity,
+            $identity,
+          );
   @override
   String toString() {
     return AsNeededScheduleMapper.ensureInitialized().stringifyValue(
@@ -992,8 +975,8 @@ mixin AsNeededScheduleMappable {
 extension AsNeededScheduleValueCopy<$R, $Out>
     on ObjectCopyWith<$R, AsNeededSchedule, $Out> {
   AsNeededScheduleCopyWith<$R, AsNeededSchedule, $Out>
-  get $asAsNeededSchedule =>
-      $base.as((v, t, t2) => _AsNeededScheduleCopyWithImpl<$R, $Out>(v, t, t2));
+      get $asAsNeededSchedule => $base
+          .as((v, t, t2) => _AsNeededScheduleCopyWithImpl<$R, $Out>(v, t, t2));
 }
 
 abstract class AsNeededScheduleCopyWith<$R, $In extends AsNeededSchedule, $Out>
@@ -1021,6 +1004,6 @@ class _AsNeededScheduleCopyWithImpl<$R, $Out>
   @override
   AsNeededScheduleCopyWith<$R2, AsNeededSchedule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) => _AsNeededScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) =>
+      _AsNeededScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
-
