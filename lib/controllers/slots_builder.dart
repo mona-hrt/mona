@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -112,8 +113,8 @@ class SlotsBuilder {
     DailySchedule scheduling,
   ) {
     final today = Date.today();
-    final takenToday = _medicationIntakeProvider.getTakenIntakesForScheduleOn(
-        schedule.id, today);
+    final takenToday =
+        _medicationIntakeProvider.getIntakesForScheduleOn(schedule.id, today);
 
     return [
       for (final time in scheduling.intakeTimes)

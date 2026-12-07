@@ -139,8 +139,8 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _navigatorKey.currentState?.push(
         MaterialPageRoute<void>(
           fullscreenDialog: true,
-          builder: (_) =>
-              TakeMedicationPage(target.schedule, scheduledTime: target.time),
+          builder: (_) => TakeMedicationPage(target.schedule,
+              scheduledTime: target.time, slotDate: target.date),
         ),
       );
     }

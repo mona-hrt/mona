@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -24,7 +25,7 @@ void main() {
       IntakeSlot(
         schedule: schedule,
         status: taken ? ScheduleStatus.taken : ScheduleStatus.upcoming,
-        date: Date.today(),
+        date: aScheduledTime(at: time).toDate,
         time: time,
         intake: taken ? aMedicationIntake(scheduleId: schedule.id) : null,
       );

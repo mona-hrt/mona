@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -174,7 +175,7 @@ void main() {
             scheduling: aDailyStrategy(
                 intakeTimes: const [morning, afternoon, evening]))
       ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForScheduleOn(any, Date.today()))
           .thenReturn(<MedicationIntake>[]);
 
       // Act
@@ -192,7 +193,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
             startDate: Date.today().subtract(const Duration(days: 14)))
       ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForScheduleOn(any, Date.today()))
           .thenReturn([morningIntake]);
 
       // Act
@@ -204,6 +205,50 @@ void main() {
           [ScheduleStatus.taken, morningIntake]);
     });
 
+    test("intake backdated to yesterday does not claim today's slot", () {
+      // Arrange
+      final yesterday = Date.today().subtract(const Duration(days: 1));
+      final backdated = aMedicationIntake(
+        time: morning,
+        scheduledDate: yesterday,
+        takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
+      );
+      withSchedules([
+        aMedicationSchedule(
+            scheduling: aDailyStrategy(intakeTimes: const [morning]),
+            startDate: Date.today().subtract(const Duration(days: 14)))
+      ]);
+      when(intakes.getIntakesForScheduleOn(any, yesterday))
+          .thenReturn([backdated]);
+      when(intakes.getIntakesForScheduleOn(any, Date.today()))
+          .thenReturn(<MedicationIntake>[]);
+
+      // Act
+      final result = slotsBuilder.intakeSlots();
+
+      // Assert
+      final todayMorning = result.singleWhere((o) => o.time == morning);
+      expect([todayMorning.date, todayMorning.status, todayMorning.intake],
+          [Date.today(), ScheduleStatus.today, isNull]);
+    });
+
+    test('intake with no scheduled time -> claims no slot', () {
+      // Arrange
+      withSchedules([
+        aMedicationSchedule(
+            scheduling: aDailyStrategy(intakeTimes: const [morning]),
+            startDate: Date.today().subtract(const Duration(days: 14)))
+      ]);
+      when(intakes.getIntakesForScheduleOn(any, any))
+          .thenReturn([aMedicationIntake(time: null)]);
+
+      // Act
+      final result = slotsBuilder.intakeSlots();
+
+      // Assert
+      expect(result.map((o) => o.intake), everyElement(isNull));
+    });
+
     test('startDate in the future -> all slots are upcoming', () {
       // Arrange
       withSchedules([
@@ -211,7 +256,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
             startDate: Date.today().add(const Duration(days: 5)))
       ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForScheduleOn(any, Date.today()))
           .thenReturn(<MedicationIntake>[]);
 
       // Act

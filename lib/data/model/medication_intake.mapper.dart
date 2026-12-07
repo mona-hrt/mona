@@ -18,6 +18,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
       MapperContainer.globals.useAll([
         DecimalStringMapper(),
         TimeOfDayMapper(),
+        DateStringMapper(),
       ]);
       DeadSpaceMapper.ensureInitialized();
       MoleculeMapper.ensureInitialized();
@@ -43,6 +44,12 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
   static const Field<MedicationIntake, TimeOfDay> _f$scheduledTime = Field(
     'scheduledTime',
     _$scheduledTime,
+    opt: true,
+  );
+  static Date? _$scheduledDate(MedicationIntake v) => v.scheduledDate;
+  static const Field<MedicationIntake, Date> _f$scheduledDate = Field(
+    'scheduledDate',
+    _$scheduledDate,
     opt: true,
   );
   static Decimal _$takenDose(MedicationIntake v) => v.takenDose;
@@ -90,8 +97,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
   static AdministrationRoute _$administrationRoute(MedicationIntake v) =>
       v.administrationRoute;
   static const Field<MedicationIntake, AdministrationRoute>
-      _f$administrationRoute =
-      Field('administrationRoute', _$administrationRoute);
+  _f$administrationRoute = Field('administrationRoute', _$administrationRoute);
   static Ester? _$ester(MedicationIntake v) => v.ester;
   static const Field<MedicationIntake, Ester> _f$ester = Field(
     'ester',
@@ -109,12 +115,12 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
       v.consumableSupplyItemIds;
   static const Field<MedicationIntake, List<int>> _f$consumableSupplyItemIds =
       Field(
-    'consumableSupplyItemIds',
-    _$consumableSupplyItemIds,
-    opt: true,
-    def: const [],
-    hook: JsonStringHook(),
-  );
+        'consumableSupplyItemIds',
+        _$consumableSupplyItemIds,
+        opt: true,
+        def: const [],
+        hook: JsonStringHook(),
+      );
   static String? _$notes(MedicationIntake v) => v.notes;
   static const Field<MedicationIntake, String> _f$notes = Field(
     'notes',
@@ -145,6 +151,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
   final MappableFields<MedicationIntake> fields = const {
     #id: _f$id,
     #scheduledTime: _f$scheduledTime,
+    #scheduledDate: _f$scheduledDate,
     #takenDose: _f$takenDose,
     #wastedAmount: _f$wastedAmount,
     #deadSpace: _f$deadSpace,
@@ -166,6 +173,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
     return MedicationIntake(
       id: data.dec(_f$id),
       scheduledTime: data.dec(_f$scheduledTime),
+      scheduledDate: data.dec(_f$scheduledDate),
       takenDose: data.dec(_f$takenDose),
       wastedAmount: data.dec(_f$wastedAmount),
       deadSpace: data.dec(_f$deadSpace),
@@ -208,12 +216,12 @@ mixin MedicationIntakeMappable {
   }
 
   MedicationIntakeCopyWith<MedicationIntake, MedicationIntake, MedicationIntake>
-      get copyWith =>
-          _MedicationIntakeCopyWithImpl<MedicationIntake, MedicationIntake>(
-            this as MedicationIntake,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _MedicationIntakeCopyWithImpl<MedicationIntake, MedicationIntake>(
+        this as MedicationIntake,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return MedicationIntakeMapper.ensureInitialized().stringifyValue(
@@ -240,8 +248,8 @@ mixin MedicationIntakeMappable {
 extension MedicationIntakeValueCopy<$R, $Out>
     on ObjectCopyWith<$R, MedicationIntake, $Out> {
   MedicationIntakeCopyWith<$R, MedicationIntake, $Out>
-      get $asMedicationIntake => $base
-          .as((v, t, t2) => _MedicationIntakeCopyWithImpl<$R, $Out>(v, t, t2));
+  get $asMedicationIntake =>
+      $base.as((v, t, t2) => _MedicationIntakeCopyWithImpl<$R, $Out>(v, t, t2));
 }
 
 abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
@@ -249,12 +257,13 @@ abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
   DeadSpaceCopyWith<$R, DeadSpace, DeadSpace>? get deadSpace;
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>
-      get consumableSupplyItemIds;
+  get consumableSupplyItemIds;
   ListCopyWith<$R, Placement, PlacementCopyWith<$R, Placement, Placement>>
-      get placements;
+  get placements;
   $R call({
     int? id,
     TimeOfDay? scheduledTime,
+    Date? scheduledDate,
     Decimal? takenDose,
     Decimal? wastedAmount,
     DeadSpace? deadSpace,
@@ -292,22 +301,23 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
       $value.molecule.copyWith.$chain((v) => call(molecule: v));
   @override
   ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>
-      get consumableSupplyItemIds => ListCopyWith(
-            $value.consumableSupplyItemIds,
-            (v, t) => ObjectCopyWith(v, $identity, t),
-            (v) => call(consumableSupplyItemIds: v),
-          );
+  get consumableSupplyItemIds => ListCopyWith(
+    $value.consumableSupplyItemIds,
+    (v, t) => ObjectCopyWith(v, $identity, t),
+    (v) => call(consumableSupplyItemIds: v),
+  );
   @override
   ListCopyWith<$R, Placement, PlacementCopyWith<$R, Placement, Placement>>
-      get placements => ListCopyWith(
-            $value.placements,
-            (v, t) => v.copyWith.$chain(t),
-            (v) => call(placements: v),
-          );
+  get placements => ListCopyWith(
+    $value.placements,
+    (v, t) => v.copyWith.$chain(t),
+    (v) => call(placements: v),
+  );
   @override
   $R call({
     Object? id = $none,
     Object? scheduledTime = $none,
+    Object? scheduledDate = $none,
     Decimal? takenDose,
     Object? wastedAmount = $none,
     Object? deadSpace = $none,
@@ -323,64 +333,65 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
     List<Placement>? placements,
     DosingBasis? dosingBasis,
     Object? injectionType = $none,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (scheduledTime != $none) #scheduledTime: scheduledTime,
-          if (takenDose != null) #takenDose: takenDose,
-          if (wastedAmount != $none) #wastedAmount: wastedAmount,
-          if (deadSpace != $none) #deadSpace: deadSpace,
-          if (takenDateTime != $none) #takenDateTime: takenDateTime,
-          if (takenTimeZone != $none) #takenTimeZone: takenTimeZone,
-          if (scheduleId != $none) #scheduleId: scheduleId,
-          if (molecule != null) #molecule: molecule,
-          if (administrationRoute != null)
-            #administrationRoute: administrationRoute,
-          if (ester != $none) #ester: ester,
-          if (medicationSupplyItemId != $none)
-            #medicationSupplyItemId: medicationSupplyItemId,
-          if (consumableSupplyItemIds != null)
-            #consumableSupplyItemIds: consumableSupplyItemIds,
-          if (notes != $none) #notes: notes,
-          if (placements != null) #placements: placements,
-          if (dosingBasis != null) #dosingBasis: dosingBasis,
-          if (injectionType != $none) #injectionType: injectionType,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (scheduledTime != $none) #scheduledTime: scheduledTime,
+      if (scheduledDate != $none) #scheduledDate: scheduledDate,
+      if (takenDose != null) #takenDose: takenDose,
+      if (wastedAmount != $none) #wastedAmount: wastedAmount,
+      if (deadSpace != $none) #deadSpace: deadSpace,
+      if (takenDateTime != $none) #takenDateTime: takenDateTime,
+      if (takenTimeZone != $none) #takenTimeZone: takenTimeZone,
+      if (scheduleId != $none) #scheduleId: scheduleId,
+      if (molecule != null) #molecule: molecule,
+      if (administrationRoute != null)
+        #administrationRoute: administrationRoute,
+      if (ester != $none) #ester: ester,
+      if (medicationSupplyItemId != $none)
+        #medicationSupplyItemId: medicationSupplyItemId,
+      if (consumableSupplyItemIds != null)
+        #consumableSupplyItemIds: consumableSupplyItemIds,
+      if (notes != $none) #notes: notes,
+      if (placements != null) #placements: placements,
+      if (dosingBasis != null) #dosingBasis: dosingBasis,
+      if (injectionType != $none) #injectionType: injectionType,
+    }),
+  );
   @override
   MedicationIntake $make(CopyWithData data) => MedicationIntake(
-        id: data.get(#id, or: $value.id),
-        scheduledTime: data.get(#scheduledTime, or: $value.scheduledTime),
-        takenDose: data.get(#takenDose, or: $value.takenDose),
-        wastedAmount: data.get(#wastedAmount, or: $value.wastedAmount),
-        deadSpace: data.get(#deadSpace, or: $value.deadSpace),
-        takenDateTime: data.get(#takenDateTime, or: $value.takenDateTime),
-        takenTimeZone: data.get(#takenTimeZone, or: $value.takenTimeZone),
-        scheduleId: data.get(#scheduleId, or: $value.scheduleId),
-        molecule: data.get(#molecule, or: $value.molecule),
-        administrationRoute: data.get(
-          #administrationRoute,
-          or: $value.administrationRoute,
-        ),
-        ester: data.get(#ester, or: $value.ester),
-        medicationSupplyItemId: data.get(
-          #medicationSupplyItemId,
-          or: $value.medicationSupplyItemId,
-        ),
-        consumableSupplyItemIds: data.get(
-          #consumableSupplyItemIds,
-          or: $value.consumableSupplyItemIds,
-        ),
-        notes: data.get(#notes, or: $value.notes),
-        placements: data.get(#placements, or: $value.placements),
-        dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
-        injectionType: data.get(#injectionType, or: $value.injectionType),
-      );
+    id: data.get(#id, or: $value.id),
+    scheduledTime: data.get(#scheduledTime, or: $value.scheduledTime),
+    scheduledDate: data.get(#scheduledDate, or: $value.scheduledDate),
+    takenDose: data.get(#takenDose, or: $value.takenDose),
+    wastedAmount: data.get(#wastedAmount, or: $value.wastedAmount),
+    deadSpace: data.get(#deadSpace, or: $value.deadSpace),
+    takenDateTime: data.get(#takenDateTime, or: $value.takenDateTime),
+    takenTimeZone: data.get(#takenTimeZone, or: $value.takenTimeZone),
+    scheduleId: data.get(#scheduleId, or: $value.scheduleId),
+    molecule: data.get(#molecule, or: $value.molecule),
+    administrationRoute: data.get(
+      #administrationRoute,
+      or: $value.administrationRoute,
+    ),
+    ester: data.get(#ester, or: $value.ester),
+    medicationSupplyItemId: data.get(
+      #medicationSupplyItemId,
+      or: $value.medicationSupplyItemId,
+    ),
+    consumableSupplyItemIds: data.get(
+      #consumableSupplyItemIds,
+      or: $value.consumableSupplyItemIds,
+    ),
+    notes: data.get(#notes, or: $value.notes),
+    placements: data.get(#placements, or: $value.placements),
+    dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
+    injectionType: data.get(#injectionType, or: $value.injectionType),
+  );
 
   @override
   MedicationIntakeCopyWith<$R2, MedicationIntake, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _MedicationIntakeCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _MedicationIntakeCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

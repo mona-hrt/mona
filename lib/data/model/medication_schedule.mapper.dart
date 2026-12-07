@@ -65,8 +65,7 @@ class MedicationScheduleMapper extends ClassMapperBase<MedicationSchedule> {
   static AdministrationRoute _$administrationRoute(MedicationSchedule v) =>
       v.administrationRoute;
   static const Field<MedicationSchedule, AdministrationRoute>
-      _f$administrationRoute =
-      Field('administrationRoute', _$administrationRoute);
+  _f$administrationRoute = Field('administrationRoute', _$administrationRoute);
   static Ester? _$ester(MedicationSchedule v) => v.ester;
   static const Field<MedicationSchedule, Ester> _f$ester = Field(
     'ester',
@@ -129,9 +128,13 @@ mixin MedicationScheduleMappable {
         .encodeMap<MedicationSchedule>(this as MedicationSchedule);
   }
 
-  MedicationScheduleCopyWith<MedicationSchedule, MedicationSchedule,
-      MedicationSchedule> get copyWith => _MedicationScheduleCopyWithImpl<
-          MedicationSchedule, MedicationSchedule>(
+  MedicationScheduleCopyWith<
+    MedicationSchedule,
+    MedicationSchedule,
+    MedicationSchedule
+  >
+  get copyWith =>
+      _MedicationScheduleCopyWithImpl<MedicationSchedule, MedicationSchedule>(
         this as MedicationSchedule,
         $identity,
         $identity,
@@ -162,15 +165,19 @@ mixin MedicationScheduleMappable {
 extension MedicationScheduleValueCopy<$R, $Out>
     on ObjectCopyWith<$R, MedicationSchedule, $Out> {
   MedicationScheduleCopyWith<$R, MedicationSchedule, $Out>
-      get $asMedicationSchedule => $base.as(
-            (v, t, t2) => _MedicationScheduleCopyWithImpl<$R, $Out>(v, t, t2),
-          );
+  get $asMedicationSchedule => $base.as(
+    (v, t, t2) => _MedicationScheduleCopyWithImpl<$R, $Out>(v, t, t2),
+  );
 }
 
-abstract class MedicationScheduleCopyWith<$R, $In extends MedicationSchedule,
-    $Out> implements ClassCopyWith<$R, $In, $Out> {
+abstract class MedicationScheduleCopyWith<
+  $R,
+  $In extends MedicationSchedule,
+  $Out
+>
+    implements ClassCopyWith<$R, $In, $Out> {
   SchedulingStrategyCopyWith<$R, SchedulingStrategy, SchedulingStrategy>
-      get scheduling;
+  get scheduling;
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   $R call({
     int? id,
@@ -198,8 +205,8 @@ class _MedicationScheduleCopyWithImpl<$R, $Out>
       MedicationScheduleMapper.ensureInitialized();
   @override
   SchedulingStrategyCopyWith<$R, SchedulingStrategy, SchedulingStrategy>
-      get scheduling =>
-          $value.scheduling.copyWith.$chain((v) => call(scheduling: v));
+  get scheduling =>
+      $value.scheduling.copyWith.$chain((v) => call(scheduling: v));
   @override
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule =>
       $value.molecule.copyWith.$chain((v) => call(molecule: v));
@@ -214,40 +221,39 @@ class _MedicationScheduleCopyWithImpl<$R, $Out>
     AdministrationRoute? administrationRoute,
     Object? ester = $none,
     DosingBasis? dosingBasis,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (name != null) #name: name,
-          if (dose != null) #dose: dose,
-          if (scheduling != null) #scheduling: scheduling,
-          if (startDate != $none) #startDate: startDate,
-          if (molecule != null) #molecule: molecule,
-          if (administrationRoute != null)
-            #administrationRoute: administrationRoute,
-          if (ester != $none) #ester: ester,
-          if (dosingBasis != null) #dosingBasis: dosingBasis,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (name != null) #name: name,
+      if (dose != null) #dose: dose,
+      if (scheduling != null) #scheduling: scheduling,
+      if (startDate != $none) #startDate: startDate,
+      if (molecule != null) #molecule: molecule,
+      if (administrationRoute != null)
+        #administrationRoute: administrationRoute,
+      if (ester != $none) #ester: ester,
+      if (dosingBasis != null) #dosingBasis: dosingBasis,
+    }),
+  );
   @override
   MedicationSchedule $make(CopyWithData data) => MedicationSchedule(
-        id: data.get(#id, or: $value.id),
-        name: data.get(#name, or: $value.name),
-        dose: data.get(#dose, or: $value.dose),
-        scheduling: data.get(#scheduling, or: $value.scheduling),
-        startDate: data.get(#startDate, or: $value.startDate),
-        molecule: data.get(#molecule, or: $value.molecule),
-        administrationRoute: data.get(
-          #administrationRoute,
-          or: $value.administrationRoute,
-        ),
-        ester: data.get(#ester, or: $value.ester),
-        dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
-      );
+    id: data.get(#id, or: $value.id),
+    name: data.get(#name, or: $value.name),
+    dose: data.get(#dose, or: $value.dose),
+    scheduling: data.get(#scheduling, or: $value.scheduling),
+    startDate: data.get(#startDate, or: $value.startDate),
+    molecule: data.get(#molecule, or: $value.molecule),
+    administrationRoute: data.get(
+      #administrationRoute,
+      or: $value.administrationRoute,
+    ),
+    ester: data.get(#ester, or: $value.ester),
+    dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
+  );
 
   @override
   MedicationScheduleCopyWith<$R2, MedicationSchedule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _MedicationScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _MedicationScheduleCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

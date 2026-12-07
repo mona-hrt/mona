@@ -69,8 +69,7 @@ class MedicationSupplyItemMapper
   static AdministrationRoute _$administrationRoute(MedicationSupplyItem v) =>
       v.administrationRoute;
   static const Field<MedicationSupplyItem, AdministrationRoute>
-      _f$administrationRoute =
-      Field('administrationRoute', _$administrationRoute);
+  _f$administrationRoute = Field('administrationRoute', _$administrationRoute);
   static Ester? _$ester(MedicationSupplyItem v) => v.ester;
   static const Field<MedicationSupplyItem, Ester> _f$ester = Field(
     'ester',
@@ -145,10 +144,16 @@ mixin MedicationSupplyItemMappable {
         .encodeMap<MedicationSupplyItem>(this as MedicationSupplyItem);
   }
 
-  MedicationSupplyItemCopyWith<MedicationSupplyItem, MedicationSupplyItem,
-      MedicationSupplyItem> get copyWith => _MedicationSupplyItemCopyWithImpl<
-          MedicationSupplyItem, MedicationSupplyItem>(
-      this as MedicationSupplyItem, $identity, $identity);
+  MedicationSupplyItemCopyWith<
+    MedicationSupplyItem,
+    MedicationSupplyItem,
+    MedicationSupplyItem
+  >
+  get copyWith =>
+      _MedicationSupplyItemCopyWithImpl<
+        MedicationSupplyItem,
+        MedicationSupplyItem
+      >(this as MedicationSupplyItem, $identity, $identity);
   @override
   String toString() {
     return MedicationSupplyItemMapper.ensureInitialized().stringifyValue(
@@ -175,15 +180,17 @@ mixin MedicationSupplyItemMappable {
 extension MedicationSupplyItemValueCopy<$R, $Out>
     on ObjectCopyWith<$R, MedicationSupplyItem, $Out> {
   MedicationSupplyItemCopyWith<$R, MedicationSupplyItem, $Out>
-      get $asMedicationSupplyItem => $base.as(
-            (v, t, t2) => _MedicationSupplyItemCopyWithImpl<$R, $Out>(v, t, t2),
-          );
+  get $asMedicationSupplyItem => $base.as(
+    (v, t, t2) => _MedicationSupplyItemCopyWithImpl<$R, $Out>(v, t, t2),
+  );
 }
 
 abstract class MedicationSupplyItemCopyWith<
-    $R,
-    $In extends MedicationSupplyItem,
-    $Out> implements SupplyItemCopyWith<$R, $In, $Out> {
+  $R,
+  $In extends MedicationSupplyItem,
+  $Out
+>
+    implements SupplyItemCopyWith<$R, $In, $Out> {
   MoleculeCopyWith<$R, Molecule, Molecule> get molecule;
   @override
   $R call({
@@ -226,41 +233,41 @@ class _MedicationSupplyItemCopyWithImpl<$R, $Out>
     Object? ester = $none,
     Object? deliveryForm = $none,
     DosingBasis? dosingBasis,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (name != null) #name: name,
-          if (totalDose != null) #totalDose: totalDose,
-          if (dosePerUnit != null) #dosePerUnit: dosePerUnit,
-          if (usedDose != $none) #usedDose: usedDose,
-          if (molecule != null) #molecule: molecule,
-          if (administrationRoute != null)
-            #administrationRoute: administrationRoute,
-          if (ester != $none) #ester: ester,
-          if (deliveryForm != $none) #deliveryForm: deliveryForm,
-          if (dosingBasis != null) #dosingBasis: dosingBasis,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (name != null) #name: name,
+      if (totalDose != null) #totalDose: totalDose,
+      if (dosePerUnit != null) #dosePerUnit: dosePerUnit,
+      if (usedDose != $none) #usedDose: usedDose,
+      if (molecule != null) #molecule: molecule,
+      if (administrationRoute != null)
+        #administrationRoute: administrationRoute,
+      if (ester != $none) #ester: ester,
+      if (deliveryForm != $none) #deliveryForm: deliveryForm,
+      if (dosingBasis != null) #dosingBasis: dosingBasis,
+    }),
+  );
   @override
   MedicationSupplyItem $make(CopyWithData data) => MedicationSupplyItem(
-        id: data.get(#id, or: $value.id),
-        name: data.get(#name, or: $value.name),
-        totalDose: data.get(#totalDose, or: $value.totalDose),
-        dosePerUnit: data.get(#dosePerUnit, or: $value.dosePerUnit),
-        usedDose: data.get(#usedDose, or: $value.usedDose),
-        molecule: data.get(#molecule, or: $value.molecule),
-        administrationRoute: data.get(
-          #administrationRoute,
-          or: $value.administrationRoute,
-        ),
-        ester: data.get(#ester, or: $value.ester),
-        deliveryForm: data.get(#deliveryForm, or: $value.deliveryForm),
-        dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
-      );
+    id: data.get(#id, or: $value.id),
+    name: data.get(#name, or: $value.name),
+    totalDose: data.get(#totalDose, or: $value.totalDose),
+    dosePerUnit: data.get(#dosePerUnit, or: $value.dosePerUnit),
+    usedDose: data.get(#usedDose, or: $value.usedDose),
+    molecule: data.get(#molecule, or: $value.molecule),
+    administrationRoute: data.get(
+      #administrationRoute,
+      or: $value.administrationRoute,
+    ),
+    ester: data.get(#ester, or: $value.ester),
+    deliveryForm: data.get(#deliveryForm, or: $value.deliveryForm),
+    dosingBasis: data.get(#dosingBasis, or: $value.dosingBasis),
+  );
 
   @override
   MedicationSupplyItemCopyWith<$R2, MedicationSupplyItem, $Out2>
-      $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
-          _MedicationSupplyItemCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
+      _MedicationSupplyItemCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

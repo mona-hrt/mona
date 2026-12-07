@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -7,6 +8,7 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
@@ -378,6 +380,66 @@ void main() {
       });
     });
 
+    test('intake backfilled for yesterday does not suppress today', () {
+      withFixedClock(() {
+        // Arrange
+        final yesterday = Date.today().subtract(const Duration(days: 1));
+        withSchedules([
+          aMedicationSchedule(
+            scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
+            startDate: Date.today().subtract(const Duration(days: 14)),
+          )
+        ]);
+
+        when(intakesProvider.getIntakesForScheduleOn(any, yesterday))
+            .thenReturn([
+          aMedicationIntake(
+            time: afternoon,
+            takenDateTime: yesterday.toDateTimeAt(afternoon).toUtc(),
+          )
+        ]);
+        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+            .thenReturn(<MedicationIntake>[]);
+
+        // Act
+        final plans = planner.planNotifications(maxScheduled: 1);
+
+        // Assert
+        expect(plans.single.dateTime, Date.today().toDateTimeAt(afternoon));
+      });
+    });
+
+    test(
+        'a dose logged today for yesterday slot does not skip today\'s reminder',
+        () {
+      withFixedClock(() {
+        // Arrange
+        final yesterday = Date.today().subtract(const Duration(days: 1));
+        withSchedules([
+          aMedicationSchedule(
+            scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
+            startDate: Date.today().subtract(const Duration(days: 14)),
+          )
+        ]);
+        when(intakesProvider.getIntakesForScheduleOn(any, yesterday))
+            .thenReturn([
+          aMedicationIntake(
+            time: afternoon,
+            scheduledDate: yesterday,
+            takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
+          )
+        ]);
+        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+            .thenReturn(<MedicationIntake>[]);
+
+        // Act
+        final plans = planner.planNotifications(maxScheduled: 1);
+
+        // Assert
+        expect(plans.single.dateTime, Date.today().toDateTimeAt(afternoon));
+      });
+    });
+
     test('skips today when this time slot is taken and its time is ahead', () {
       withFixedClock(() {
         // Arrange
@@ -386,7 +448,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: afternoon)]);
 
         // Act
@@ -424,7 +486,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: null)]);
 
         // Act
@@ -443,7 +505,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
           )
         ]);
-        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: morning)]);
 
         // Act
@@ -574,6 +636,32 @@ void main() {
         ]);
         when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: morning)]);
+
+        // Act
+        final plans = planner.planNotifications(maxScheduled: 1);
+
+        // Assert
+        expect(plans.single.dateTime,
+            Date.today().add(const Duration(days: 7)).toDateTimeAt(afternoon));
+      });
+    });
+
+    test('skips today when an overdue dose is logged against a past slot', () {
+      withFixedClock(() {
+        // Arrange
+        withSchedules([
+          aMedicationSchedule(
+              scheduling: aWeeklyStrategy(
+                  daysOfWeek: const [1], notificationTimes: const [afternoon]))
+        ]);
+        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+            .thenReturn([
+          aMedicationIntake(
+            time: morning,
+            scheduledDate: Date.today().subtract(const Duration(days: 3)),
+            takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
+          )
+        ]);
 
         // Act
         final plans = planner.planNotifications(maxScheduled: 1);

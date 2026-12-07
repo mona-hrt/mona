@@ -41,15 +41,15 @@ class BloodTestMapper extends ClassMapperBase<BloodTest> {
       v.estradiolLevels;
   static const Field<BloodTest, UnitValue<EstradiolUnit>> _f$estradiolLevels =
       Field(
-    'estradiolLevels',
-    _$estradiolLevels,
-    opt: true,
-    hook: JsonStringHook(),
-  );
+        'estradiolLevels',
+        _$estradiolLevels,
+        opt: true,
+        hook: JsonStringHook(),
+      );
   static UnitValue<TestosteroneUnit>? _$testosteroneLevels(BloodTest v) =>
       v.testosteroneLevels;
   static const Field<BloodTest, UnitValue<TestosteroneUnit>>
-      _f$testosteroneLevels = Field(
+  _f$testosteroneLevels = Field(
     'testosteroneLevels',
     _$testosteroneLevels,
     opt: true,
@@ -142,10 +142,20 @@ extension BloodTestValueCopy<$R, $Out> on ObjectCopyWith<$R, BloodTest, $Out> {
 
 abstract class BloodTestCopyWith<$R, $In extends BloodTest, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
-  UnitValueCopyWith<$R, UnitValue<EstradiolUnit>, UnitValue<EstradiolUnit>,
-      EstradiolUnit>? get estradiolLevels;
-  UnitValueCopyWith<$R, UnitValue<TestosteroneUnit>,
-      UnitValue<TestosteroneUnit>, TestosteroneUnit>? get testosteroneLevels;
+  UnitValueCopyWith<
+    $R,
+    UnitValue<EstradiolUnit>,
+    UnitValue<EstradiolUnit>,
+    EstradiolUnit
+  >?
+  get estradiolLevels;
+  UnitValueCopyWith<
+    $R,
+    UnitValue<TestosteroneUnit>,
+    UnitValue<TestosteroneUnit>,
+    TestosteroneUnit
+  >?
+  get testosteroneLevels;
   $R call({
     int? id,
     DateTime? dateTime,
@@ -166,16 +176,24 @@ class _BloodTestCopyWithImpl<$R, $Out>
   late final ClassMapperBase<BloodTest> $mapper =
       BloodTestMapper.ensureInitialized();
   @override
-  UnitValueCopyWith<$R, UnitValue<EstradiolUnit>, UnitValue<EstradiolUnit>,
-          EstradiolUnit>?
-      get estradiolLevels => $value.estradiolLevels?.copyWith
-          .$chain((v) => call(estradiolLevels: v));
+  UnitValueCopyWith<
+    $R,
+    UnitValue<EstradiolUnit>,
+    UnitValue<EstradiolUnit>,
+    EstradiolUnit
+  >?
+  get estradiolLevels =>
+      $value.estradiolLevels?.copyWith.$chain((v) => call(estradiolLevels: v));
   @override
-  UnitValueCopyWith<$R, UnitValue<TestosteroneUnit>,
-          UnitValue<TestosteroneUnit>, TestosteroneUnit>?
-      get testosteroneLevels => $value.testosteroneLevels?.copyWith.$chain(
-            (v) => call(testosteroneLevels: v),
-          );
+  UnitValueCopyWith<
+    $R,
+    UnitValue<TestosteroneUnit>,
+    UnitValue<TestosteroneUnit>,
+    TestosteroneUnit
+  >?
+  get testosteroneLevels => $value.testosteroneLevels?.copyWith.$chain(
+    (v) => call(testosteroneLevels: v),
+  );
   @override
   $R call({
     Object? id = $none,
@@ -184,34 +202,32 @@ class _BloodTestCopyWithImpl<$R, $Out>
     Object? estradiolLevels = $none,
     Object? testosteroneLevels = $none,
     Object? notes = $none,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (dateTime != null) #dateTime: dateTime,
-          if (timeZone != null) #timeZone: timeZone,
-          if (estradiolLevels != $none) #estradiolLevels: estradiolLevels,
-          if (testosteroneLevels != $none)
-            #testosteroneLevels: testosteroneLevels,
-          if (notes != $none) #notes: notes,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (dateTime != null) #dateTime: dateTime,
+      if (timeZone != null) #timeZone: timeZone,
+      if (estradiolLevels != $none) #estradiolLevels: estradiolLevels,
+      if (testosteroneLevels != $none) #testosteroneLevels: testosteroneLevels,
+      if (notes != $none) #notes: notes,
+    }),
+  );
   @override
   BloodTest $make(CopyWithData data) => BloodTest(
-        id: data.get(#id, or: $value.id),
-        dateTime: data.get(#dateTime, or: $value.dateTime),
-        timeZone: data.get(#timeZone, or: $value.timeZone),
-        estradiolLevels: data.get(#estradiolLevels, or: $value.estradiolLevels),
-        testosteroneLevels: data.get(
-          #testosteroneLevels,
-          or: $value.testosteroneLevels,
-        ),
-        notes: data.get(#notes, or: $value.notes),
-      );
+    id: data.get(#id, or: $value.id),
+    dateTime: data.get(#dateTime, or: $value.dateTime),
+    timeZone: data.get(#timeZone, or: $value.timeZone),
+    estradiolLevels: data.get(#estradiolLevels, or: $value.estradiolLevels),
+    testosteroneLevels: data.get(
+      #testosteroneLevels,
+      or: $value.testosteroneLevels,
+    ),
+    notes: data.get(#notes, or: $value.notes),
+  );
 
   @override
   BloodTestCopyWith<$R2, BloodTest, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _BloodTestCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _BloodTestCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

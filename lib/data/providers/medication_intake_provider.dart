@@ -103,6 +103,12 @@ class MedicationIntakeProvider extends ChangeNotifier {
         .toList();
   }
 
+  List<MedicationIntake> getIntakesForScheduleOn(int scheduleId, Date date) {
+    return getTakenIntakesDescForSchedule(scheduleId)
+        .where((intake) => intake.scheduledDate == date)
+        .toList();
+  }
+
   MedicationIntake? getLastTakenIntakeForSchedule(int scheduleId) {
     final scheduleIntakes = getTakenIntakesDescForSchedule(scheduleId);
     if (scheduleIntakes.isEmpty) return null;

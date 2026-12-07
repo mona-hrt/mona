@@ -26,6 +26,7 @@ const String createSupplyItemsTable = '''
 const String createMedicationIntakesTable = '''
     CREATE TABLE medication_intakes(
       id INTEGER PRIMARY KEY AUTOINCREMENT,
+      scheduledDate TEXT,
       scheduledTime TEXT,
       takenDateTime TEXT,
       takenTimeZone TEXT,

@@ -27,12 +27,14 @@ part 'medication_intake.mapper.dart';
   includeCustomMappers: [
     DecimalStringMapper(),
     TimeOfDayMapper(),
+    DateStringMapper(),
   ],
   generateMethods: GenerateMethods.all,
 )
 class MedicationIntake with MedicationIntakeMappable {
   final int id;
   final TimeOfDay? scheduledTime;
+  final Date? scheduledDate;
   final DateTime? takenDateTime; // todo make non nullable ?
   final String? takenTimeZone;
   final Decimal takenDose;
@@ -57,6 +59,7 @@ class MedicationIntake with MedicationIntakeMappable {
   MedicationIntake({
     int? id,
     this.scheduledTime,
+    this.scheduledDate,
     required this.takenDose,
     this.wastedAmount,
     this.deadSpace,
