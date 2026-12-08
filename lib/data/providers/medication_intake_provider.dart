@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: victorlecampagnard
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -80,6 +81,32 @@ class MedicationIntakeProvider extends ChangeNotifier {
 
   Future<void> updateIntake(MedicationIntake intake) async {
     await repository.update(intake, intake.id);
+    await fetchIntakes();
+  }
+
+  /// Keeps today's doses ticked after daily intake times were edited, by
+  /// carrying the new time over to the intakes taken for the old one.
+  ///
+  /// [moves] maps old times to new ones. They are applied all at once, so times
+  /// can be chained or swapped.
+  Future<void> moveTodaysScheduledTimes(
+    int scheduleId,
+    Map<TimeOfDay, TimeOfDay> moves,
+  ) async {
+    final affected = getTakenIntakesForScheduleOn(scheduleId, Date.today())
+        .where((intake) =>
+            moves.containsKey(intake.scheduledTime) ||
+            moves.containsValue(intake.scheduledTime))
+        .toList();
+    if (affected.isEmpty) return;
+
+    for (final intake in affected) {
+      // A null here means the intake's own time was removed and another dose
+      // moved onto it: that dose must not show as taken.
+      final updated =
+          intake.copyWith(scheduledTime: moves[intake.scheduledTime]);
+      await repository.update(updated, updated.id);
+    }
     await fetchIntakes();
   }
 

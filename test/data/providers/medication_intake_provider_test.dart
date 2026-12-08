@@ -1,14 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: victorlecampagnard
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import '../../fixtures.dart';
+import '../../util/test_clock.dart';
 import 'generic_repository_mock.dart';
 
 void main() {
@@ -437,6 +440,88 @@ void main() {
 
         // Assert
         expect(result, Date(year: 2025, month: 1, day: 5));
+      });
+    });
+
+    group('moveTodaysScheduledTimes', () {
+      const eight = TimeOfDay(hour: 8, minute: 0);
+      const twentyToEight = TimeOfDay(hour: 7, minute: 40);
+      const two = TimeOfDay(hour: 14, minute: 0);
+
+      MedicationIntake takenToday(int id, TimeOfDay? time,
+              {int scheduleId = 1}) =>
+          aMedicationIntake(
+            id: id,
+            scheduleId: scheduleId,
+            time: time,
+            takenDateTime: testNow.toUtc(),
+          );
+
+      Future<Map<int, TimeOfDay?>> move(
+        List<MedicationIntake> intakes,
+        Map<TimeOfDay, TimeOfDay> moves,
+      ) =>
+          withFixedClockAsync(() async {
+            for (final intake in intakes) {
+              await repo.insert(intake);
+            }
+            await provider.fetchIntakes();
+
+            await provider.moveTodaysScheduledTimes(1, moves);
+
+            return {for (final i in provider.intakes) i.id: i.scheduledTime};
+          });
+
+      test('moves the intake of a moved time and leaves the others', () async {
+        final result = await move(
+          [takenToday(1, eight), takenToday(2, two)],
+          {eight: twentyToEight},
+        );
+
+        expect(result, {1: twentyToEight, 2: two});
+      });
+
+      test('swapped times are applied at once', () async {
+        final result = await move(
+          [takenToday(1, eight), takenToday(2, two)],
+          {eight: two, two: eight},
+        );
+
+        expect(result, {1: two, 2: eight});
+      });
+
+      test('detaches the intake of a removed time that another dose took over',
+          () async {
+        // 14:00 was removed, then 8:00 was moved to 14:00.
+        final result = await move([takenToday(2, two)], {eight: two});
+
+        expect(result, {2: null});
+      });
+
+      test('leaves intakes of other schedules and other days', () async {
+        final yesterday = aMedicationIntake(
+          id: 2,
+          scheduleId: 1,
+          time: eight,
+          takenDateTime: testNow.subtract(const Duration(days: 1)).toUtc(),
+        );
+
+        final result = await move(
+          [takenToday(1, eight, scheduleId: 9), yesterday],
+          {eight: twentyToEight},
+        );
+
+        expect(result, {1: eight, 2: eight});
+      });
+
+      test('does not notify listeners when nothing matches', () async {
+        await provider.fetchIntakes();
+        var notifications = 0;
+        provider.addListener(() => notifications++);
+
+        await provider.moveTodaysScheduledTimes(1, {eight: twentyToEight});
+
+        expect(notifications, 0);
       });
     });
   });

@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: victorlecampagnard
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -7,6 +8,7 @@ import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
@@ -38,11 +40,16 @@ class _EditScheduleSchedulingPageState
   late TextEditingController _monthlyDayController;
   late TextEditingController _monthlyIntervalController;
   final List<TimeOfDay> _intakeOrNotificationTimes = [];
+
+  /// Daily intake times still in the list: shown time → saved time. Tells an
+  /// edited time apart from one removed and another added.
+  final Map<TimeOfDay, TimeOfDay> _savedTimes = {};
   bool _dailyNotify = true;
   bool _anchorToLastIntake = false;
   final List<int> _weeklyDays = [];
 
   late MedicationScheduleProvider _medicationScheduleProvider;
+  late MedicationIntakeProvider _medicationIntakeProvider;
 
   String? get _intervalDaysError =>
       IntervalDaysSchedule.validateIntervalDays(_intervalDaysController.text);
@@ -100,6 +107,8 @@ class _EditScheduleSchedulingPageState
 
     setState(() {
       _intakeOrNotificationTimes[index] = picked;
+      final saved = _savedTimes.remove(current);
+      if (saved != null) _savedTimes[picked] = saved;
       _sortTimes();
     });
   }
@@ -145,8 +154,19 @@ class _EditScheduleSchedulingPageState
       scheduling: scheduling,
     );
 
-    _medicationScheduleProvider.updateSchedule(updatedSchedule);
+    _persist(updatedSchedule);
     Navigator.pop(context);
+  }
+
+  Future<void> _persist(MedicationSchedule schedule) async {
+    if (schedule.scheduling is DailySchedule) {
+      // Before the schedule, so that it never shows with doses unticked.
+      await _medicationIntakeProvider.moveTodaysScheduledTimes(schedule.id, {
+        for (final MapEntry(key: shown, value: saved) in _savedTimes.entries)
+          if (shown != saved) saved: shown,
+      });
+    }
+    await _medicationScheduleProvider.updateSchedule(schedule);
   }
 
   @override
@@ -154,6 +174,8 @@ class _EditScheduleSchedulingPageState
     super.initState();
     _medicationScheduleProvider =
         Provider.of<MedicationScheduleProvider>(context, listen: false);
+    _medicationIntakeProvider =
+        Provider.of<MedicationIntakeProvider>(context, listen: false);
 
     _intervalDaysController = TextEditingController();
     _monthlyDayController = TextEditingController();
@@ -173,6 +195,7 @@ class _EditScheduleSchedulingPageState
         _intakeOrNotificationTimes.addAll(notificationTimes);
       case DailySchedule(:final intakeTimes, :final notify):
         _intakeOrNotificationTimes.addAll(intakeTimes);
+        _savedTimes.addAll({for (final time in intakeTimes) time: time});
         _dailyNotify = notify;
       case WeeklySchedule(:final daysOfWeek, :final notificationTimes):
         _weeklyDays.addAll(daysOfWeek);
@@ -346,7 +369,7 @@ class _EditScheduleSchedulingPageState
 
   void _deleteTime(int index) {
     setState(() {
-      _intakeOrNotificationTimes.removeAt(index);
+      _savedTimes.remove(_intakeOrNotificationTimes.removeAt(index));
     });
   }
 }
