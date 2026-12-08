@@ -9,7 +9,7 @@ import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
 import 'package:mona/data/model/administration_route.dart';
-import 'package:mona/data/model/calculator/injection_params.dart';
+import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
@@ -40,9 +40,9 @@ final double _inactiveDecay = math.log(1e6);
 const double _equalRatesThreshold = 1e-8;
 
 /// Level in pg/mL, [elapsed] days after one injection of [dose] mg.
-double singleInjectionConcentration(
-    InjectionParams params, double dose, double elapsed) {
-  final InjectionParams(:f, :auc, :k1, :k2, :k3) = params;
+double singleIntakeConcentration(
+    IntakeParams params, double dose, double elapsed) {
+  final IntakeParams(:f, :auc, :k1, :k2, :k3) = params;
 
   // e^(−k_min × t) = 1e-6 <=> t = ln(1e6) / k_min
   final inactiveWindow = _inactiveDecay / math.min(k1, math.min(k2, k3));
@@ -55,12 +55,12 @@ double singleInjectionConcentration(
 /// Level in pg/mL, [elapsed] days after applying a patch releasing [rate]
 /// µg/day, removed after [wear] days.
 double patchConcentration(
-    InjectionParams params, double rate, double wear, double elapsed) {
+    IntakeParams params, double rate, double wear, double elapsed) {
   // removing the patch is like a negative dose of what's left in it,
-  // which is e^(−k1 × wear) of the dose left in it.
+  // which is e^(−k1 × wear) of the dose.
   final leftover = math.exp(-params.k1 * wear);
-  final level = singleInjectionConcentration(params, rate, elapsed) -
-      leftover * singleInjectionConcentration(params, rate, elapsed - wear);
+  final level = singleIntakeConcentration(params, rate, elapsed) -
+      leftover * singleIntakeConcentration(params, rate, elapsed - wear);
   return math.max(0.0, level);
 }
 
@@ -105,7 +105,7 @@ double _distinctRatesSum(double k1, double k2, double k3, double elapsed) {
 }
 
 typedef _SimulationIntake = ({
-  InjectionParams params,
+  IntakeParams params,
   double dose,
   DateTime time,
   double? wear, // days, null for injections
@@ -142,7 +142,7 @@ class HormoneSimulation {
   final Map<Hormone, List<_SimulationIntake>> _intakes;
 
   HormoneSimulation(
-      List<MedicationIntake> intakes, Map<Ester, InjectionParams> params)
+      List<MedicationIntake> intakes, Map<Ester, IntakeParams> params)
       : _intakes = {
           Hormone.estradiol: [
             for (final intake in intakes)
@@ -165,7 +165,7 @@ class HormoneSimulation {
         final elapsed = t.difference(intake.time).inFractionalDays;
         final wear = intake.wear;
         return wear == null
-            ? singleInjectionConcentration(intake.params, intake.dose, elapsed)
+            ? singleIntakeConcentration(intake.params, intake.dose, elapsed)
             : patchConcentration(intake.params, intake.dose, wear, elapsed);
       }).fold(0.0, (sum, val) => sum + val);
 }

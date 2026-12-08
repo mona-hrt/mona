@@ -9,22 +9,12 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
-import 'package:mona/data/model/calculator/injection_params.dart';
-import 'package:mona/data/model/dosing_basis.dart';
+import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
-import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 
 import '../../../fixtures.dart';
-
-MedicationIntake aPatch({double day = 0.0, int? scheduleId = 1}) =>
-    aSimulatedInjection(day: day, dose: Decimal.fromInt(100)).copyWith(
-      administrationRoute: AdministrationRoute.patch,
-      ester: null,
-      dosingBasis: DosingBasis.releaseRate,
-      scheduleId: scheduleId,
-    );
 
 void main() {
   group('HormoneSimulation', () {
@@ -33,7 +23,7 @@ void main() {
       final intakes = [aSimulatedInjection(ester: Ester.valerate)];
       final valerate = defaultInjectionParams[Ester.valerate]!;
       final params = {
-        Ester.valerate: InjectionParams(
+        Ester.valerate: IntakeParams(
           f: 2 * valerate.f,
           auc: valerate.auc,
           k1: valerate.k1,
@@ -70,7 +60,7 @@ void main() {
 
     test('a patch is worn until the next one of its schedule', () {
       // Arrange
-      final intakes = [aPatch(day: 0.0), aPatch(day: 3.5)];
+      final intakes = [aSimulatedPatch(day: 0.0), aSimulatedPatch(day: 3.5)];
 
       // Act
       final level = HormoneSimulation(intakes, defaultInjectionParams)
@@ -87,7 +77,10 @@ void main() {
 
     test('patches of another schedule do not remove each other', () {
       // Arrange
-      final intakes = [aPatch(day: 0.0), aPatch(day: 1.0, scheduleId: 2)];
+      final intakes = [
+        aSimulatedPatch(day: 0.0),
+        aSimulatedPatch(day: 1.0, scheduleId: 2)
+      ];
 
       // Act
       final level = HormoneSimulation(intakes, defaultInjectionParams)
@@ -105,9 +98,9 @@ void main() {
     test('weekly changes use the once weekly fit, with one missed change', () {
       // Arrange
       final intakes = [
-        aPatch(day: 0.0),
-        aPatch(day: 7.0),
-        aPatch(day: 21.0),
+        aSimulatedPatch(day: 0.0),
+        aSimulatedPatch(day: 7.0),
+        aSimulatedPatch(day: 21.0),
       ];
 
       // Act
@@ -164,12 +157,13 @@ void main() {
       ),
       (
         intake: 'an estradiol patch dosed by release rate',
-        value: aPatch(),
+        value: aSimulatedPatch(),
         expected: true,
       ),
       (
         intake: 'an estradiol gel',
-        value: aPatch().copyWith(administrationRoute: AdministrationRoute.gel),
+        value: aSimulatedPatch()
+            .copyWith(administrationRoute: AdministrationRoute.gel),
         expected: false,
       ),
       (
@@ -206,9 +200,9 @@ void main() {
     }
   });
 
-  group('singleInjectionConcentration', () {
+  group('singleIntakeConcentration', () {
     final enanthate = defaultInjectionParams[Ester.enanthate]!;
-    final InjectionParams(:k1, :k2, :k3) = enanthate;
+    final IntakeParams(:k1, :k2, :k3) = enanthate;
 
     final cases = [
       (rates: 'k1 equal to k3', k1: k3, k2: k2, k3: k3, level: 44.999748),
@@ -227,7 +221,7 @@ void main() {
     for (final c in cases) {
       test('1 mg with ${c.rates} is ${c.level} pg/mL on day 7', () {
         // Arrange
-        final params = InjectionParams(
+        final params = IntakeParams(
           f: enanthate.f,
           auc: enanthate.auc,
           k1: c.k1,
@@ -236,7 +230,7 @@ void main() {
         );
 
         // Act
-        final level = singleInjectionConcentration(params, 1.0, 7.0);
+        final level = singleIntakeConcentration(params, 1.0, 7.0);
 
         // Assert
         expect(level, closeTo(c.level, 1e-3));
@@ -249,7 +243,7 @@ void main() {
       final inactiveWindow = math.log(1e6) / valerate.k1;
 
       // Act
-      final level = singleInjectionConcentration(valerate, 1.0, inactiveWindow);
+      final level = singleIntakeConcentration(valerate, 1.0, inactiveWindow);
 
       // Assert
       expect(level, 0.0);
@@ -260,7 +254,7 @@ void main() {
       final undecylate = defaultInjectionParams[Ester.undecylate]!;
 
       // Act
-      final level = singleInjectionConcentration(undecylate, 100.0, 400.0);
+      final level = singleIntakeConcentration(undecylate, 100.0, 400.0);
 
       // Assert
       expect(level, closeTo(0.083385, 1e-6));
