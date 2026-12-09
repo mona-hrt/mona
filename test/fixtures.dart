@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -204,6 +205,34 @@ MedicationIntake aSimulatedInjection({
       takenDateTime: simulationDay(day),
       dose: dose ?? Decimal.one,
       ester: ester,
+    );
+
+MedicationIntake aPatch({
+  int? id,
+  int? scheduleId,
+  required DateTime takenDateTime,
+  Decimal? dose,
+}) =>
+    MedicationIntake(
+      id: id ?? _generateId(),
+      takenDose: dose ?? Decimal.fromInt(100),
+      takenDateTime: takenDateTime,
+      takenTimeZone: 'Etc/UTC',
+      scheduleId: scheduleId,
+      molecule: KnownMolecules.estradiol,
+      administrationRoute: AdministrationRoute.patch,
+      dosingBasis: DosingBasis.releaseRate,
+    );
+
+MedicationIntake aSimulatedPatch({
+  double day = 0.0,
+  Decimal? dose,
+  int? scheduleId = 1,
+}) =>
+    aPatch(
+      takenDateTime: simulationDay(day),
+      dose: dose,
+      scheduleId: scheduleId,
     );
 
 BloodTest aBloodTest({
