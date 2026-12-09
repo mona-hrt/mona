@@ -309,7 +309,8 @@ void main() {
     ];
 
     for (final c in cases) {
-      test('${c.fit} worn ${c.daysWorn} days is ${c.level} pg/mL on day ${c.day}',
+      test(
+          '${c.fit} worn ${c.daysWorn} days is ${c.level} pg/mL on day ${c.day}',
           () {
         // Act
         final level = patchConcentration(c.params, 100, c.daysWorn, c.day);
