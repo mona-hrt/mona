@@ -113,8 +113,8 @@ class SlotsBuilder {
     DailySchedule scheduling,
   ) {
     final today = Date.today();
-    final takenToday =
-        _medicationIntakeProvider.getIntakesForScheduleOn(schedule.id, today);
+    final takenToday = _medicationIntakeProvider.getIntakesForSchedulePlannedOn(
+        schedule.id, today);
 
     return [
       for (final time in scheduling.intakeTimes)

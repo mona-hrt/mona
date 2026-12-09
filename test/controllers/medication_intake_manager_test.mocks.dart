@@ -232,7 +232,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as _i9.Date?);
 
   @override
-  List<_i7.MedicationIntake> getTakenIntakesForScheduleOn(
+  List<_i7.MedicationIntake> getIntakesForScheduleTakenOn(
     int? scheduleId,
     _i9.Date? date,
   ) =>
@@ -249,7 +249,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as List<_i7.MedicationIntake>);
 
   @override
-  List<_i7.MedicationIntake> getIntakesForScheduleOn(
+  List<_i7.MedicationIntake> getIntakesForSchedulePlannedOn(
     int? scheduleId,
     _i9.Date? date,
   ) =>

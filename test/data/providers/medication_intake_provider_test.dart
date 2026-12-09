@@ -227,7 +227,7 @@ void main() {
         final targetDate = Date(year: 2025, month: 9, day: 13);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(42, targetDate);
+        final result = provider.getIntakesForScheduleTakenOn(42, targetDate);
 
         // Assert
         expect(result.map((i) => i.id).toList(), [101, 100]);
@@ -243,7 +243,7 @@ void main() {
         final otherDate = Date(year: 2025, month: 9, day: 14);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(42, otherDate);
+        final result = provider.getIntakesForScheduleTakenOn(42, otherDate);
 
         // Assert
         expect(result, isEmpty);
@@ -259,7 +259,7 @@ void main() {
         final targetDate = Date(year: 2025, month: 9, day: 13);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(999, targetDate);
+        final result = provider.getIntakesForScheduleTakenOn(999, targetDate);
 
         // Assert
         expect(result, isEmpty);
@@ -281,7 +281,7 @@ void main() {
         await provider.fetchIntakes();
 
         // Act
-        final result = provider.getIntakesForScheduleOn(42, slotDate);
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
 
         // Assert
         expect(result.map((o) => o.id), [100]);
@@ -301,7 +301,7 @@ void main() {
         final takenDate = Date(year: 2025, month: 9, day: 14);
 
         // Act
-        final result = provider.getIntakesForScheduleOn(42, takenDate);
+        final result = provider.getIntakesForSchedulePlannedOn(42, takenDate);
 
         // Assert
         expect(result, isEmpty);
@@ -317,7 +317,7 @@ void main() {
         await provider.fetchIntakes();
 
         // Act
-        final result = provider.getIntakesForScheduleOn(42, slotDate);
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
 
         // Assert
         expect(result, isEmpty);
@@ -335,7 +335,7 @@ void main() {
         await provider.fetchIntakes();
 
         // Act
-        final result = provider.getIntakesForScheduleOn(42, slotDate);
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
 
         // Assert
         expect(result, isEmpty);

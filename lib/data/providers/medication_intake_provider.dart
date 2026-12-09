@@ -96,14 +96,15 @@ class MedicationIntakeProvider extends ChangeNotifier {
     return getLastIntakeLocalDateFromList(scheduleIntakes);
   }
 
-  List<MedicationIntake> getTakenIntakesForScheduleOn(
+  List<MedicationIntake> getIntakesForScheduleTakenOn(
       int scheduleId, Date date) {
     return getTakenIntakesDescForSchedule(scheduleId)
         .where((intake) => intake.takenLocalDate == date)
         .toList();
   }
 
-  List<MedicationIntake> getIntakesForScheduleOn(int scheduleId, Date date) {
+  List<MedicationIntake> getIntakesForSchedulePlannedOn(
+      int scheduleId, Date date) {
     return getTakenIntakesDescForSchedule(scheduleId)
         .where((intake) => intake.scheduledDate == date)
         .toList();

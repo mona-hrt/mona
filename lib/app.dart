@@ -142,7 +142,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
         ? TimeOfDay.fromDateTime(payload.scheduledTime)
         : null;
     if (_medicationIntakeProvider
-        .getIntakesForScheduleOn(schedule.id, date)
+        .getIntakesForSchedulePlannedOn(schedule.id, date)
         .any((intake) => intake.scheduledTime == time)) {
       return;
     }

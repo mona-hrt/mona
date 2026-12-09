@@ -391,14 +391,14 @@ void main() {
           )
         ]);
 
-        when(intakesProvider.getIntakesForScheduleOn(any, yesterday))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, yesterday))
             .thenReturn([
           aMedicationIntake(
             time: afternoon,
             takenDateTime: yesterday.toDateTimeAt(afternoon).toUtc(),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
             .thenReturn(<MedicationIntake>[]);
 
         // Act
@@ -421,7 +421,7 @@ void main() {
             startDate: Date.today().subtract(const Duration(days: 14)),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, yesterday))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, yesterday))
             .thenReturn([
           aMedicationIntake(
             time: afternoon,
@@ -429,7 +429,7 @@ void main() {
             takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
             .thenReturn(<MedicationIntake>[]);
 
         // Act
@@ -448,7 +448,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: afternoon)]);
 
         // Act
@@ -486,7 +486,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: null)]);
 
         // Act
@@ -505,7 +505,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
           )
         ]);
-        when(intakesProvider.getIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForSchedulePlannedOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: morning)]);
 
         // Act
@@ -634,7 +634,7 @@ void main() {
               scheduling: aWeeklyStrategy(
                   daysOfWeek: const [1], notificationTimes: const [afternoon]))
         ]);
-        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForScheduleTakenOn(any, Date.today()))
             .thenReturn([aMedicationIntake(time: morning)]);
 
         // Act
@@ -654,7 +654,7 @@ void main() {
               scheduling: aWeeklyStrategy(
                   daysOfWeek: const [1], notificationTimes: const [afternoon]))
         ]);
-        when(intakesProvider.getTakenIntakesForScheduleOn(any, Date.today()))
+        when(intakesProvider.getIntakesForScheduleTakenOn(any, Date.today()))
             .thenReturn([
           aMedicationIntake(
             time: morning,

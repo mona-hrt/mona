@@ -132,7 +132,7 @@ class NotificationPlanner {
     final today = Date.today();
     final now = clock.now();
     final takenDateTimesToday = _medicationIntakeProvider
-        .getIntakesForScheduleOn(schedule.id, today)
+        .getIntakesForSchedulePlannedOn(schedule.id, today)
         .where((intake) => intake.scheduledTime != null)
         .map((intake) => Date.today().toDateTimeAt(intake.scheduledTime!))
         .toSet();
@@ -159,7 +159,7 @@ class NotificationPlanner {
     final today = Date.today();
     final now = clock.now();
     final takenToday = _medicationIntakeProvider
-        .getTakenIntakesForScheduleOn(schedule.id, today)
+        .getIntakesForScheduleTakenOn(schedule.id, today)
         .isNotEmpty;
     final dates = scheduling.getNextDates(schedule.startDate, days);
 

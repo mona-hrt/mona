@@ -175,7 +175,7 @@ void main() {
             scheduling: aDailyStrategy(
                 intakeTimes: const [morning, afternoon, evening]))
       ]);
-      when(intakes.getIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
           .thenReturn(<MedicationIntake>[]);
 
       // Act
@@ -193,7 +193,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
             startDate: Date.today().subtract(const Duration(days: 14)))
       ]);
-      when(intakes.getIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
           .thenReturn([morningIntake]);
 
       // Act
@@ -218,9 +218,9 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning]),
             startDate: Date.today().subtract(const Duration(days: 14)))
       ]);
-      when(intakes.getIntakesForScheduleOn(any, yesterday))
+      when(intakes.getIntakesForSchedulePlannedOn(any, yesterday))
           .thenReturn([backdated]);
-      when(intakes.getIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
           .thenReturn(<MedicationIntake>[]);
 
       // Act
@@ -239,7 +239,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning]),
             startDate: Date.today().subtract(const Duration(days: 14)))
       ]);
-      when(intakes.getIntakesForScheduleOn(any, any))
+      when(intakes.getIntakesForSchedulePlannedOn(any, any))
           .thenReturn([aMedicationIntake(time: null)]);
 
       // Act
@@ -256,7 +256,7 @@ void main() {
             scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
             startDate: Date.today().add(const Duration(days: 5)))
       ]);
-      when(intakes.getIntakesForScheduleOn(any, Date.today()))
+      when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
           .thenReturn(<MedicationIntake>[]);
 
       // Act
