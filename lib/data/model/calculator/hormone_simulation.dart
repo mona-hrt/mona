@@ -53,14 +53,14 @@ double singleIntakeConcentration(
 }
 
 /// Level in pg/mL, [elapsed] days after applying a patch releasing [rate]
-/// µg/day, removed after [wear] days.
+/// µg/day, removed after [daysWorn] days.
 double patchConcentration(
-    IntakeParams params, double rate, double wear, double elapsed) {
+    IntakeParams params, double rate, double daysWorn, double elapsed) {
   // removing the patch is like a negative dose of what's left in it,
-  // which is e^(−k1 × wear) of the dose.
-  final leftover = math.exp(-params.k1 * wear);
+  // which is e^(−k1 × daysWorn) of the dose.
+  final leftover = math.exp(-params.k1 * daysWorn);
   final level = singleIntakeConcentration(params, rate, elapsed) -
-      leftover * singleIntakeConcentration(params, rate, elapsed - wear);
+      leftover * singleIntakeConcentration(params, rate, elapsed - daysWorn);
   return math.max(0.0, level);
 }
 
@@ -108,7 +108,7 @@ typedef _SimulationIntake = ({
   IntakeParams params,
   double dose,
   DateTime time,
-  double? wear, // days, null for injections
+  double? daysWorn,
 });
 
 /// We don't track when a patch comes off, so we assume it's until the next logged one from that schedule.
@@ -132,7 +132,7 @@ Iterable<_SimulationIntake> _patches(List<MedicationIntake> patches) sync* {
         params: params,
         dose: patch.takenDose.toDouble(),
         time: patch.takenDateTime!,
-        wear: math.min(i < gaps.length ? gaps[i] : lastWear, 7.0),
+        daysWorn: math.min(i < gaps.length ? gaps[i] : lastWear, 7.0),
       );
     }
   }
@@ -151,7 +151,7 @@ class HormoneSimulation {
                   params: params[intake.ester!]!,
                   dose: intake.takenDose.toDouble(),
                   time: intake.takenDateTime!,
-                  wear: null,
+                  daysWorn: null,
                 ),
             ..._patches([
               for (final intake in intakes)
@@ -163,9 +163,9 @@ class HormoneSimulation {
   double levelAt(Hormone hormone, DateTime t) =>
       (_intakes[hormone] ?? const []).map((intake) {
         final elapsed = t.difference(intake.time).inFractionalDays;
-        final wear = intake.wear;
-        return wear == null
+        final daysWorn = intake.daysWorn;
+        return daysWorn == null
             ? singleIntakeConcentration(intake.params, intake.dose, elapsed)
-            : patchConcentration(intake.params, intake.dose, wear, elapsed);
+            : patchConcentration(intake.params, intake.dose, daysWorn, elapsed);
       }).fold(0.0, (sum, val) => sum + val);
 }

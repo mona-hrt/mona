@@ -267,52 +267,52 @@ void main() {
       (
         fit: 'twice weekly',
         params: patchTwiceWeeklyParams,
-        wear: 3.5,
+        daysWorn: 3.5,
         day: 1.0,
         level: 88.390309
       ),
       (
         fit: 'twice weekly',
         params: patchTwiceWeeklyParams,
-        wear: 3.5,
+        daysWorn: 3.5,
         day: 3.5,
         level: 46.277661
       ),
       (
         fit: 'twice weekly',
         params: patchTwiceWeeklyParams,
-        wear: 3.5,
+        daysWorn: 3.5,
         day: 4.0,
         level: 13.366150
       ),
       (
         fit: 'twice weekly',
         params: patchTwiceWeeklyParams,
-        wear: 7.0,
+        daysWorn: 7.0,
         day: 8.0,
         level: 0.759080
       ),
       (
         fit: 'once weekly',
         params: patchOnceWeeklyParams,
-        wear: 7.0,
+        daysWorn: 7.0,
         day: 5.0,
         level: 74.302710
       ),
       (
         fit: 'once weekly',
         params: patchOnceWeeklyParams,
-        wear: 7.0,
+        daysWorn: 7.0,
         day: 8.0,
         level: 0.927839
       ),
     ];
 
     for (final c in cases) {
-      test('${c.fit} worn ${c.wear} days is ${c.level} pg/mL on day ${c.day}',
+      test('${c.fit} worn ${c.daysWorn} days is ${c.level} pg/mL on day ${c.day}',
           () {
         // Act
-        final level = patchConcentration(c.params, 100, c.wear, c.day);
+        final level = patchConcentration(c.params, 100, c.daysWorn, c.day);
 
         // Assert
         expect(level, closeTo(c.level, 1e-5));
