@@ -203,7 +203,7 @@ void main() {
       });
     });
 
-    group('getTakenIntakesForScheduleOn', () {
+    group('getIntakesForScheduleTakenOn', () {
       test('returns only taken intakes for the given schedule on given date',
           () async {
         // Arrange
