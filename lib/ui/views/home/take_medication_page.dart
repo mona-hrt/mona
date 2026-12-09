@@ -94,7 +94,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .takeMedication(
       takenDose: _takenDose,
-      scheduledDate: widget.slotDate ?? Date.today(),
+      scheduledDate: widget.slotDate,
       scheduledTime: widget.scheduledTime,
       takenDateTime: _takenDate.toUtc(),
       medicationItem: _selectedSupplyItem is MedicationSupplyItem
