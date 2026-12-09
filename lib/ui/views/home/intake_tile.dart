@@ -60,7 +60,7 @@ class IntakeTile extends StatelessWidget {
                   : TakeMedicationPage(
                       schedule,
                       scheduledTime: slot.time,
-                      slotDate: slot.date,
+                      scheduledDate: slot.date,
                     ),
             ),
           );

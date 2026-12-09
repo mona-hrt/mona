@@ -45,12 +45,10 @@ import 'package:provider/provider.dart';
 
 class TakeMedicationPage extends StatefulWidget {
   final MedicationSchedule schedule;
-
   final TimeOfDay? scheduledTime;
+  final Date? scheduledDate;
 
-  final Date? slotDate;
-
-  TakeMedicationPage(this.schedule, {this.scheduledTime, this.slotDate});
+  TakeMedicationPage(this.schedule, {this.scheduledTime, this.scheduledDate});
 
   @override
   State<TakeMedicationPage> createState() => _TakeMedicationPageState();
@@ -94,7 +92,7 @@ class _TakeMedicationPageState extends State<TakeMedicationPage> {
             medicationIntakeProvider, supplyItemProvider, preferencesService)
         .takeMedication(
       takenDose: _takenDose,
-      scheduledDate: widget.slotDate,
+      scheduledDate: widget.scheduledDate,
       scheduledTime: widget.scheduledTime,
       takenDateTime: _takenDate.toUtc(),
       medicationItem: _selectedSupplyItem is MedicationSupplyItem
