@@ -4,6 +4,9 @@
 
 import 'package:clock/clock.dart';
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:decimal/decimal.dart';
+import 'package:mona/data/model/mapping_hooks.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/util/validators.dart';
 
@@ -36,13 +39,19 @@ sealed class ConsumableSupplyItem extends SupplyItem
   final int id;
   @override
   final String name;
-  final int amount;
+  @override
+  @MappableField(hook: JsonStringHook())
+  final List<SupplyBox> boxes;
 
   ConsumableSupplyItem({
     int? id,
     required this.name,
-    required this.amount,
+    required this.boxes,
   }) : id = id ?? clock.now().millisecondsSinceEpoch;
+
+  Decimal get totalAmount => boxes.total;
+  Decimal get usedAmount => boxes.used;
+  Decimal get remainingAmount => boxes.remaining;
 
   // coverage:ignore-start
   static String? validateAmount(String? value) =>
@@ -57,7 +66,7 @@ class Syringe extends ConsumableSupplyItem with SyringeMappable {
   Syringe({
     super.id,
     required super.name,
-    required super.amount,
+    required super.boxes,
     this.syringeType,
   });
 }
@@ -69,7 +78,7 @@ class Needle extends ConsumableSupplyItem with NeedleMappable {
   Needle({
     super.id,
     required super.name,
-    required super.amount,
+    required super.boxes,
     this.needleType,
   });
 }
@@ -82,7 +91,7 @@ class OtherSupplyItem extends ConsumableSupplyItem
   OtherSupplyItem({
     super.id,
     required super.name,
-    required super.amount,
+    required super.boxes,
     required this.otherSupplyType,
   });
 }

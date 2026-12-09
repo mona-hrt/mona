@@ -12,6 +12,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/supply_item_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -167,7 +168,7 @@ class _NewMedicationItemSpecificsPageState
 
     final item = MedicationSupplyItem(
       name: widget.name,
-      totalDose: totalDose,
+      boxes: [SupplyBox(total: totalDose)],
       dosePerUnit: dosePerUnit,
       molecule: _molecule!,
       administrationRoute: _administrationRoute!,

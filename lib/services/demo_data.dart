@@ -27,6 +27,7 @@ import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/units.dart';
 
@@ -83,22 +84,22 @@ class DemoData {
     _syringes = _consumable(Syringe(
         id: _id(),
         name: 'Syringes 1 mL',
-        amount: 24,
+        boxes: [SupplyBox(total: Decimal.fromInt(24))],
         syringeType: SyringeType.standard));
     _fillNeedles = _consumable(Needle(
         id: _id(),
         name: 'Fill needles 18G',
-        amount: 31,
+        boxes: [SupplyBox(total: Decimal.fromInt(31))],
         needleType: NeedleType.standard));
     _imNeedles = _consumable(Needle(
         id: _id(),
         name: 'Needles 23G',
-        amount: 6,
+        boxes: [SupplyBox(total: Decimal.fromInt(6))],
         needleType: NeedleType.lowDeadSpace));
     _scNeedles = _consumable(Needle(
         id: _id(),
         name: 'Needles 27G',
-        amount: 3,
+        boxes: [SupplyBox(total: Decimal.fromInt(3))],
         needleType: NeedleType.lowDeadSpace));
     _wipes = _consumable(_other('Alcohol wipes', OtherSupplyType.wipe, 87));
     _bandages = _consumable(_other('Bandages', OtherSupplyType.bandage, 12));
@@ -541,8 +542,10 @@ class DemoData {
               microlitersToMilliliters);
     }
 
-    supplyItems.add(supply.copyWith(
-        usedDose: used > supply.totalDose ? supply.totalDose : used));
+    supplyItems.add(supply.copyWith(boxes: [
+      supply.boxes.single
+          .copyWith(used: used > supply.totalDose ? supply.totalDose : used)
+    ]));
     intakes.addAll(taken);
   }
 
@@ -614,7 +617,7 @@ class DemoData {
     return MedicationSupplyItem(
       id: _id(),
       name: name,
-      totalDose: perUnit * Decimal.fromInt(units),
+      boxes: [SupplyBox(total: perUnit * Decimal.fromInt(units))],
       dosePerUnit: perUnit,
       molecule: schedule.molecule,
       administrationRoute: schedule.administrationRoute,
@@ -631,7 +634,10 @@ class DemoData {
 
   OtherSupplyItem _other(String name, OtherSupplyType type, int amount) =>
       OtherSupplyItem(
-          id: _id(), name: name, amount: amount, otherSupplyType: type);
+          id: _id(),
+          name: name,
+          boxes: [SupplyBox(total: Decimal.fromInt(amount))],
+          otherSupplyType: type);
 
   DateTime _at(Date day, TimeOfDay time, {required int jitter}) => day
       .toDateTimeAt(time)

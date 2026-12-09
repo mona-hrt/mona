@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/ui/extensions/consumable_type_icon.dart';
@@ -51,14 +52,16 @@ class _NewConsumableItemSpecificsPageState
 
   ConsumableSupplyItem _buildItem(ConsumableType type) {
     final name = widget.name;
-    final amount = _amountController.text.toInt;
+    final amount = _amountController.text.toDecimal;
+    final boxes = [SupplyBox(total: amount)];
+
     OtherSupplyItem other(OtherSupplyType otherSupplyType) => OtherSupplyItem(
-        name: name, amount: amount, otherSupplyType: otherSupplyType);
+        name: name, boxes: boxes, otherSupplyType: otherSupplyType);
     return switch (type) {
       ConsumableType.syringe =>
-        Syringe(name: name, amount: amount, syringeType: _syringeType),
+        Syringe(name: name, boxes: boxes, syringeType: _syringeType),
       ConsumableType.needle =>
-        Needle(name: name, amount: amount, needleType: _needleType),
+        Needle(name: name, boxes: boxes, needleType: _needleType),
       ConsumableType.wipe => other(OtherSupplyType.wipe),
       ConsumableType.gloves => other(OtherSupplyType.gloves),
       ConsumableType.bandage => other(OtherSupplyType.bandage),

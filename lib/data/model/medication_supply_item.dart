@@ -13,6 +13,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/mapping_hooks.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/util/string_parsing.dart';
@@ -33,8 +34,9 @@ class MedicationSupplyItem extends SupplyItem
   final int id;
   @override
   final String name;
-  final Decimal totalDose;
-  final Decimal usedDose;
+  @override
+  @MappableField(hook: JsonStringHook())
+  final List<SupplyBox> boxes;
   final Decimal dosePerUnit;
   @MappableField(hook: JsonStringHook())
   final Molecule molecule;
@@ -46,19 +48,18 @@ class MedicationSupplyItem extends SupplyItem
   MedicationSupplyItem({
     int? id,
     required this.name,
-    required this.totalDose,
+    required this.boxes,
     required this.dosePerUnit,
-    Decimal? usedDose,
     required this.molecule,
     required this.administrationRoute,
     this.ester,
     this.deliveryForm,
     required this.dosingBasis,
-  })  : usedDose = usedDose ?? Decimal.zero,
-        id = id ?? clock.now().millisecondsSinceEpoch;
+  }) : id = id ?? clock.now().millisecondsSinceEpoch;
 
-  bool get isUsed => usedDose > Decimal.zero;
-  Decimal get remainingDose => totalDose - usedDose;
+  Decimal get totalDose => boxes.total;
+  Decimal get usedDose => boxes.used;
+  Decimal get remainingDose => boxes.remaining;
 
   bool isValid() {
     return totalDose > Decimal.zero &&
@@ -66,10 +67,6 @@ class MedicationSupplyItem extends SupplyItem
         usedDose <= totalDose &&
         name != '' &&
         dosePerUnit > Decimal.zero;
-  }
-
-  bool canUseDose(Decimal doseToUse) {
-    return usedDose + doseToUse <= totalDose;
   }
 
   double getRatio() {

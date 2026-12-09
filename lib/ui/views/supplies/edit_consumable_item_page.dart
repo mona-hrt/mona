@@ -49,13 +49,22 @@ class _EditItemPageState extends State<EditItemPage> {
     if (!mounted) return;
 
     final name = _nameController.text;
-    final amount = _amountController.text.toInt;
+    final amount = _amountController.text.toDecimal;
+
+    // TODO split into total and used fields
+    final updatedBoxes = [
+      widget.item.boxes.single.copyWith(
+        total: amount,
+      )
+    ];
+
     final updatedItem = switch (widget.item) {
-      final Syringe item =>
-        item.copyWith(name: name, amount: amount, syringeType: _syringeType),
+      final Syringe item => item.copyWith(
+          name: name, boxes: updatedBoxes, syringeType: _syringeType),
       final Needle item =>
-        item.copyWith(name: name, amount: amount, needleType: _needleType),
-      final OtherSupplyItem item => item.copyWith(name: name, amount: amount),
+        item.copyWith(name: name, boxes: updatedBoxes, needleType: _needleType),
+      final OtherSupplyItem item =>
+        item.copyWith(name: name, boxes: updatedBoxes),
     };
     _supplyItemProvider.updateItem(updatedItem);
 
@@ -79,7 +88,7 @@ class _EditItemPageState extends State<EditItemPage> {
   void initState() {
     super.initState();
     _amountController =
-        TextEditingController(text: widget.item.amount.toString());
+        TextEditingController(text: widget.item.totalAmount.toString());
     _nameController = TextEditingController(text: widget.item.name);
     _supplyItemProvider =
         Provider.of<SupplyItemProvider>(context, listen: false);

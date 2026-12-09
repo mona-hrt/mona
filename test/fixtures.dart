@@ -22,6 +22,7 @@ import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
 import 'package:mona/data/model/planned_notification.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/model/supply_box.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/util/fractional_days.dart';
@@ -274,8 +275,12 @@ MedicationSupplyItem aMedicationSupplyItem({
   return MedicationSupplyItem(
     id: resolvedId,
     name: name ?? 'MedSupply-$resolvedId',
-    totalDose: totalDose ?? Decimal.parse('10'),
-    usedDose: usedDose ?? Decimal.parse('1'),
+    boxes: [
+      SupplyBox(
+        total: totalDose ?? Decimal.parse('10'),
+        used: usedDose ?? Decimal.parse('1'),
+      ),
+    ],
     dosePerUnit: dosePerUnit ?? Decimal.parse('1'),
     molecule: molecule,
     administrationRoute: administrationRoute,
@@ -288,16 +293,23 @@ ConsumableSupplyItem aConsumableSupplyItem({
   int? id,
   String? name,
   int amount = 5,
+  int used = 10,
 }) {
   final resolvedId = id ?? _generateId();
   final resolvedName = name ?? 'Consumable-$resolvedId';
+  final boxes = [
+    SupplyBox(
+      total: Decimal.fromInt(amount + used),
+      used: Decimal.fromInt(used),
+    ),
+  ];
   return switch (Random().nextInt(3)) {
-    0 => Syringe(id: resolvedId, name: resolvedName, amount: amount),
-    1 => Needle(id: resolvedId, name: resolvedName, amount: amount),
+    0 => Syringe(id: resolvedId, name: resolvedName, boxes: boxes),
+    1 => Needle(id: resolvedId, name: resolvedName, boxes: boxes),
     2 => OtherSupplyItem(
         id: resolvedId,
         name: resolvedName,
-        amount: amount,
+        boxes: boxes,
         otherSupplyType: OtherSupplyType
             .values[Random().nextInt(OtherSupplyType.values.length)],
       ),
