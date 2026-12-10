@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="hrt_widget_title">ระยะเวลาที่เทคฮอร์โมนมาแล้ว</string>
     <string name="hrt_widget_description">แสดงว่าคุณเทคฮอร์โมนมานานขนาดใหนและเทคกี่ครั้ง</string>
+    <string name="hrt_home_widget_placeholder">เปิด Mona เพื่อเพื่มการเทคครั้งแรก</string>
+    <string name="hrt_widget_preview_sample">เทคฮอร์โมนมาแล้ว 8 เดือน</string>
+    <string name="hrt_widget_preview_intake_sample">บันทึกไปแล้ว 16 ครั้ง</string>
 </resources>
