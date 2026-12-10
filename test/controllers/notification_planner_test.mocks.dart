@@ -209,7 +209,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
   ) =>
       (super.noSuchMethod(
         Invocation.method(
-          #getTakenIntakesForScheduleOn,
+          #getIntakesForScheduleTakenOn,
           [
             scheduleId,
             date,
@@ -226,7 +226,7 @@ class MockMedicationIntakeProvider extends _i1.Mock
   ) =>
       (super.noSuchMethod(
         Invocation.method(
-          #getIntakesForScheduleOn,
+          #getIntakesForSchedulePlannedOn,
           [
             scheduleId,
             date,
