@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -96,10 +97,17 @@ class MedicationIntakeProvider extends ChangeNotifier {
     return getLastIntakeLocalDateFromList(scheduleIntakes);
   }
 
-  List<MedicationIntake> getTakenIntakesForScheduleOn(
+  List<MedicationIntake> getIntakesForScheduleTakenOn(
       int scheduleId, Date date) {
     return getTakenIntakesDescForSchedule(scheduleId)
         .where((intake) => intake.takenLocalDate == date)
+        .toList();
+  }
+
+  List<MedicationIntake> getIntakesForSchedulePlannedOn(
+      int scheduleId, Date date) {
+    return getTakenIntakesDescForSchedule(scheduleId)
+        .where((intake) => intake.scheduledDate == date)
         .toList();
   }
 

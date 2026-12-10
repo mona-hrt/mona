@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Thomas "Seremptos"
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -26,6 +27,7 @@ const String createSupplyItemsTable = '''
 const String createMedicationIntakesTable = '''
     CREATE TABLE medication_intakes(
       id INTEGER PRIMARY KEY AUTOINCREMENT,
+      scheduledDate TEXT,
       scheduledTime TEXT,
       takenDateTime TEXT,
       takenTimeZone TEXT,
