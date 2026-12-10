@@ -311,6 +311,10 @@ class TranslationsEnGb extends Translations
   String get HrtCounterDescription =>
       'Show how long you\'ve been on HRT and your total intakes';
   @override
+  String get hrtStartDate => 'HRT start date';
+  @override
+  String get hrtStartDateDefault => 'Date of your first intake';
+  @override
   String get hrtWidgetPlaceholder => 'Open Mona to log your first intake';
   @override
   String get hrtWidgetPreviewSample => 'On HRT for 8 months';
@@ -1012,6 +1016,8 @@ extension on TranslationsEnGb {
       'HrtCounter' => 'Time on HRT',
       'HrtCounterDescription' =>
         'Show how long you\'ve been on HRT and your total intakes',
+      'hrtStartDate' => 'HRT start date',
+      'hrtStartDateDefault' => 'Date of your first intake',
       'hrtWidgetPlaceholder' => 'Open Mona to log your first intake',
       'hrtWidgetPreviewSample' => 'On HRT for 8 months',
       'hrtWidgetPreviewIntakeSample' => '16 intakes logged',

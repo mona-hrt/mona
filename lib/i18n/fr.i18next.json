@@ -148,6 +148,8 @@
   "LevelsCalibrationDescription": "Calibre le simulateur en se basant sur les prises de sang",
   "HrtCounter": "Temps sous THS",
   "HrtCounterDescription": "Affiche depuis combien de temps vous êtes sous THS et votre nombre total de prises",
+  "hrtStartDate": "Date de début du THS",
+  "hrtStartDateDefault": "Date de votre première prise",
   "hrtWidgetPlaceholder": "Ouvrir Mona pour enregistrer votre première prise",
   "hrtWidgetPreviewSample": "Sous THS depuis 8 mois",
   "hrtWidgetPreviewIntakeSample": "16 prises enregistrées",
