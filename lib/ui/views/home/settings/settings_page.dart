@@ -7,13 +7,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
-import 'package:mona/data/model/date.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/distribution.dart';
-import 'package:mona/i18n/build_context_extensions.dart';
 import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/backup_service.dart';
@@ -26,6 +23,7 @@ import 'package:mona/ui/views/home/settings/language_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
+import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -344,38 +342,15 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
-              SwitchTile(
+              TappableListTile(
                 title: t.HrtCounter,
                 subtitle: t.HrtCounterDescription,
-                value: preferencesService.hrtCounterEnabled,
-                onChanged: (value) =>
-                    preferencesService.setHrtCounterEnabled(value),
-              ),
-              TappableListTile(
-                title: t.hrtStartDate,
-                subtitle: preferencesService.hrtStartDate
-                        ?.format(DateFormat.yMMMd(context.intlLanguageTag)) ??
-                    t.hrtStartDateDefault,
-                trailing: preferencesService.hrtStartDate == null
-                    ? const Icon(Symbols.calendar_today_rounded)
-                    : IconButton(
-                        icon: const Icon(Symbols.close_rounded),
-                        tooltip: t.clear,
-                        onPressed: () =>
-                            preferencesService.setHrtStartDate(null),
-                      ),
-                onTap: () async {
-                  final picked = await showDatePicker(
-                    context: context,
-                    initialDate:
-                        (preferencesService.hrtStartDate ?? Date.today())
-                            .toDateTime(),
-                    firstDate: DateTime(1900),
-                    lastDate: DateTime.now(),
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (context) => const TimeOnHrtPage()),
                   );
-                  if (picked == null) return;
-                  await preferencesService.setHrtStartDate(Date(
-                      year: picked.year, month: picked.month, day: picked.day));
                 },
               ),
             ],
