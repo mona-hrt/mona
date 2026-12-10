@@ -61,6 +61,7 @@ class LanguagePage extends StatefulWidget {
     'tr': (english: 'Turkish', native: 'Türkçe'),
     'uk': (english: 'Ukrainian', native: 'Українська'),
     'ur': (english: 'Urdu', native: 'اردو'),
+    'vi': (english: 'Vietnamese', native: 'Tiếng Việt'),
     'zh-Hans': (english: 'Simplified Chinese', native: '简体中文'),
   };
 

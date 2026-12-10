@@ -3,8 +3,8 @@
 /// Source: lib/i18n/generated
 /// To regenerate, run: `dart run slang`
 ///
-/// Locales: 37
-/// Strings: 9049 (244 per locale)
+/// Locales: 38
+/// Strings: 9051 (238 per locale)
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -48,6 +48,7 @@ import 'translations_tok.g.dart' as l_tok;
 import 'translations_tr.g.dart' as l_tr;
 import 'translations_uk.g.dart' as l_uk;
 import 'translations_ur.g.dart' as l_ur;
+import 'translations_vi.g.dart' as l_vi;
 import 'translations_en_GB.g.dart' as l_en_GB;
 import 'translations_pt_BR.g.dart' as l_pt_BR;
 import 'translations_zh_Hans.g.dart' as l_zh_Hans;
@@ -94,6 +95,7 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
   tr(languageCode: 'tr'),
   uk(languageCode: 'uk'),
   ur(languageCode: 'ur'),
+  vi(languageCode: 'vi'),
   enGb(languageCode: 'en', countryCode: 'GB'),
   ptBr(languageCode: 'pt', countryCode: 'BR'),
   zhHans(languageCode: 'zh', scriptCode: 'Hans');
@@ -331,6 +333,12 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
         );
       case AppLocale.ur:
         return l_ur.TranslationsUr(
+          overrides: overrides,
+          cardinalResolver: cardinalResolver,
+          ordinalResolver: ordinalResolver,
+        );
+      case AppLocale.vi:
+        return l_vi.TranslationsVi(
           overrides: overrides,
           cardinalResolver: cardinalResolver,
           ordinalResolver: ordinalResolver,
