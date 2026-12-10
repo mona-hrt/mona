@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 // SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
@@ -130,6 +131,7 @@ MedicationIntake aMedicationIntake({
   int? scheduleId,
   Decimal? dose,
   DateTime? takenDateTime,
+  Date? scheduledDate,
   bool taken = true,
   int? medicationSupplyItemId,
   List<int> consumableSupplyItemIds = const [],
@@ -156,6 +158,7 @@ MedicationIntake aMedicationIntake({
     molecule: KnownMolecules.estradiol,
     administrationRoute: administrationRoute,
     scheduledTime: time,
+    scheduledDate: scheduledDate ?? (time != null ? takenAt?.toDate : null),
     medicationSupplyItemId: medicationSupplyItemId,
     consumableSupplyItemIds: consumableSupplyItemIds,
     wastedAmount: wastedAmount,
