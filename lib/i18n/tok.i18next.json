@@ -106,5 +106,9 @@
   "mustBePositiveNumber": "nanpa o lon o suli tawa 0",
   "mustBeBetween1And28": "1 en 28 la nanpa o lon insa",
   "placementLeftButtock": "monsi la poka nanpa wan",
-  "customSiteLabel": "ma sijelo nimi"
+  "customSiteLabel": "ma sijelo nimi",
+  "daysAgoCount_one": "{{count}} day ago",
+  "daysAgoCount_other": "tan suno {{count}}",
+  "inDaysCount_one": "in {{count}} day",
+  "inDaysCount_other": "lon suno kama {{count}}"
 }
