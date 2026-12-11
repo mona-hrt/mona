@@ -160,7 +160,7 @@ class IntakeTileViewModel {
 
     if (_isDailySlot) {
       final time = slotTime!.format(context);
-      return status == ScheduleStatus.overdue ? "${t.yesterday} - $time" : time;
+      return status == ScheduleStatus.overdue ? "$time - ${t.yesterday}" : time;
     }
 
     switch (status) {
