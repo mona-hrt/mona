@@ -3,8 +3,8 @@
 /// Source: lib/i18n/generated
 /// To regenerate, run: `dart run slang`
 ///
-/// Locales: 38
-/// Strings: 9057 (238 per locale)
+/// Locales: 39
+/// Strings: 9362 (240 per locale)
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -23,6 +23,7 @@ import 'translations_et.g.dart' as l_et;
 import 'translations_eu.g.dart' as l_eu;
 import 'translations_fa.g.dart' as l_fa;
 import 'translations_fr.g.dart' as l_fr;
+import 'translations_ga.g.dart' as l_ga;
 import 'translations_gl.g.dart' as l_gl;
 import 'translations_he.g.dart' as l_he;
 import 'translations_hi.g.dart' as l_hi;
@@ -70,6 +71,7 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
   eu(languageCode: 'eu'),
   fa(languageCode: 'fa'),
   fr(languageCode: 'fr'),
+  ga(languageCode: 'ga'),
   gl(languageCode: 'gl'),
   he(languageCode: 'he'),
   hi(languageCode: 'hi'),
@@ -183,6 +185,12 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
         );
       case AppLocale.fr:
         return l_fr.TranslationsFr(
+          overrides: overrides,
+          cardinalResolver: cardinalResolver,
+          ordinalResolver: ordinalResolver,
+        );
+      case AppLocale.ga:
+        return l_ga.TranslationsGa(
           overrides: overrides,
           cardinalResolver: cardinalResolver,
           ordinalResolver: ordinalResolver,

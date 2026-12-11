@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hrt_widget_title">Am ar TAH</string>
+    <string name="hrt_widget_description">Léirigh cá fhad a raibh tú ar TAH agus d\'iontógálacha iomlána</string>
+    <string name="hrt_home_widget_placeholder">Oscail Mona chun do chéad iontógáil a logáil</string>
+    <string name="hrt_widget_preview_sample">Ar TAH le 8 mí</string>
+    <string name="hrt_widget_preview_intake_sample">Logáiltear 16 iontógáil</string>
+</resources>
