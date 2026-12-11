@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -59,6 +60,7 @@ class IntakeTile extends StatelessWidget {
                   : TakeMedicationPage(
                       schedule,
                       scheduledTime: slot.time,
+                      scheduledDate: slot.date,
                     ),
             ),
           );
@@ -157,7 +159,8 @@ class IntakeTileViewModel {
     }
 
     if (_isDailySlot) {
-      return slotTime?.format(context);
+      final time = slotTime!.format(context);
+      return status == ScheduleStatus.overdue ? "$time - ${t.yesterday}" : time;
     }
 
     switch (status) {
@@ -238,15 +241,15 @@ class IntakeTileViewModel {
         ? schedule.administrationRoute.icon
         : Symbols.schedule_rounded;
 
-    final backgroundColor =
-        _isDailySlot && slotTime!.isAfter(TimeOfDay.fromDateTime(now))
-            ? theme.colorScheme.secondaryContainer
-            : theme.colorScheme.primaryContainer;
+    final isFuture = _isDailySlot && date.toDateTimeAt(slotTime!).isAfter(now);
 
-    final iconColor =
-        _isDailySlot && slotTime!.isAfter(TimeOfDay.fromDateTime(now))
-            ? theme.colorScheme.onSecondaryContainer
-            : theme.colorScheme.onPrimaryContainer;
+    final backgroundColor = isFuture
+        ? theme.colorScheme.secondaryContainer
+        : theme.colorScheme.primaryContainer;
+
+    final iconColor = isFuture
+        ? theme.colorScheme.onSecondaryContainer
+        : theme.colorScheme.onPrimaryContainer;
 
     return CircleAvatar(
       backgroundColor: backgroundColor,

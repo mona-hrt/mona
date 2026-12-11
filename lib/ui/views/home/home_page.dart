@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
+import 'package:mona/data/providers/intake_time_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/data/providers/today_provider.dart';
@@ -26,6 +27,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.watch<TodayProvider>(); // needed for the titles and intake cards
+    context.watch<IntakeTimeProvider>(); // needed for the daily intake cards
     final scheduleProvider = context.watch<MedicationScheduleProvider>();
     final intakeProvider = context.watch<MedicationIntakeProvider>();
 

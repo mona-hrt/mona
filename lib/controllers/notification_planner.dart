@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -132,7 +133,7 @@ class NotificationPlanner {
     final today = Date.today();
     final now = clock.now();
     final takenDateTimesToday = _medicationIntakeProvider
-        .getTakenIntakesForScheduleOn(schedule.id, today)
+        .getIntakesForSchedulePlannedOn(schedule.id, today)
         .where((intake) => intake.scheduledTime != null)
         .map((intake) => Date.today().toDateTimeAt(intake.scheduledTime!))
         .toSet();
@@ -159,7 +160,7 @@ class NotificationPlanner {
     final today = Date.today();
     final now = clock.now();
     final takenToday = _medicationIntakeProvider
-        .getTakenIntakesForScheduleOn(schedule.id, today)
+        .getIntakesForScheduleTakenOn(schedule.id, today)
         .isNotEmpty;
     final dates = scheduling.getNextDates(schedule.startDate, days);
 

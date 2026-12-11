@@ -92,7 +92,7 @@ class TranslationsTr extends Translations
   @override
   String get scheduleFrequencyDailyDescription => 'Her gün, belirli zamanlarda';
   @override
-  String get scheduleFrequencyInterval => 'Aralık';
+  String get scheduleFrequencyInterval => 'Arada';
   @override
   String get scheduleFrequencyIntervalDescription => 'Her birkaç günde';
   @override
@@ -347,7 +347,7 @@ class TranslationsTr extends Translations
   @override
   String takeMedication({required Object scheduleName}) => '${scheduleName} al';
   @override
-  String get takeIntake => 'Alımı yap';
+  String get takeIntake => 'İlaci al';
   @override
   String get intakeRecorded => 'Giriş kaydedildi';
   @override
@@ -482,11 +482,11 @@ class TranslationsTr extends Translations
   @override
   String get cyproteroneAcetate => 'Siprateron asetat';
   @override
-  String get leuprorelinAcetate => 'löprolid asetat';
+  String get leuprorelinAcetate => 'Löprolid asetat';
   @override
-  String get bicalutamide => 'bikalutamid';
+  String get bicalutamide => 'Bikalutamid';
   @override
-  String get decapeptyl => 'Decapeptyl';
+  String get decapeptyl => 'Dekapeptil';
   @override
   String get raloxifene => 'Raloksifen';
   @override
@@ -895,7 +895,7 @@ extension on TranslationsTr {
       'neverTakenYet' => 'Hiç alınmadı',
       'scheduleFrequencyDaily' => 'Günlük',
       'scheduleFrequencyDailyDescription' => 'Her gün, belirli zamanlarda',
-      'scheduleFrequencyInterval' => 'Aralık',
+      'scheduleFrequencyInterval' => 'Arada',
       'scheduleFrequencyIntervalDescription' => 'Her birkaç günde',
       'scheduleFrequencyWeekly' => 'Haftalık',
       'scheduleFrequencyWeeklyDescription' => 'Haftanın belirli günleri',
@@ -1033,7 +1033,7 @@ extension on TranslationsTr {
       'deleteIntake' => 'Bu girişi sil?',
       'takeMedication' => ({required Object scheduleName}) =>
           '${scheduleName} al',
-      'takeIntake' => 'Alımı yap',
+      'takeIntake' => 'İlaci al',
       'intakeRecorded' => 'Giriş kaydedildi',
       'notes' => 'Notlar',
       'injectionType' => 'Enjeksiyon tipi',
@@ -1102,9 +1102,9 @@ extension on TranslationsTr {
       'dihydrotestosterone' => 'Dihidrotestosteron',
       'spironolactone' => 'Spironolakton',
       'cyproteroneAcetate' => 'Siprateron asetat',
-      'leuprorelinAcetate' => 'löprolid asetat',
-      'bicalutamide' => 'bikalutamid',
-      'decapeptyl' => 'Decapeptyl',
+      'leuprorelinAcetate' => 'Löprolid asetat',
+      'bicalutamide' => 'Bikalutamid',
+      'decapeptyl' => 'Dekapeptil',
       'raloxifene' => 'Raloksifen',
       'tamoxifen' => 'Tamoksifen',
       'finasteride' => 'Finasterid',

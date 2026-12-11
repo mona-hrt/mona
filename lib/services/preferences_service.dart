@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Hexyliae
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -26,6 +27,7 @@ class PreferencesService extends ChangeNotifier {
   static const _placementSuggestionPerScheduleKey =
       'placement_suggestion_per_schedule';
   static const _hrtCounterEnabledKey = 'intake_counter_enabled';
+  static const _hrtStartDateKey = 'hrt_start_date';
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
@@ -224,6 +226,20 @@ class PreferencesService extends ChangeNotifier {
 
   Future<void> setHrtCounterEnabled(bool isEnabled) async {
     await _prefs.setBool(_hrtCounterEnabledKey, isEnabled);
+    notifyListeners();
+  }
+
+  Date? get hrtStartDate {
+    final value = _prefs.getString(_hrtStartDateKey);
+    return value == null ? null : Date.fromString(value);
+  }
+
+  Future<void> setHrtStartDate(Date? date) async {
+    if (date == null) {
+      await _prefs.remove(_hrtStartDateKey);
+    } else {
+      await _prefs.setString(_hrtStartDateKey, date.toString());
+    }
     notifyListeners();
   }
 

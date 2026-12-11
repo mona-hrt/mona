@@ -427,6 +427,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   String get HrtCounterDescription =>
       'Show how long you\'ve been on HRT and your total intakes';
 
+  /// en: 'HRT start date'
+  String get hrtStartDate => 'HRT start date';
+
+  /// en: 'Date of your first intake'
+  String get hrtStartDateDefault => 'Date of your first intake';
+
   /// en: 'Open Mona to log your first intake'
   String get hrtWidgetPlaceholder => 'Open Mona to log your first intake';
 
@@ -1336,6 +1342,8 @@ extension on Translations {
       'HrtCounter' => 'Time on HRT',
       'HrtCounterDescription' =>
         'Show how long you\'ve been on HRT and your total intakes',
+      'hrtStartDate' => 'HRT start date',
+      'hrtStartDateDefault' => 'Date of your first intake',
       'hrtWidgetPlaceholder' => 'Open Mona to log your first intake',
       'hrtWidgetPreviewSample' => 'On HRT for 8 months',
       'hrtWidgetPreviewIntakeSample' => '16 intakes logged',

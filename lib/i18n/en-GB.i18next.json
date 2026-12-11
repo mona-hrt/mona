@@ -138,6 +138,8 @@
   "LevelsCalibrationDescription": "Calibrate simulator based on blood tests",
   "HrtCounter": "Time on HRT",
   "HrtCounterDescription": "Show how long you've been on HRT and your total intakes",
+  "hrtStartDate": "HRT start date",
+  "hrtStartDateDefault": "Date of your first intake",
   "hrtWidgetPlaceholder": "Open Mona to log your first intake",
   "hrtWidgetPreviewSample": "On HRT for 8 months",
   "hrtWidgetPreviewIntakeSample": "16 intakes logged",

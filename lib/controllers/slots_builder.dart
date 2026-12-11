@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:clock/clock.dart';
 import 'package:collection/collection.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/intake_slot.dart';
@@ -112,8 +114,12 @@ class SlotsBuilder {
     DailySchedule scheduling,
   ) {
     final today = Date.today();
-    final takenToday = _medicationIntakeProvider.getTakenIntakesForScheduleOn(
+    final yesterday = today.subtract(const Duration(days: 1));
+    final now = clock.now();
+    final takenToday = _medicationIntakeProvider.getIntakesForSchedulePlannedOn(
         schedule.id, today);
+    final takenYesterday = _medicationIntakeProvider
+        .getIntakesForSchedulePlannedOn(schedule.id, yesterday);
 
     return [
       for (final time in scheduling.intakeTimes)
@@ -131,6 +137,16 @@ class SlotsBuilder {
             intake: match,
           );
         }(),
+      if (!schedule.startDate.isAfter(yesterday))
+        for (final time in scheduling.intakeTimes)
+          if (!takenYesterday.any((it) => it.scheduledTime == time) &&
+              now.isBefore(today.toDateTimeAt(time)))
+            IntakeSlot(
+              schedule: schedule,
+              time: time,
+              status: ScheduleStatus.overdue,
+              date: yesterday,
+            ),
     ];
   }
 
