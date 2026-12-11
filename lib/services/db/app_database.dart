@@ -26,6 +26,7 @@ import 'package:mona/services/db/upgrade/v23.dart';
 import 'package:mona/services/db/upgrade/v24.dart';
 import 'package:mona/services/db/upgrade/v25.dart';
 import 'package:mona/services/db/upgrade/v26.dart';
+import 'package:mona/services/db/upgrade/v27.dart';
 import 'package:mona/services/db/upgrade/v3.dart';
 import 'package:mona/services/db/upgrade/v4.dart';
 import 'package:mona/services/db/upgrade/v5.dart';
@@ -36,7 +37,7 @@ import 'package:mona/services/db/upgrade/v9.dart';
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-const int currentDatabaseVersion = 26;
+const int currentDatabaseVersion = 27;
 
 final Map<int, DbUpgrade> _upgrades = {
   2: DbUpgradeV2(),
@@ -64,6 +65,7 @@ final Map<int, DbUpgrade> _upgrades = {
   24: DbUpgradeV24(),
   25: DbUpgradeV25(),
   26: DbUpgradeV26(),
+  27: DbUpgradeV27(),
 };
 
 class AppDatabase {
