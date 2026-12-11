@@ -43,6 +43,8 @@ const _leftButtock = PresetPlacement(PlacementPreset.leftButtock);
 const _rightButtock = PresetPlacement(PlacementPreset.rightButtock);
 const _lowerBack = CustomPlacement('Lower back');
 
+/// sloppy code below, but it's just for demo data, so it doesn't matter too much
+/// don't use this for anything else, and don't look at this mess too closely lol
 class DemoData {
   final List<SupplyItem> supplyItems = [];
   final List<MedicationSchedule> schedules = [];
@@ -518,6 +520,7 @@ class DemoData {
         taken.add(_intake(
           schedule,
           _at(day, time, jitter: 20),
+          scheduledDate: day,
           scheduledTime: time,
           dose: doseOn?.call(day),
         ));
@@ -576,6 +579,7 @@ class DemoData {
     DateTime takenDateTime, {
     bool linkSchedule = true,
     Decimal? dose,
+    Date? scheduledDate,
     TimeOfDay? scheduledTime,
     InjectionType? injectionType,
     List<Placement> placements = const [],
@@ -586,6 +590,7 @@ class DemoData {
   }) =>
       MedicationIntake(
         id: _id(),
+        scheduledDate: scheduledDate,
         scheduledTime: scheduledTime,
         takenDose: dose ?? schedule.dose,
         takenDateTime: takenDateTime,
