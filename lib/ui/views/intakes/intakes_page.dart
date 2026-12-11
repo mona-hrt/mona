@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Thomas "Seremptos"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -30,7 +31,8 @@ class IntakesPage extends StatelessWidget {
 
     return Consumer<MedicationIntakeProvider>(
       builder: (context, medicationIntakeProvider, child) {
-        final firstDate = medicationIntakeProvider.firstTakenLocalDate;
+        final firstDate = preferencesService.hrtStartDate ??
+            medicationIntakeProvider.firstTakenLocalDate;
         final intakes = medicationIntakeProvider.takenIntakesSortedDesc;
 
         return MainPageWrapper(

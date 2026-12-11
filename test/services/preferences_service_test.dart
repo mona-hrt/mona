@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -337,6 +338,22 @@ void main() {
 
         // Assert
         expect([service.hrtCounterEnabled, listenerNotified], [false, true]);
+      });
+    });
+
+    group('hrtStartDate', () {
+      test('round-trips the saved date, then clears it', () async {
+        // Arrange
+        final service = await PreferencesService.init();
+        final date = Date(year: 2024, month: 3, day: 15);
+
+        // Act
+        await service.setHrtStartDate(date);
+        final saved = service.hrtStartDate;
+        await service.setHrtStartDate(null);
+
+        // Assert
+        expect([saved, service.hrtStartDate], [date, null]);
       });
     });
 
