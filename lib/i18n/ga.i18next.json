@@ -412,5 +412,6 @@
   "placementLeftAbdomen": "Abdóman clé",
   "placementRightAbdomen": "Abdóman deas",
   "applicationSites": "Láithreacha forchuir",
-  "applicationSitesDescription": "Bainistigh na láithreacha a dhéanann tú uainíocht orthu"
+  "applicationSitesDescription": "Bainistigh na láithreacha a dhéanann tú uainíocht orthu",
+  "applicationSitesInstructions": "Bainistigh na láithreacha a dhéanann tú uainíocht orthu. Moltar láithreacha bunaithe ar do stáir iontógálacha. Brúigh go fada chun athord a chur orthu."
 }
