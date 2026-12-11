@@ -350,5 +350,7 @@
   "syringeTypeFixedNeedle": "Düzeltilmiş iğne",
   "needleTypeStandard": "Standart",
   "needleTypeLowDeadSpace": "Düşük ölü alan",
-  "ok": "Tamam"
+  "ok": "Tamam",
+  "hrtStartDate": "HRT'ye başlama tarihi",
+  "hrtStartDateDefault": "İlk alımını yaptığın tarih"
 }
