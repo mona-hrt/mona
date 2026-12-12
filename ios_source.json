@@ -31,12 +31,21 @@
         "https://i.imgur.com/vuSqW2l.png",
         "https://i.imgur.com/5cjzlB0.png"
       ],
-      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.27.0/mona-1.27.0.ipa",
-      "size": 12015213,
-      "version": "1.27.0",
-      "versionDate": "2026-12-06T18:13:51Z",
-      "versionDescription": "New:\n\n- You can now specify the dead space of your syringes and needles.\n- When taking a medication, easy to use presets have been added to the dead space option. Adding syringe and needle items automatically picks the correct dead space.",
+      "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.28.0/mona-1.28.0.ipa",
+      "size": 12048940,
+      "version": "1.28.0",
+      "versionDate": "2026-12-12T18:54:44Z",
+      "versionDescription": "New:\n\n- Estradiol patches are now simulated ! You can view your estimated levels on the levels tab.\n- Added nmol/L unit for estradiol.\n- You can specify a custom HRT start date in the settings.\n- New languages: Vietnamese, Irish.\n\nFix:\n\n- For daily schedules, opening a notification from a previous day doesn't mark it taken for today anymore.",
       "versions": [
+        {
+          "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.28.0/mona-1.28.0.ipa",
+          "size": 12048940,
+          "version": "1.28.0",
+          "buildVersion": "39",
+          "date": "2026-12-12T18:54:44Z",
+          "localizedDescription": "New:\n\n- Estradiol patches are now simulated ! You can view your estimated levels on the levels tab.\n- Added nmol/L unit for estradiol.\n- You can specify a custom HRT start date in the settings.\n- New languages: Vietnamese, Irish.\n\nFix:\n\n- For daily schedules, opening a notification from a previous day doesn't mark it taken for today anymore.",
+          "minOSVersion": "13.0"
+        },
         {
           "downloadURL": "https://github.com/mona-hrt/mona/releases/download/v1.27.0/mona-1.27.0.ipa",
           "size": 12015213,
