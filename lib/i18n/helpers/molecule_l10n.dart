@@ -49,7 +49,7 @@ String? _compoundMedicationDisplayName(Molecule molecule, Ester ester) {
         return t.medicationEstradiolUndecylate;
       case 'benzoate':
         return t.medicationEstradiolBenzoate;
-      case 'cypionate suspension':
+      case 'cypionateSuspension':
         return t.medicationEstradiolCypionateSuspension;
       default:
         return null;
