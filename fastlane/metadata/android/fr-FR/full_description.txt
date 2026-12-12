@@ -1,6 +1,6 @@
 Prenez contrôle de votre santé hormonale avec Mona, l'appli open source et locale qui vous aide à suivre, comprendre et gérer votre transition hormonale.
 
-Pourquoi Mona est différente :
+Pourquoi Mona est unique :
 
 - Entièrement privée : Vos données restent sur votre appareil. Rien n'est envoyé.
 - Open source : L'appli est complètement open source pour plus de transparence et des contributions venant de la communauté.
