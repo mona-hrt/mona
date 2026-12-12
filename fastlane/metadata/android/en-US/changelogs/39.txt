@@ -1,0 +1,10 @@
+New:
+
+- Estradiol patches are now simulated ! You can view your estimated levels on the levels tab.
+- Added nmol/L unit for estradiol.
+- You can specify a custom HRT start date in the settings.
+- New languages: Vietnamese, Irish.
+
+Fix:
+
+- For daily schedules, opening a notification from a previous day doesn't mark it taken for today anymore.

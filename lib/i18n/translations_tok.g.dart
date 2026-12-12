@@ -279,6 +279,15 @@ class TranslationsTok extends Translations
   @override
   String get customSiteLabel => 'ma sijelo nimi';
   @override
+  String get asNeeded => 'lon tenpo wile';
+  @override
+  String get lastTaken => 'tenpo pi moku pini sin';
+  @override
+  String get neverTakenYet => 'li moku ala';
+  @override
+  String get scheduleFrequencyDailyDescription =>
+      'tenpo pi nasin wan la suno ale';
+  @override
   String scheduleFrequencyEveryNDays({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
         count,
@@ -424,6 +433,10 @@ extension on TranslationsTok {
       'mustBeBetween1And28' => '1 en 28 la nanpa o lon insa',
       'placementLeftButtock' => 'monsi la poka nanpa wan',
       'customSiteLabel' => 'ma sijelo nimi',
+      'asNeeded' => 'lon tenpo wile',
+      'lastTaken' => 'tenpo pi moku pini sin',
+      'neverTakenYet' => 'li moku ala',
+      'scheduleFrequencyDailyDescription' => 'tenpo pi nasin wan la suno ale',
       'scheduleFrequencyEveryNDays' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
             count,

@@ -691,6 +691,10 @@ class TranslationsTr extends Translations
   @override
   String get ok => 'Tamam';
   @override
+  String get hrtStartDate => 'HRT\'ye başlama tarihi';
+  @override
+  String get hrtStartDateDefault => 'İlk alımını yaptığın tarih';
+  @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
         count,
@@ -1210,6 +1214,8 @@ extension on TranslationsTr {
       'needleTypeStandard' => 'Standart',
       'needleTypeLowDeadSpace' => 'Düşük ölü alan',
       'ok' => 'Tamam',
+      'hrtStartDate' => 'HRT\'ye başlama tarihi',
+      'hrtStartDateDefault' => 'İlk alımını yaptığın tarih',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(
             count,

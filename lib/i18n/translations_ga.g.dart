@@ -383,7 +383,7 @@ class TranslationsGa extends Translations
   @override
   String get notes => 'Nótaí';
   @override
-  String get injectionType => 'Cineal insteallta';
+  String get injectionType => 'Cineál insteallta';
   @override
   String get intramuscular => 'Ionmhatánach';
   @override
@@ -467,7 +467,7 @@ class TranslationsGa extends Translations
   @override
   String get genericItemType => 'Tomhaltán';
   @override
-  String get supplyType => 'Cineal';
+  String get supplyType => 'Cineál';
   @override
   String get syringe => 'Steallairí';
   @override
@@ -479,9 +479,9 @@ class TranslationsGa extends Translations
   @override
   String get bandage => 'Bindealáin';
   @override
-  String get syringeType => 'Cineal steallaire';
+  String get syringeType => 'Cineál steallaire';
   @override
-  String get needleType => 'Cineal snáthaide';
+  String get needleType => 'Cineál snáthaide';
   @override
   String get notSpecified => 'Ní sainithe';
   @override
@@ -526,6 +526,179 @@ class TranslationsGa extends Translations
   String get nandrolone => 'Nandrólón';
   @override
   String get dihydrotestosterone => 'Dé-hidritéististéarón';
+  @override
+  String get spironolactone => 'Spireanólachtón';
+  @override
+  String get cyproteroneAcetate => 'Aicéatáit chiopróitéaróin';
+  @override
+  String get leuprorelinAcetate => 'Aicéatáit leopróiréiline';
+  @override
+  String get bicalutamide => 'Déchalútaimíd';
+  @override
+  String get decapeptyl => 'Triptireilín';
+  @override
+  String get raloxifene => 'Ralocsaiféin';
+  @override
+  String get tamoxifen => 'Tamocsaifein';
+  @override
+  String get finasteride => 'Fionaisteiríd';
+  @override
+  String get dutasteride => 'Dútaisteiríd';
+  @override
+  String get minoxidil => 'Mionaicsidíl';
+  @override
+  String get pioglitazone => 'Pioglaiteasón';
+  @override
+  String get enanthate => 'Heaptánóáit';
+  @override
+  String get valerate => 'Peantánóáit';
+  @override
+  String get cypionate => 'Ciopaíonáit';
+  @override
+  String get undecylate => 'Uindeacánóáit';
+  @override
+  String get benzoate => 'Beansóáit';
+  @override
+  String get cypionateSuspension => 'Fuaidreán ciopaíonáite';
+  @override
+  String get medicationEstradiolEnanthate => 'Heaptánóáit éastraidé-óil';
+  @override
+  String get medicationEstradiolValerate => 'Peantánóáit éastraidé-óil';
+  @override
+  String get medicationEstradiolCypionate => 'Ciopaíonáit éastraidé-óil';
+  @override
+  String get medicationEstradiolUndecylate => 'Uindeacánóáit éastraidé-óil';
+  @override
+  String get medicationEstradiolBenzoate => 'Beansóáit éastraidé-óil';
+  @override
+  String get medicationEstradiolCypionateSuspension =>
+      'Fuaidreán chiopaíonáit éastraidé-óil';
+  @override
+  String get medicationTestosteroneEnanthate => 'Heapánóáit téististéaróin';
+  @override
+  String get medicationTestosteroneValerate => 'Peantánóáit téististéaróin';
+  @override
+  String get medicationTestosteroneCypionate => 'Ciopaíonáit téististéaróin';
+  @override
+  String get medicationTestosteroneUndecylate => 'Uindeacánóáit téististéaróin';
+  @override
+  String get medicationTestosteroneBenzoate => 'Beansóáit téististéaróin';
+  @override
+  String get medicationTestosteroneCypionateSuspension =>
+      'Fuaidreán chiopaíonáit téististéaróin';
+  @override
+  String get injection => 'Instealladh';
+  @override
+  String get oral => 'Béil';
+  @override
+  String get sublingual => 'Fotheangach';
+  @override
+  String get patch => 'Paiste';
+  @override
+  String get gel => 'Glóthach';
+  @override
+  String get implant => 'Ionphlandú';
+  @override
+  String get suppository => 'Sopastóir';
+  @override
+  String get transdermalSpray => 'Sprae trasdeirmeach';
+  @override
+  String get transdermalDrops => 'Braonta trasdeirmeacha';
+  @override
+  String get deliveryForm => 'Sórt';
+  @override
+  String get deliveryFormPump => 'Caidéal';
+  @override
+  String get deliveryFormSachet => 'Saicín';
+  @override
+  String get deliveryFormGram => 'Feadán';
+  @override
+  String get unitMilligram => 'mg';
+  @override
+  String get unitMicrogramPerDay => 'µg/lá';
+  @override
+  String get unitPgPerMl => 'pg/mL';
+  @override
+  String get unitPmolPerL => 'pmol/L';
+  @override
+  String get unitNgPerDl => 'ng/dL';
+  @override
+  String get unitNmolPerL => 'nmol/L';
+  @override
+  String get unitNgPerMl => 'ng/mL';
+  @override
+  String get unitNgPerL => 'ng/L';
+  @override
+  String get unitMicrogramPerL => 'µg/L';
+  @override
+  String get valueComparisonEqual => 'Cothrom le';
+  @override
+  String get valueComparisonBelow => 'Ag nó faoi';
+  @override
+  String get valueComparisonAbove => 'Ag nó os cionn';
+  @override
+  String get injectionSideLeft => 'Clé';
+  @override
+  String get injectionSideRight => 'Deas';
+  @override
+  String get placementLeft => 'Taobh clé';
+  @override
+  String get placementRight => 'Taobh deas';
+  @override
+  String get placementLeftThigh => 'Ceathrú chlé';
+  @override
+  String get placementRightThigh => 'Ceathrú dheas';
+  @override
+  String get placementLeftArm => 'Lámh chlé';
+  @override
+  String get placementRightArm => 'Lámh dheas';
+  @override
+  String get placementLeftButtock => 'Más clé';
+  @override
+  String get placementRightButtock => 'Más deas';
+  @override
+  String get placementLeftAbdomen => 'Abdóman clé';
+  @override
+  String get placementRightAbdomen => 'Abdóman deas';
+  @override
+  String get applicationSites => 'Láithreacha forchuir';
+  @override
+  String get applicationSitesDescription =>
+      'Bainistigh na láithreacha a dhéanann tú uainíocht orthu';
+  @override
+  String get applicationSitesInstructions =>
+      'Bainistigh na láithreacha a dhéanann tú uainíocht orthu. Moltar láithreacha bunaithe ar do stáir iontógálacha. Brúigh go fada chun athord a chur orthu.';
+  @override
+  String get addApplicationSite => 'Cuir láthair leis';
+  @override
+  String get customSiteLabel => 'Ainm láithreach saincheaptha';
+  @override
+  String get noApplicationSitesYet => 'Láthair ar bith fós';
+  @override
+  String get addSiteToGetStarted => 'Le tosú, cuir láthair leis thíos.';
+  @override
+  String get placementSuggestionPerScheduleTitle => 'Mol mar atá sa sceideal';
+  @override
+  String get placementSuggestionPerScheduleDescription =>
+      'Bunaigh an moladh don chéad láthair eile ar stáir an sceidil seo amháin.';
+  @override
+  String get requiredField => 'Réimse riachtanach';
+  @override
+  String get mustBePositiveNumber => 'Ní mór de bheith uimhir dheimhneach';
+  @override
+  String get mustBeBetween1And28 => 'Ní mór de bheith idir 1 agus 28';
+  @override
+  String mustBeAtMost({required Object max}) =>
+      'Ní mór de bheith ${max} ar a mhéad';
+  @override
+  String get invalidTotalAmount => 'Méid iomlán neamhbhailí';
+  @override
+  String get cannotExceedTotalCapacity =>
+      'Ní féidir leis an toilleadh iomlán a shárú';
+  @override
+  String get hrtStartDate => 'Dáta thús TAH';
+  @override
+  String get hrtStartDateDefault => 'Dáta do chéad iontógála';
   @override
   String daysAgoCount({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
@@ -652,40 +825,130 @@ class TranslationsGa extends Translations
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
         one: 'Tá ciarsúr amháin fágtha',
-        other: 'Tá ${count} ciarsúr fágtha',
-        two: 'Tá dhá ciarsúr fágtha',
-        few: 'Tá ${count} ciarsúr fágtha',
-        many: 'Tá ${count} ciarsúr fágtha',
+        other: 'Tá ${count} ciarsúir fágtha',
+        two: 'Tá dhá chiarsúr fágtha',
+        few: 'Tá ${count} chiarsúir fágtha',
+        many: 'Tá ${count} gciarsúir fágtha',
       );
   @override
   String needleRemaining({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
         one: 'Tá snáthaid amháin fágtha',
-        other: 'Tá ${count} snáthaid fágtha',
+        other: 'Tá ${count} snáthaidí fágtha',
         two: 'Tá dhá snáthaid fágtha',
-        few: 'Tá ${count} snáthaid fágtha',
-        many: 'Tá ${count} snáthaid fágtha',
+        few: 'Tá ${count} snáthaidí fágtha',
+        many: 'Tá ${count} snáthaidí fágtha',
       );
   @override
   String glovesRemaining({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
         one: 'Tá lámhainn amháin fágtha',
-        other: 'Tá ${count} lámhainn fágtha',
+        other: 'Tá ${count} lámhainní fágtha',
         two: 'Tá dhá lámhainn fágtha',
-        few: 'Tá ${count} lámhainn fágtha',
-        many: 'Tá ${count} lámhainn fágtha',
+        few: 'Tá ${count} lámhainní fágtha',
+        many: 'Tá ${count} lámhainní fágtha',
       );
   @override
   String bandageRemaining({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
         count,
         one: 'Tá bindealán amháin fágtha',
-        other: 'Tá ${count} bindealán fágtha',
+        other: 'Tá ${count} bindealáin fágtha',
         two: 'Tá dhá bhindealán fágtha',
-        few: 'Tá ${count} bhindealán fágtha',
-        many: 'Tá ${count} mbindealán fágtha',
+        few: 'Tá ${count} bhindealáin fágtha',
+        many: 'Tá ${count} mbindealáin fágtha',
+      );
+  @override
+  String administrationRouteUnitMl({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'ml',
+        other: 'ml',
+        two: 'ml',
+        few: 'ml',
+        many: 'ml',
+      );
+  @override
+  String administrationRouteUnitPill({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'phiolla',
+        other: 'piolla',
+        two: 'phiolla',
+        few: 'phiolla',
+        many: 'bpiolla',
+      );
+  @override
+  String administrationRouteUnitPatch({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'phaiste',
+        other: 'paiste',
+        two: 'phaiste',
+        few: 'phaiste',
+        many: 'mpaiste',
+      );
+  @override
+  String administrationRouteUnitPump({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'phumpa',
+        other: 'pumpa',
+        two: 'phumpa',
+        few: 'phumpa',
+        many: 'bpumpa',
+      );
+  @override
+  String administrationRouteUnitSachet({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'shaicín',
+        other: 'saicín',
+        two: 'shaicín',
+        few: 'shaicín',
+        many: 'saicín',
+      );
+  @override
+  String administrationRouteUnitGram({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'ghram',
+        other: 'graim',
+        two: 'ghram',
+        few: 'ghraim',
+        many: 'ngraim',
+      );
+  @override
+  String administrationRouteUnitImplant({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'ionphlandú',
+        other: 'ionphlandú',
+        two: 'ionphlandú',
+        few: 'ionphlandú',
+        many: 'ionphlandú',
+      );
+  @override
+  String administrationRouteUnitSuppository({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'shopastóir',
+        other: 'sopastóir',
+        two: 'shopastóir',
+        few: 'shopastóir',
+        many: 'sopastóir',
+      );
+  @override
+  String administrationRouteUnitSpray({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+        count,
+        one: 'sprae',
+        other: 'sprae',
+        two: 'sprae',
+        few: 'sprae',
+        many: 'sprae',
       );
 }
 
@@ -873,7 +1136,7 @@ extension on TranslationsGa {
       'deadSpaceCustom' => 'Saincheaptha',
       'enterDeadSpace' => 'Iontráil spás marbh',
       'notes' => 'Nótaí',
-      'injectionType' => 'Cineal insteallta',
+      'injectionType' => 'Cineál insteallta',
       'intramuscular' => 'Ionmhatánach',
       'subcutaneous' => 'Fo-chraicneach',
       'microliters' => 'μL',
@@ -917,14 +1180,14 @@ extension on TranslationsGa {
       'genericItems' => 'Tomhaltáin',
       'medicationItemType' => 'Cógas',
       'genericItemType' => 'Tomhaltán',
-      'supplyType' => 'Cineal',
+      'supplyType' => 'Cineál',
       'syringe' => 'Steallairí',
       'wipe' => 'Ciarsúir',
       'needle' => 'Snáthaidí',
       'gloves' => 'Lámhainní',
       'bandage' => 'Bindealáin',
-      'syringeType' => 'Cineal steallaire',
-      'needleType' => 'Cineal snáthaide',
+      'syringeType' => 'Cineál steallaire',
+      'needleType' => 'Cineál snáthaide',
       'notSpecified' => 'Ní sainithe',
       'syringeTypeStandard' => 'Caighdeánach',
       'syringeTypeLowDeadSpace' => 'Spás marbh íseal',
@@ -947,6 +1210,96 @@ extension on TranslationsGa {
       'testosterone' => 'Teististéarón',
       'nandrolone' => 'Nandrólón',
       'dihydrotestosterone' => 'Dé-hidritéististéarón',
+      'spironolactone' => 'Spireanólachtón',
+      'cyproteroneAcetate' => 'Aicéatáit chiopróitéaróin',
+      'leuprorelinAcetate' => 'Aicéatáit leopróiréiline',
+      'bicalutamide' => 'Déchalútaimíd',
+      'decapeptyl' => 'Triptireilín',
+      'raloxifene' => 'Ralocsaiféin',
+      'tamoxifen' => 'Tamocsaifein',
+      'finasteride' => 'Fionaisteiríd',
+      'dutasteride' => 'Dútaisteiríd',
+      'minoxidil' => 'Mionaicsidíl',
+      'pioglitazone' => 'Pioglaiteasón',
+      'enanthate' => 'Heaptánóáit',
+      'valerate' => 'Peantánóáit',
+      'cypionate' => 'Ciopaíonáit',
+      'undecylate' => 'Uindeacánóáit',
+      'benzoate' => 'Beansóáit',
+      'cypionateSuspension' => 'Fuaidreán ciopaíonáite',
+      'medicationEstradiolEnanthate' => 'Heaptánóáit éastraidé-óil',
+      'medicationEstradiolValerate' => 'Peantánóáit éastraidé-óil',
+      'medicationEstradiolCypionate' => 'Ciopaíonáit éastraidé-óil',
+      'medicationEstradiolUndecylate' => 'Uindeacánóáit éastraidé-óil',
+      'medicationEstradiolBenzoate' => 'Beansóáit éastraidé-óil',
+      'medicationEstradiolCypionateSuspension' =>
+        'Fuaidreán chiopaíonáit éastraidé-óil',
+      'medicationTestosteroneEnanthate' => 'Heapánóáit téististéaróin',
+      'medicationTestosteroneValerate' => 'Peantánóáit téististéaróin',
+      'medicationTestosteroneCypionate' => 'Ciopaíonáit téististéaróin',
+      'medicationTestosteroneUndecylate' => 'Uindeacánóáit téististéaróin',
+      'medicationTestosteroneBenzoate' => 'Beansóáit téististéaróin',
+      'medicationTestosteroneCypionateSuspension' =>
+        'Fuaidreán chiopaíonáit téististéaróin',
+      'injection' => 'Instealladh',
+      'oral' => 'Béil',
+      'sublingual' => 'Fotheangach',
+      'patch' => 'Paiste',
+      'gel' => 'Glóthach',
+      'implant' => 'Ionphlandú',
+      'suppository' => 'Sopastóir',
+      'transdermalSpray' => 'Sprae trasdeirmeach',
+      'transdermalDrops' => 'Braonta trasdeirmeacha',
+      'deliveryForm' => 'Sórt',
+      'deliveryFormPump' => 'Caidéal',
+      'deliveryFormSachet' => 'Saicín',
+      'deliveryFormGram' => 'Feadán',
+      'unitMilligram' => 'mg',
+      'unitMicrogramPerDay' => 'µg/lá',
+      'unitPgPerMl' => 'pg/mL',
+      'unitPmolPerL' => 'pmol/L',
+      'unitNgPerDl' => 'ng/dL',
+      'unitNmolPerL' => 'nmol/L',
+      'unitNgPerMl' => 'ng/mL',
+      'unitNgPerL' => 'ng/L',
+      'unitMicrogramPerL' => 'µg/L',
+      'valueComparisonEqual' => 'Cothrom le',
+      'valueComparisonBelow' => 'Ag nó faoi',
+      'valueComparisonAbove' => 'Ag nó os cionn',
+      'injectionSideLeft' => 'Clé',
+      'injectionSideRight' => 'Deas',
+      'placementLeft' => 'Taobh clé',
+      'placementRight' => 'Taobh deas',
+      'placementLeftThigh' => 'Ceathrú chlé',
+      'placementRightThigh' => 'Ceathrú dheas',
+      'placementLeftArm' => 'Lámh chlé',
+      'placementRightArm' => 'Lámh dheas',
+      'placementLeftButtock' => 'Más clé',
+      'placementRightButtock' => 'Más deas',
+      'placementLeftAbdomen' => 'Abdóman clé',
+      'placementRightAbdomen' => 'Abdóman deas',
+      'applicationSites' => 'Láithreacha forchuir',
+      'applicationSitesDescription' =>
+        'Bainistigh na láithreacha a dhéanann tú uainíocht orthu',
+      'applicationSitesInstructions' =>
+        'Bainistigh na láithreacha a dhéanann tú uainíocht orthu. Moltar láithreacha bunaithe ar do stáir iontógálacha. Brúigh go fada chun athord a chur orthu.',
+      'addApplicationSite' => 'Cuir láthair leis',
+      'customSiteLabel' => 'Ainm láithreach saincheaptha',
+      'noApplicationSitesYet' => 'Láthair ar bith fós',
+      'addSiteToGetStarted' => 'Le tosú, cuir láthair leis thíos.',
+      'placementSuggestionPerScheduleTitle' => 'Mol mar atá sa sceideal',
+      'placementSuggestionPerScheduleDescription' =>
+        'Bunaigh an moladh don chéad láthair eile ar stáir an sceidil seo amháin.',
+      'requiredField' => 'Réimse riachtanach',
+      'mustBePositiveNumber' => 'Ní mór de bheith uimhir dheimhneach',
+      'mustBeBetween1And28' => 'Ní mór de bheith idir 1 agus 28',
+      'mustBeAtMost' => ({required Object max}) =>
+          'Ní mór de bheith ${max} ar a mhéad',
+      'invalidTotalAmount' => 'Méid iomlán neamhbhailí',
+      'cannotExceedTotalCapacity' =>
+        'Ní féidir leis an toilleadh iomlán a shárú',
+      'hrtStartDate' => 'Dáta thús TAH',
+      'hrtStartDateDefault' => 'Dáta do chéad iontógála',
       'daysAgoCount' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,
@@ -1060,37 +1413,118 @@ extension on TranslationsGa {
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,
             one: 'Tá ciarsúr amháin fágtha',
-            other: 'Tá ${count} ciarsúr fágtha',
-            two: 'Tá dhá ciarsúr fágtha',
-            few: 'Tá ${count} ciarsúr fágtha',
-            many: 'Tá ${count} ciarsúr fágtha',
+            other: 'Tá ${count} ciarsúir fágtha',
+            two: 'Tá dhá chiarsúr fágtha',
+            few: 'Tá ${count} chiarsúir fágtha',
+            many: 'Tá ${count} gciarsúir fágtha',
           ),
       'needleRemaining' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,
             one: 'Tá snáthaid amháin fágtha',
-            other: 'Tá ${count} snáthaid fágtha',
+            other: 'Tá ${count} snáthaidí fágtha',
             two: 'Tá dhá snáthaid fágtha',
-            few: 'Tá ${count} snáthaid fágtha',
-            many: 'Tá ${count} snáthaid fágtha',
+            few: 'Tá ${count} snáthaidí fágtha',
+            many: 'Tá ${count} snáthaidí fágtha',
           ),
       'glovesRemaining' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,
             one: 'Tá lámhainn amháin fágtha',
-            other: 'Tá ${count} lámhainn fágtha',
+            other: 'Tá ${count} lámhainní fágtha',
             two: 'Tá dhá lámhainn fágtha',
-            few: 'Tá ${count} lámhainn fágtha',
-            many: 'Tá ${count} lámhainn fágtha',
+            few: 'Tá ${count} lámhainní fágtha',
+            many: 'Tá ${count} lámhainní fágtha',
           ),
       'bandageRemaining' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
             count,
             one: 'Tá bindealán amháin fágtha',
-            other: 'Tá ${count} bindealán fágtha',
+            other: 'Tá ${count} bindealáin fágtha',
             two: 'Tá dhá bhindealán fágtha',
-            few: 'Tá ${count} bhindealán fágtha',
-            many: 'Tá ${count} mbindealán fágtha',
+            few: 'Tá ${count} bhindealáin fágtha',
+            many: 'Tá ${count} mbindealáin fágtha',
+          ),
+      'administrationRouteUnitMl' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'ml',
+            other: 'ml',
+            two: 'ml',
+            few: 'ml',
+            many: 'ml',
+          ),
+      'administrationRouteUnitPill' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'phiolla',
+            other: 'piolla',
+            two: 'phiolla',
+            few: 'phiolla',
+            many: 'bpiolla',
+          ),
+      'administrationRouteUnitPatch' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'phaiste',
+            other: 'paiste',
+            two: 'phaiste',
+            few: 'phaiste',
+            many: 'mpaiste',
+          ),
+      'administrationRouteUnitPump' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'phumpa',
+            other: 'pumpa',
+            two: 'phumpa',
+            few: 'phumpa',
+            many: 'bpumpa',
+          ),
+      'administrationRouteUnitSachet' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'shaicín',
+            other: 'saicín',
+            two: 'shaicín',
+            few: 'shaicín',
+            many: 'saicín',
+          ),
+      'administrationRouteUnitGram' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'ghram',
+            other: 'graim',
+            two: 'ghram',
+            few: 'ghraim',
+            many: 'ngraim',
+          ),
+      'administrationRouteUnitImplant' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'ionphlandú',
+            other: 'ionphlandú',
+            two: 'ionphlandú',
+            few: 'ionphlandú',
+            many: 'ionphlandú',
+          ),
+      'administrationRouteUnitSuppository' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'shopastóir',
+            other: 'sopastóir',
+            two: 'shopastóir',
+            few: 'shopastóir',
+            many: 'sopastóir',
+          ),
+      'administrationRouteUnitSpray' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ga'))(
+            count,
+            one: 'sprae',
+            other: 'sprae',
+            two: 'sprae',
+            few: 'sprae',
+            many: 'sprae',
           ),
       _ => null,
     };
