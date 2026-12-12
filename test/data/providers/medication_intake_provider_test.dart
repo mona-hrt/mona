@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -203,7 +204,7 @@ void main() {
       });
     });
 
-    group('getTakenIntakesForScheduleOn', () {
+    group('getIntakesForScheduleTakenOn', () {
       test('returns only taken intakes for the given schedule on given date',
           () async {
         // Arrange
@@ -227,7 +228,7 @@ void main() {
         final targetDate = Date(year: 2025, month: 9, day: 13);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(42, targetDate);
+        final result = provider.getIntakesForScheduleTakenOn(42, targetDate);
 
         // Assert
         expect(result.map((i) => i.id).toList(), [101, 100]);
@@ -243,7 +244,7 @@ void main() {
         final otherDate = Date(year: 2025, month: 9, day: 14);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(42, otherDate);
+        final result = provider.getIntakesForScheduleTakenOn(42, otherDate);
 
         // Assert
         expect(result, isEmpty);
@@ -259,7 +260,83 @@ void main() {
         final targetDate = Date(year: 2025, month: 9, day: 13);
 
         // Act
-        final result = provider.getTakenIntakesForScheduleOn(999, targetDate);
+        final result = provider.getIntakesForScheduleTakenOn(999, targetDate);
+
+        // Assert
+        expect(result, isEmpty);
+      });
+    });
+
+    group('getIntakesForScheduleOn', () {
+      final slotDate = Date(year: 2025, month: 9, day: 13);
+
+      test('returns based on slot date, not taken date', () async {
+        // Arrange
+        repo.insert(aMedicationIntake(
+          id: 100,
+          scheduleId: 42,
+          time: morning,
+          scheduledDate: slotDate,
+          takenDateTime: DateTime.utc(2025, 9, 14, 10, 30),
+        ));
+        await provider.fetchIntakes();
+
+        // Act
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
+
+        // Assert
+        expect(result.map((o) => o.id), [100]);
+      });
+
+      test('returns only intakes that claim a slot on the given date',
+          () async {
+        // Arrange
+        repo.insert(aMedicationIntake(
+          id: 100,
+          scheduleId: 42,
+          time: morning,
+          scheduledDate: slotDate,
+          takenDateTime: DateTime.utc(2025, 9, 14, 10, 30),
+        ));
+        await provider.fetchIntakes();
+        final takenDate = Date(year: 2025, month: 9, day: 14);
+
+        // Act
+        final result = provider.getIntakesForSchedulePlannedOn(42, takenDate);
+
+        // Assert
+        expect(result, isEmpty);
+      });
+
+      test('ignores intakes that claim no slot', () async {
+        // Arrange:
+        repo.insert(aMedicationIntake(
+          id: 100,
+          scheduleId: 42,
+          takenDateTime: DateTime.utc(2025, 9, 13, 10, 30),
+        ));
+        await provider.fetchIntakes();
+
+        // Act
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
+
+        // Assert
+        expect(result, isEmpty);
+      });
+
+      test('ignores intakes belonging to other schedules', () async {
+        // Arrange
+        repo.insert(aMedicationIntake(
+          id: 100,
+          scheduleId: 99,
+          time: morning,
+          scheduledDate: slotDate,
+          takenDateTime: DateTime.utc(2025, 9, 13, 9, 0),
+        ));
+        await provider.fetchIntakes();
+
+        // Act
+        final result = provider.getIntakesForSchedulePlannedOn(42, slotDate);
 
         // Assert
         expect(result, isEmpty);

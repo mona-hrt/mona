@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps <contact@dospuntostr.es>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -11,7 +12,7 @@ import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
-import 'package:mona/data/model/calculator/injection_params.dart';
+import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
@@ -42,6 +43,8 @@ const _leftButtock = PresetPlacement(PlacementPreset.leftButtock);
 const _rightButtock = PresetPlacement(PlacementPreset.rightButtock);
 const _lowerBack = CustomPlacement('Lower back');
 
+/// sloppy code below, but it's just for demo data, so it doesn't matter too much
+/// don't use this for anything else, and don't look at this mess too closely lol
 class DemoData {
   final List<SupplyItem> supplyItems = [];
   final List<MedicationSchedule> schedules = [];
@@ -64,18 +67,18 @@ class DemoData {
 
   DemoData.generate(this._timeZone) {
     _addConsumableSupplies();
-    final injections = [
+    final simulated = [
       ..._addEstradiolValerate(),
       ..._addEstradiolEnanthate(),
     ];
     _addSpironolactone();
     _addProgesterone();
-    _addEstradiolPatch();
+    simulated.addAll(_addEstradiolPatch());
     _addMinoxidil();
     _addFinasteride();
     _addDecapeptyl();
     _addEstradiolGel();
-    _addBloodTests(injections);
+    _addBloodTests(simulated);
   }
 
   void _addConsumableSupplies() {
@@ -252,7 +255,7 @@ class DemoData {
     );
   }
 
-  void _addEstradiolPatch() {
+  List<MedicationIntake> _addEstradiolPatch() {
     final changeDays = [_today.weekday, (_today.weekday + 3) % 7 + 1]..sort();
     final schedule = _schedule(
       'Estradiol patch',
@@ -287,6 +290,7 @@ class DemoData {
           name: 'Estradiol patch 100 µg/day', dosePerUnit: '100', units: 8),
       fromSupply: 5,
     );
+    return taken;
   }
 
   void _addMinoxidil() {
@@ -425,8 +429,8 @@ class DemoData {
     );
   }
 
-  void _addBloodTests(List<MedicationIntake> injections) {
-    final simulation = HormoneSimulation(injections, defaultInjectionParams);
+  void _addBloodTests(List<MedicationIntake> intakes) {
+    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
     const labScale = 1.6; // simulate labs being higher than model predictions
 
     const plan = [
@@ -516,6 +520,7 @@ class DemoData {
         taken.add(_intake(
           schedule,
           _at(day, time, jitter: 20),
+          scheduledDate: day,
           scheduledTime: time,
           dose: doseOn?.call(day),
         ));
@@ -574,6 +579,7 @@ class DemoData {
     DateTime takenDateTime, {
     bool linkSchedule = true,
     Decimal? dose,
+    Date? scheduledDate,
     TimeOfDay? scheduledTime,
     InjectionType? injectionType,
     List<Placement> placements = const [],
@@ -584,6 +590,7 @@ class DemoData {
   }) =>
       MedicationIntake(
         id: _id(),
+        scheduledDate: scheduledDate,
         scheduledTime: scheduledTime,
         takenDose: dose ?? schedule.dose,
         takenDateTime: takenDateTime,

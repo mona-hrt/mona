@@ -319,6 +319,10 @@ class TranslationsFr extends Translations
   String get HrtCounterDescription =>
       'Affiche depuis combien de temps vous êtes sous THS et votre nombre total de prises';
   @override
+  String get hrtStartDate => 'Date de début du THS';
+  @override
+  String get hrtStartDateDefault => 'Date de votre première prise';
+  @override
   String get hrtWidgetPlaceholder =>
       'Ouvrir Mona pour enregistrer votre première prise';
   @override
@@ -1055,6 +1059,8 @@ extension on TranslationsFr {
       'HrtCounter' => 'Temps sous THS',
       'HrtCounterDescription' =>
         'Affiche depuis combien de temps vous êtes sous THS et votre nombre total de prises',
+      'hrtStartDate' => 'Date de début du THS',
+      'hrtStartDateDefault' => 'Date de votre première prise',
       'hrtWidgetPlaceholder' =>
         'Ouvrir Mona pour enregistrer votre première prise',
       'hrtWidgetPreviewSample' => 'Sous THS depuis 8 mois',

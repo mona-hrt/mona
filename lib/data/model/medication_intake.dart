@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Thomas "Seremptos"
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -27,12 +28,14 @@ part 'medication_intake.mapper.dart';
   includeCustomMappers: [
     DecimalStringMapper(),
     TimeOfDayMapper(),
+    DateStringMapper(),
   ],
   generateMethods: GenerateMethods.all,
 )
 class MedicationIntake with MedicationIntakeMappable {
   final int id;
   final TimeOfDay? scheduledTime;
+  final Date? scheduledDate;
   final DateTime? takenDateTime; // todo make non nullable ?
   final String? takenTimeZone;
   final Decimal takenDose;
@@ -57,6 +60,7 @@ class MedicationIntake with MedicationIntakeMappable {
   MedicationIntake({
     int? id,
     this.scheduledTime,
+    this.scheduledDate,
     required this.takenDose,
     this.wastedAmount,
     this.deadSpace,

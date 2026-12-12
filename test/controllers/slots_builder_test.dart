@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/slots_builder.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/intake_slot.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/scheduling_strategy.dart';
@@ -168,59 +171,262 @@ void main() {
 
   group('intakeSlots - DailySchedule', () {
     test('emits one slot per intakeTime', () {
-      // Arrange
-      withSchedules([
-        aMedicationSchedule(
-            scheduling: aDailyStrategy(
-                intakeTimes: const [morning, afternoon, evening]))
-      ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
-          .thenReturn(<MedicationIntake>[]);
+      withFixedClock(() {
+        // Arrange
+        withSchedules([
+          aMedicationSchedule(
+              scheduling: aDailyStrategy(
+                  intakeTimes: const [morning, afternoon, evening]))
+        ]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
+            .thenReturn(<MedicationIntake>[]);
 
-      // Act
-      final result = slotsBuilder.intakeSlots();
+        // Act
+        final result = slotsBuilder.intakeSlots();
 
-      // Assert
-      expect(result.map((o) => o.time), [morning, afternoon, evening]);
+        // Assert
+        expect(result.map((o) => o.time), [morning, afternoon, evening]);
+      });
     });
 
     test('matched intake -> taken with intake attached', () {
-      // Arrange
-      final morningIntake = aMedicationIntake(time: morning);
-      withSchedules([
-        aMedicationSchedule(
-            scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
-            startDate: Date.today().subtract(const Duration(days: 14)))
-      ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
-          .thenReturn([morningIntake]);
+      withFixedClock(() {
+        // Arrange
+        final morningIntake = aMedicationIntake(time: morning);
+        withSchedules([
+          aMedicationSchedule(
+              scheduling:
+                  aDailyStrategy(intakeTimes: const [morning, afternoon]),
+              startDate: Date.today().subtract(const Duration(days: 14)))
+        ]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
+            .thenReturn([morningIntake]);
 
-      // Act
-      final result = slotsBuilder.intakeSlots();
+        // Act
+        final result = slotsBuilder.intakeSlots();
 
-      // Assert
-      final morningSlot = result.singleWhere((o) => o.time == morning);
-      expect([morningSlot.status, morningSlot.intake],
-          [ScheduleStatus.taken, morningIntake]);
+        // Assert
+        final morningSlot = result.singleWhere((o) => o.time == morning);
+        expect([morningSlot.status, morningSlot.intake],
+            [ScheduleStatus.taken, morningIntake]);
+      });
+    });
+
+    test("intake backdated to yesterday does not claim today's slot", () {
+      withFixedClock(() {
+        // Arrange
+        final yesterday = Date.today().subtract(const Duration(days: 1));
+        final backdated = aMedicationIntake(
+          time: morning,
+          scheduledDate: yesterday,
+          takenDateTime: Date.today().toDateTimeAt(morning).toUtc(),
+        );
+        withSchedules([
+          aMedicationSchedule(
+              scheduling: aDailyStrategy(intakeTimes: const [morning]),
+              startDate: Date.today().subtract(const Duration(days: 14)))
+        ]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, yesterday))
+            .thenReturn([backdated]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
+            .thenReturn(<MedicationIntake>[]);
+
+        // Act
+        final result = slotsBuilder.intakeSlots();
+
+        // Assert
+        final todayMorning = result.singleWhere((o) => o.time == morning);
+        expect([todayMorning.date, todayMorning.status, todayMorning.intake],
+            [Date.today(), ScheduleStatus.today, isNull]);
+      });
+    });
+
+    test('intake with no scheduled time -> claims no slot', () {
+      withFixedClock(() {
+        // Arrange
+        withSchedules([
+          aMedicationSchedule(
+              scheduling: aDailyStrategy(intakeTimes: const [morning]),
+              startDate: Date.today().subtract(const Duration(days: 14)))
+        ]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, any))
+            .thenReturn([aMedicationIntake(time: null)]);
+
+        // Act
+        final result = slotsBuilder.intakeSlots();
+
+        // Assert
+        expect(result.map((o) => o.intake), everyElement(isNull));
+      });
     });
 
     test('startDate in the future -> all slots are upcoming', () {
-      // Arrange
+      withFixedClock(() {
+        // Arrange
+        withSchedules([
+          aMedicationSchedule(
+              scheduling:
+                  aDailyStrategy(intakeTimes: const [morning, afternoon]),
+              startDate: Date.today().add(const Duration(days: 5)))
+        ]);
+        when(intakes.getIntakesForSchedulePlannedOn(any, Date.today()))
+            .thenReturn(<MedicationIntake>[]);
+
+        // Act
+        final result = slotsBuilder.intakeSlots();
+
+        // Assert
+        expect(
+            result.map((o) => o.status), everyElement(ScheduleStatus.upcoming));
+      });
+    });
+  });
+
+  group('intakeSlots - DailySchedule missed slots', () {
+    final today = Date(year: 2026, month: 6, day: 1);
+    final yesterday = Date(year: 2026, month: 5, day: 31);
+
+    void withDailySchedule(List<TimeOfDay> times, {Date? startDate}) {
       withSchedules([
         aMedicationSchedule(
-            scheduling: aDailyStrategy(intakeTimes: const [morning, afternoon]),
-            startDate: Date.today().add(const Duration(days: 5)))
+          scheduling: aDailyStrategy(intakeTimes: times),
+          startDate: startDate ?? Date(year: 2026, month: 5, day: 18),
+        )
       ]);
-      when(intakes.getTakenIntakesForScheduleOn(any, Date.today()))
-          .thenReturn(<MedicationIntake>[]);
+    }
 
-      // Act
-      final result = slotsBuilder.intakeSlots();
+    void withTakenYesterday(TimeOfDay time) {
+      when(intakes.getIntakesForSchedulePlannedOn(any, yesterday)).thenReturn(
+          [aMedicationIntake(time: time, scheduledDate: yesterday)]);
+    }
 
-      // Assert
-      expect(
-          result.map((o) => o.status), everyElement(ScheduleStatus.upcoming));
+    Iterable<IntakeSlot> missedSlots() =>
+        slotsBuilder.intakeSlots().where((s) => s.date == yesterday);
+
+    test('untaken yesterday, before its time today -> missed slot', () {
+      withFixedClock(() {
+        // Arrange
+        withDailySchedule(const [afternoon]);
+
+        // Act
+        final slot = missedSlots().single;
+
+        // Assert
+        expect([slot.time, slot.status, slot.intake],
+            [afternoon, ScheduleStatus.overdue, isNull]);
+      });
     });
+
+    test('keeps only the times still ahead today', () {
+      withFixedClock(() {
+        // Arrange
+        withDailySchedule(const [morning, afternoon, evening]);
+
+        // Act
+        final result = missedSlots();
+
+        // Assert
+        expect(result.map((s) => s.time), [afternoon, evening]);
+      });
+    });
+
+    test('at the same time today -> no missed slot', () {
+      withFixedClock(at: DateTime(2026, 6, 1, 15, 0), () {
+        // Arrange
+        withDailySchedule(const [afternoon]);
+
+        // Act
+        final result = missedSlots();
+
+        // Assert
+        expect(result, isEmpty);
+      });
+    });
+
+    test('taken late for yesterday -> no missed slot', () {
+      withFixedClock(() {
+        // Arrange
+        withDailySchedule(const [afternoon]);
+        withTakenYesterday(afternoon);
+
+        // Act
+        final result = missedSlots();
+
+        // Assert
+        expect(result, isEmpty);
+      });
+    });
+
+    test("taken late for yesterday -> today's slot stays open", () {
+      withFixedClock(() {
+        // Arrange
+        withDailySchedule(const [afternoon]);
+        withTakenYesterday(afternoon);
+
+        // Act
+        final slot =
+            slotsBuilder.intakeSlots().singleWhere((s) => s.date == today);
+
+        // Assert
+        expect([slot.status, slot.intake], [ScheduleStatus.today, isNull]);
+      });
+    });
+
+    final startCases = [
+      (
+        name: 'started yesterday -> missed slot',
+        startDate: Date(year: 2026, month: 5, day: 31),
+        expected: 1,
+      ),
+      (
+        name: 'started today -> no missed slot',
+        startDate: Date(year: 2026, month: 6, day: 1),
+        expected: 0,
+      ),
+    ];
+
+    for (final c in startCases) {
+      test(c.name, () {
+        withFixedClock(() {
+          // Arrange
+          withDailySchedule(const [afternoon], startDate: c.startDate);
+
+          // Act
+          final result = missedSlots();
+
+          // Assert
+          expect(result, hasLength(c.expected));
+        });
+      });
+    }
+
+    final beforeDayStartCases = [
+      (
+        name: '02:00, at 01:00 the next calendar day -> missed slot',
+        at: DateTime(2026, 6, 2, 1, 0),
+        expected: 1,
+      ),
+      (
+        name: '02:00, at 03:00 the next calendar day -> no missed slot',
+        at: DateTime(2026, 6, 2, 3, 0),
+        expected: 0,
+      ),
+    ];
+
+    for (final c in beforeDayStartCases) {
+      test(c.name, () {
+        withFixedClock(at: c.at, () {
+          // Arrange
+          withDailySchedule(const [TimeOfDay(hour: 2, minute: 0)]);
+
+          // Act
+          final result = missedSlots();
+
+          // Assert
+          expect(result, hasLength(c.expected));
+        });
+      });
+    }
   });
 
   group('intakeSlots - WeeklySchedule', () {

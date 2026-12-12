@@ -11,7 +11,7 @@ import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
-import 'package:mona/data/model/calculator/injection_params.dart';
+import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';

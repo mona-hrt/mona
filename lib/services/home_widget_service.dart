@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Robin Hirst "RobinHirst11"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -34,11 +35,12 @@ class HomeWidgetService {
 
   Future<void> sync(
     MedicationIntakeProvider medicationIntakeProvider,
-    LocaleProvider localeProvider,
-  ) async {
+    LocaleProvider localeProvider, {
+    Date? hrtStartDate,
+  }) async {
     if (medicationIntakeProvider.isLoading) return;
     await syncHrtTimeWidget(
-      firstDate: medicationIntakeProvider.firstTakenLocalDate,
+      firstDate: hrtStartDate ?? medicationIntakeProvider.firstTakenLocalDate,
       locale: localeProvider.locale,
       intakeCount: medicationIntakeProvider.takenIntakes.length,
     );

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Hexyliae
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -22,6 +23,7 @@ import 'package:mona/ui/views/home/settings/language_page.dart';
 import 'package:mona/ui/views/home/settings/schedules/schedules_page.dart';
 import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
+import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
@@ -340,12 +342,16 @@ class _SettingsPageState extends State<SettingsPage>
                   );
                 },
               ),
-              SwitchTile(
+              TappableListTile(
                 title: t.HrtCounter,
                 subtitle: t.HrtCounterDescription,
-                value: preferencesService.hrtCounterEnabled,
-                onChanged: (value) =>
-                    preferencesService.setHrtCounterEnabled(value),
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (context) => const TimeOnHrtPage()),
+                  );
+                },
               ),
             ],
           ),

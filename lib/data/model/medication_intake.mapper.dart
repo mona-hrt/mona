@@ -18,6 +18,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
       MapperContainer.globals.useAll([
         DecimalStringMapper(),
         TimeOfDayMapper(),
+        DateStringMapper(),
       ]);
       DeadSpaceMapper.ensureInitialized();
       MoleculeMapper.ensureInitialized();
@@ -43,6 +44,12 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
   static const Field<MedicationIntake, TimeOfDay> _f$scheduledTime = Field(
     'scheduledTime',
     _$scheduledTime,
+    opt: true,
+  );
+  static Date? _$scheduledDate(MedicationIntake v) => v.scheduledDate;
+  static const Field<MedicationIntake, Date> _f$scheduledDate = Field(
+    'scheduledDate',
+    _$scheduledDate,
     opt: true,
   );
   static Decimal _$takenDose(MedicationIntake v) => v.takenDose;
@@ -145,6 +152,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
   final MappableFields<MedicationIntake> fields = const {
     #id: _f$id,
     #scheduledTime: _f$scheduledTime,
+    #scheduledDate: _f$scheduledDate,
     #takenDose: _f$takenDose,
     #wastedAmount: _f$wastedAmount,
     #deadSpace: _f$deadSpace,
@@ -166,6 +174,7 @@ class MedicationIntakeMapper extends ClassMapperBase<MedicationIntake> {
     return MedicationIntake(
       id: data.dec(_f$id),
       scheduledTime: data.dec(_f$scheduledTime),
+      scheduledDate: data.dec(_f$scheduledDate),
       takenDose: data.dec(_f$takenDose),
       wastedAmount: data.dec(_f$wastedAmount),
       deadSpace: data.dec(_f$deadSpace),
@@ -255,6 +264,7 @@ abstract class MedicationIntakeCopyWith<$R, $In extends MedicationIntake, $Out>
   $R call({
     int? id,
     TimeOfDay? scheduledTime,
+    Date? scheduledDate,
     Decimal? takenDose,
     Decimal? wastedAmount,
     DeadSpace? deadSpace,
@@ -308,6 +318,7 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
   $R call({
     Object? id = $none,
     Object? scheduledTime = $none,
+    Object? scheduledDate = $none,
     Decimal? takenDose,
     Object? wastedAmount = $none,
     Object? deadSpace = $none,
@@ -328,6 +339,7 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
         FieldCopyWithData({
           if (id != $none) #id: id,
           if (scheduledTime != $none) #scheduledTime: scheduledTime,
+          if (scheduledDate != $none) #scheduledDate: scheduledDate,
           if (takenDose != null) #takenDose: takenDose,
           if (wastedAmount != $none) #wastedAmount: wastedAmount,
           if (deadSpace != $none) #deadSpace: deadSpace,
@@ -352,6 +364,7 @@ class _MedicationIntakeCopyWithImpl<$R, $Out>
   MedicationIntake $make(CopyWithData data) => MedicationIntake(
         id: data.get(#id, or: $value.id),
         scheduledTime: data.get(#scheduledTime, or: $value.scheduledTime),
+        scheduledDate: data.get(#scheduledDate, or: $value.scheduledDate),
         takenDose: data.get(#takenDose, or: $value.takenDose),
         wastedAmount: data.get(#wastedAmount, or: $value.wastedAmount),
         deadSpace: data.get(#deadSpace, or: $value.deadSpace),

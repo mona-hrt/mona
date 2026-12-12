@@ -35,6 +35,7 @@ class LanguagePage extends StatefulWidget {
     'eu': (english: 'Basque', native: 'Euskara'),
     'fa': (english: 'Persian', native: 'فارسی'),
     'fr': (english: 'French', native: 'Français'),
+    'ga': (english: 'Irish', native: 'Gaeilge'),
     'gl': (english: 'Galician', native: 'Galego'),
     'he': (english: 'Hebrew', native: 'עברית'),
     'hi': (english: 'Hindi', native: 'हिन्दी'),
@@ -61,6 +62,7 @@ class LanguagePage extends StatefulWidget {
     'tr': (english: 'Turkish', native: 'Türkçe'),
     'uk': (english: 'Ukrainian', native: 'Українська'),
     'ur': (english: 'Urdu', native: 'اردو'),
+    'vi': (english: 'Vietnamese', native: 'Tiếng Việt'),
     'zh-Hans': (english: 'Simplified Chinese', native: '简体中文'),
   };
 

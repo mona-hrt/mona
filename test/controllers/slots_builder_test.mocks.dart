@@ -203,13 +203,30 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as _i7.Date?);
 
   @override
-  List<_i5.MedicationIntake> getTakenIntakesForScheduleOn(
+  List<_i5.MedicationIntake> getIntakesForScheduleTakenOn(
     int? scheduleId,
     _i7.Date? date,
   ) =>
       (super.noSuchMethod(
         Invocation.method(
-          #getTakenIntakesForScheduleOn,
+          #getIntakesForScheduleTakenOn,
+          [
+            scheduleId,
+            date,
+          ],
+        ),
+        returnValue: <_i5.MedicationIntake>[],
+        returnValueForMissingStub: <_i5.MedicationIntake>[],
+      ) as List<_i5.MedicationIntake>);
+
+  @override
+  List<_i5.MedicationIntake> getIntakesForSchedulePlannedOn(
+    int? scheduleId,
+    _i7.Date? date,
+  ) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #getIntakesForSchedulePlannedOn,
           [
             scheduleId,
             date,

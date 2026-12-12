@@ -1,5 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Robin Hirst "RobinHirst11"
+// SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -9,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:mona/controllers/notification_planner.dart';
 import 'package:mona/controllers/notification_scheduler.dart';
-import 'package:mona/controllers/slot_finder.dart';
-import 'package:mona/controllers/slots_builder.dart';
+import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -74,6 +76,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
 
       _medicationIntakeProvider.addListener(_regenerateHomeWidget);
       _localeProvider.addListener(_regenerateHomeWidget);
+      _preferencesService.addListener(_regenerateHomeWidget);
       _regenerateHomeWidget();
 
       _medicationScheduleProvider.addListener(_routeLaunchTap);
@@ -92,6 +95,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
       _preferencesService.removeListener(_regenerateNotifications);
       _medicationIntakeProvider.removeListener(_regenerateHomeWidget);
       _localeProvider.removeListener(_regenerateHomeWidget);
+      _preferencesService.removeListener(_regenerateHomeWidget);
       _medicationScheduleProvider.removeListener(_routeLaunchTap);
       _medicationIntakeProvider.removeListener(_routeLaunchTap);
     }
@@ -111,6 +115,7 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
     _homeWidgetService.sync(
       _medicationIntakeProvider,
       _localeProvider,
+      hrtStartDate: _preferencesService.hrtStartDate,
     );
   }
 
@@ -129,24 +134,30 @@ class _MonaAppState extends State<MonaApp> with WidgetsBindingObserver {
   void _handleNotificationTap(NotificationPayload payload) {
     if (!_initialized || !mounted) return;
 
-    final slots = SlotsBuilder(
-      _medicationIntakeProvider,
-      _medicationScheduleProvider,
-    ).intakeSlots();
-    final target = findSlot(payload.scheduleId, payload.scheduledTime, slots);
-
-    if (target != null) {
-      _navigatorKey.currentState?.push(
-        MaterialPageRoute<void>(
-          fullscreenDialog: true,
-          builder: (_) =>
-              TakeMedicationPage(target.schedule, scheduledTime: target.time),
-        ),
-      );
-    }
-
     final notificationId = payload.notificationId;
     if (notificationId != null) NotificationService().cancel(notificationId);
+
+    final schedule =
+        _medicationScheduleProvider.getScheduleById(payload.scheduleId);
+    if (schedule == null) return;
+
+    final date = payload.scheduledTime.toDate;
+    final time = schedule.scheduling is DailySchedule
+        ? TimeOfDay.fromDateTime(payload.scheduledTime)
+        : null;
+    if (_medicationIntakeProvider
+        .getIntakesForSchedulePlannedOn(schedule.id, date)
+        .any((intake) => intake.scheduledTime == time)) {
+      return;
+    }
+
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => TakeMedicationPage(schedule,
+            scheduledTime: time, scheduledDate: date),
+      ),
+    );
   }
 
   void _checkTimezoneChange() {

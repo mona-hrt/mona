@@ -107,7 +107,8 @@ void main() {
       });
 
       final id = await db.insert('medication_intakes', {
-        'takenDateTime': null,
+        'takenDateTime': '2025-09-01T10:00:00.000Z',
+        'takenTimeZone': 'Etc/UTC',
         'takenDose': '2.5',
         'placements': '[]',
         'molecule': '{"name":"estradiol","unit":"mg"}',
@@ -130,7 +131,7 @@ void main() {
         allOf(
           containsPair('id', id),
           containsPair('takenDose', '2.5'),
-          containsPair('takenDateTime', null),
+          containsPair('takenDateTime', '2025-09-01T10:00:00.000Z'),
           containsPair('placements', '[]'),
           containsPair('medicationSupplyItemId', supplyItemId),
         ),
@@ -144,7 +145,8 @@ void main() {
 
       expect(
           () async => await db.insert('medication_intakes', {
-                'takenDateTime': null,
+                'takenDateTime': '2025-09-01T10:00:00.000Z',
+                'takenTimeZone': 'Etc/UTC',
                 'takenDose': '2.5',
                 'placements': '[]',
                 'molecule': '{"name":"estradiol","unit":"mg"}',
@@ -175,7 +177,8 @@ void main() {
       });
 
       final intakeId = await db.insert('medication_intakes', {
-        'takenDateTime': null,
+        'takenDateTime': '2025-09-01T10:00:00.000Z',
+        'takenTimeZone': 'Etc/UTC',
         'takenDose': '2.5',
         'placements': '[]',
         'molecule': '{"name":"estradiol","unit":"mg"}',
@@ -207,7 +210,8 @@ void main() {
       // Act & Assert
       expect(
           () async => await db.insert('medication_intakes', {
-                'takenDateTime': null,
+                'takenDateTime': '2025-09-01T10:00:00.000Z',
+                'takenTimeZone': 'Etc/UTC',
                 'takenDose': '2.5',
                 'placements': '[]',
                 'molecule': '{"name":"estradiol","unit":"mg"}',
@@ -239,7 +243,8 @@ void main() {
       });
 
       final intakeId = await db.insert('medication_intakes', {
-        'takenDateTime': null,
+        'takenDateTime': '2025-09-01T10:00:00.000Z',
+        'takenTimeZone': 'Etc/UTC',
         'takenDose': '2.5',
         'placements': '[]',
         'molecule': '{"name":"estradiol","unit":"mg"}',

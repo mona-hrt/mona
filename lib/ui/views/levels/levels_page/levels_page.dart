@@ -4,12 +4,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:clock/clock.dart';
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_entry.dart';
+import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
@@ -17,6 +19,7 @@ import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
+import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/blood_test_chart_page/blood_tests_chart_page.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
@@ -147,8 +150,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
         tMax: now.add(const Duration(days: 5)));
     final nowLevel = GraphCalculator()
         .totalConcentrationAtTime(now, intakes, unit, factor: factor);
-    final showPreview =
-        lastWeekSpots.peakY >= 10; // value meaningless under 10 whatever unit
+    // value meaningless under 10 pg/mL
+    final showPreview = lastWeekSpots.peakY >=
+        EstradiolUnit.pg_mL.convert(Decimal.fromInt(10), unit).toDouble();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -178,7 +182,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
               alignment: Alignment.centerRight,
               child: Text.rich(
                 TextSpan(
-                  text: nowLevel.toStringAsFixed(0),
+                  text: nowLevel.toStringAsFixed(unit.decimalsToDisplay),
                   style: theme.textTheme.headlineSmall
                       ?.copyWith(color: colorScheme.tertiary),
                   children: [

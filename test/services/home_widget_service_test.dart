@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Robin Hirst "RobinHirst11"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -83,6 +84,21 @@ void main() {
       await service.sync(intakeProvider, localeProvider);
       // Assert
       expect(saved, contains(equals({'id': 'hrt_first_date', 'data': null})));
+    });
+
+    test('prefers the custom HRT start date over the first intake', () async {
+      // Arrange
+      final service = HomeWidgetService(
+        saveWidgetData: (id, data) async => saved.add({'id': id, 'data': data}),
+        updateWidget: ({qualifiedAndroidName}) async =>
+            updated.add(qualifiedAndroidName),
+      );
+      // Act
+      await service.sync(intakeProvider, localeProvider,
+          hrtStartDate: Date(year: 2024, month: 3, day: 15));
+      // Assert
+      expect(saved,
+          contains(equals({'id': 'hrt_first_date', 'data': '2024-03-15'})));
     });
 
     test('does nothing when the platform is unsupported', () async {

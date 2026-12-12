@@ -14,6 +14,8 @@ extension EstradiolUnitL10n on EstradiolUnit {
         return t.unitPmolPerL;
       case EstradiolUnit.ng_L:
         return t.unitNgPerL;
+      case EstradiolUnit.nmol_L:
+        return t.unitNmolPerL;
     }
   }
 }

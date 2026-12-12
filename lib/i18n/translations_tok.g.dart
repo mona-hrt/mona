@@ -284,6 +284,20 @@ class TranslationsTok extends Translations
         count,
         other: 'suno ${count} la ona wan',
       );
+  @override
+  String daysAgoCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
+        count,
+        one: '${count} day ago',
+        other: 'tan suno ${count}',
+      );
+  @override
+  String inDaysCount({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
+        count,
+        one: 'in ${count} day',
+        other: 'lon suno kama ${count}',
+      );
 }
 
 /// The flat map containing all translations for locale <tok>.
@@ -414,6 +428,18 @@ extension on TranslationsTok {
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
             count,
             other: 'suno ${count} la ona wan',
+          ),
+      'daysAgoCount' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
+            count,
+            one: '${count} day ago',
+            other: 'tan suno ${count}',
+          ),
+      'inDaysCount' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tok'))(
+            count,
+            one: 'in ${count} day',
+            other: 'lon suno kama ${count}',
           ),
       _ => null,
     };

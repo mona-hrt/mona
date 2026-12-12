@@ -27,7 +27,10 @@ enum EstradiolUnit implements Unit<EstradiolUnit> {
   pmol_L("pmol/L"),
   @MappableValue("ng/L")
   // ignore: constant_identifier_names
-  ng_L("ng/L");
+  ng_L("ng/L"),
+  @MappableValue("nmol/L")
+  // ignore: constant_identifier_names
+  nmol_L("nmol/L");
 
   @override
   final String name;
@@ -38,6 +41,7 @@ enum EstradiolUnit implements Unit<EstradiolUnit> {
     EstradiolUnit.pg_mL: Decimal.parse('3.671'),
     EstradiolUnit.pmol_L: Decimal.one,
     EstradiolUnit.ng_L: Decimal.parse('3.671'),
+    EstradiolUnit.nmol_L: Decimal.parse('1000'),
   };
 
   @override
