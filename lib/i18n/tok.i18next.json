@@ -110,5 +110,9 @@
   "daysAgoCount_one": "{{count}} day ago",
   "daysAgoCount_other": "tan suno {{count}}",
   "inDaysCount_one": "in {{count}} day",
-  "inDaysCount_other": "lon suno kama {{count}}"
+  "inDaysCount_other": "lon suno kama {{count}}",
+  "asNeeded": "lon tenpo wile",
+  "lastTaken": "tenpo pi moku pini sin",
+  "neverTakenYet": "li moku ala",
+  "scheduleFrequencyDailyDescription": "tenpo pi nasin wan la suno ale"
 }
