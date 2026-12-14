@@ -701,6 +701,16 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Add'
   String get add => 'Add';
 
+  /// en: 'Undo'
+  String get undo => 'Undo';
+
+  /// en: 'Add past intakes'
+  String get addPastIntakes => 'Add past intakes';
+
+  /// en: 'Log this schedule's intakes over a past period'
+  String get addPastIntakesDescription =>
+      'Log this schedule\'s intakes over a past period';
+
   /// en: 'Save'
   String get save => 'Save';
 
@@ -1123,6 +1133,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
         other: '${count} bandages remaining',
       );
 
+  /// en: '(one) {1 intake added} (other) {{count} intakes added}'
+  String pastIntakesAdded({required num count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '1 intake added',
+        other: '${count} intakes added',
+      );
+
   /// en: '(one) {ml} (other) {ml}'
   String administrationRouteUnitMl({required num count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
@@ -1437,6 +1455,10 @@ extension on Translations {
       'needleTypeStandard' => 'Standard',
       'needleTypeLowDeadSpace' => 'Low dead space',
       'add' => 'Add',
+      'undo' => 'Undo',
+      'addPastIntakes' => 'Add past intakes',
+      'addPastIntakesDescription' =>
+        'Log this schedule\'s intakes over a past period',
       'save' => 'Save',
       'cancel' => 'Cancel',
       'ok' => 'OK',
@@ -1633,6 +1655,12 @@ extension on Translations {
             count,
             one: '1 bandage remaining',
             other: '${count} bandages remaining',
+          ),
+      'pastIntakesAdded' => ({required num count}) =>
+          (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+            count,
+            one: '1 intake added',
+            other: '${count} intakes added',
           ),
       'administrationRouteUnitMl' => ({required num count}) =>
           (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(

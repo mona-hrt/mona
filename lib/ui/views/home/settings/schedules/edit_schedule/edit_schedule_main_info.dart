@@ -1,17 +1,22 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
+import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/medication_schedule_provider.dart';
+import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/i18n/helpers/medication_schedule_l10n.dart';
 import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -167,6 +172,45 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
     }
   }
 
+  Future<void> _addPastIntakes(MedicationSchedule schedule) async {
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+    final range = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(1900),
+      lastDate: yesterday,
+      currentDate: yesterday, // so it opens on the last month you can pick
+      helpText: t.addPastIntakes,
+    );
+    if (range == null || !mounted) return;
+
+    final intakeProvider = context.read<MedicationIntakeProvider>();
+    final intakes = await MedicationIntakeManager(
+      intakeProvider,
+      context.read<SupplyItemProvider>(),
+      _preferencesService,
+    ).addPastIntakes(
+      schedule,
+      from: Date(
+          year: range.start.year,
+          month: range.start.month,
+          day: range.start.day),
+      to: Date(
+          year: range.end.year, month: range.end.month, day: range.end.day),
+    );
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(t.pastIntakesAdded(count: intakes.length)),
+      persist: false,
+      action: intakes.isEmpty
+          ? null
+          : SnackBarAction(
+              label: t.undo,
+              onPressed: () => intakeProvider.deleteAll(intakes),
+            ),
+    ));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -276,6 +320,14 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
                 ));
               },
             ),
+            if (currentSchedule.scheduling is! AsNeededSchedule)
+              TappableListTile(
+                title: t.addPastIntakes,
+                subtitle: t.addPastIntakesDescription,
+                leading: const Icon(Symbols.history_rounded),
+                trailing: const Icon(Symbols.chevron_right_rounded),
+                onTap: () => _addPastIntakes(currentSchedule),
+              ),
           ],
         ),
       ],

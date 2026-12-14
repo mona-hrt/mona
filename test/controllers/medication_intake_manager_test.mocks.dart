@@ -200,6 +200,28 @@ class MockMedicationIntakeProvider extends _i1.Mock
       ) as _i8.Future<void>);
 
   @override
+  _i8.Future<void> addAll(List<_i7.MedicationIntake>? intakes) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #addAll,
+          [intakes],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
+  _i8.Future<void> deleteAll(List<_i7.MedicationIntake>? intakes) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #deleteAll,
+          [intakes],
+        ),
+        returnValue: _i8.Future<void>.value(),
+        returnValueForMissingStub: _i8.Future<void>.value(),
+      ) as _i8.Future<void>);
+
+  @override
   _i8.Future<void> updateIntake(_i7.MedicationIntake? intake) =>
       (super.noSuchMethod(
         Invocation.method(

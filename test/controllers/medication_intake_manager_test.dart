@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -11,6 +12,7 @@ import 'package:mockito/mockito.dart';
 import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
+import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
@@ -19,6 +21,7 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/model/supply_item.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
@@ -60,6 +63,72 @@ void main() {
         .thenReturn(false);
     manager = MedicationIntakeManager(mockMedicationIntakeProvider,
         mockSupplyItemProvider, mockPreferencesService);
+  });
+
+  group('plannedSlotsBetween', () {
+    final monday = Date(year: 2026, month: 1, day: 5);
+    final tuesday = Date(year: 2026, month: 1, day: 6);
+    final thursday = Date(year: 2026, month: 1, day: 8);
+    final nextMonday = Date(year: 2026, month: 1, day: 12);
+
+    test('has every intake time of daily schedules', () {
+      // Act
+      final slots = plannedSlotsBetween(
+          aDailyStrategy(intakeTimes: const [morning, evening]),
+          monday,
+          tuesday);
+
+      // Assert
+      expect(slots, [
+        (monday, morning),
+        (monday, evening),
+        (tuesday, morning),
+        (tuesday, evening),
+      ]);
+    });
+
+    test('counts intervals from the first day', () {
+      // Act
+      final slots = plannedSlotsBetween(
+          IntervalDaysSchedule(intervalDays: 3), monday, nextMonday);
+
+      // Assert
+      expect(slots, [
+        (monday, null),
+        (thursday, null),
+        (Date(year: 2026, month: 1, day: 11), null),
+      ]);
+    });
+
+    test('only has the days of weekly schedules', () {
+      // Act
+      final slots = plannedSlotsBetween(
+          aWeeklyStrategy(daysOfWeek: const [1, 4]), monday, nextMonday);
+
+      // Assert
+      expect(slots, [(monday, null), (thursday, null), (nextMonday, null)]);
+    });
+
+    test('only has the day of monthly schedules', () {
+      // Act
+      final slots = plannedSlotsBetween(aMonthlyStrategy(dayOfMonth: 10),
+          monday, Date(year: 2026, month: 3, day: 1));
+
+      // Assert
+      expect(slots, [
+        (Date(year: 2026, month: 1, day: 10), null),
+        (Date(year: 2026, month: 2, day: 10), null),
+      ]);
+    });
+
+    test('is empty for as needed schedules', () {
+      // Act
+      final slots =
+          plannedSlotsBetween(anAsNeededStrategy(), monday, nextMonday);
+
+      // Assert
+      expect(slots, isEmpty);
+    });
   });
 
   group('MedicationIntakeManager', () {
@@ -1786,6 +1855,53 @@ void main() {
 
         // Assert
         expect(suggestion, CustomDeadSpace(Decimal.fromInt(25)));
+      });
+    });
+
+    group('addPastIntakes', () {
+      final from = Date(year: 2026, month: 1, day: 1);
+      final to = Date(year: 2026, month: 1, day: 2);
+
+      test('skips the slots that are already logged', () async {
+        // Arrange
+        final schedule = aMedicationSchedule(
+            scheduling: aDailyStrategy(intakeTimes: const [morning, evening]));
+        when(mockMedicationIntakeProvider.getIntakesForSchedulePlannedOn(
+                schedule.id, from))
+            .thenReturn([aMedicationIntake(time: morning)]);
+
+        // Act
+        final intakes =
+            await manager.addPastIntakes(schedule, from: from, to: to);
+
+        // Assert
+        expect(
+          intakes.map((intake) => (intake.scheduledDate, intake.scheduledTime)),
+          [(from, evening), (to, morning), (to, evening)],
+        );
+        verify(mockMedicationIntakeProvider.addAll(intakes)).called(1);
+      });
+
+      test('gives each intake its own id', () async {
+        // Act
+        final intakes = await manager.addPastIntakes(
+            aMedicationSchedule(scheduling: aDailyStrategy()),
+            from: from,
+            to: to);
+
+        // Assert
+        expect(intakes.map((intake) => intake.id).toSet(), hasLength(2));
+      });
+
+      test('does not use supplies', () async {
+        // Act
+        await manager.addPastIntakes(
+            aMedicationSchedule(scheduling: aDailyStrategy()),
+            from: from,
+            to: to);
+
+        // Assert
+        verifyZeroInteractions(mockSupplyItemProvider);
       });
     });
   });

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -76,6 +77,20 @@ class MedicationIntakeProvider extends ChangeNotifier {
 
   Future<void> add(MedicationIntake intake) async {
     await repository.insert(intake);
+    await fetchIntakes();
+  }
+
+  Future<void> addAll(List<MedicationIntake> intakes) async {
+    for (final intake in intakes) {
+      await repository.insert(intake);
+    }
+    await fetchIntakes();
+  }
+
+  Future<void> deleteAll(List<MedicationIntake> intakes) async {
+    for (final intake in intakes) {
+      await repository.delete(intake.id);
+    }
     await fetchIntakes();
   }
 

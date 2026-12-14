@@ -2,6 +2,7 @@
 // SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 // SPDX-FileContributor: Thomas "Seremptos"
 // SPDX-FileContributor: Lesley Caramella "vani11agirl"
+// SPDX-FileContributor: minipps
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -18,12 +19,43 @@ import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/data/model/scheduling_strategy.dart';
 import 'package:mona/data/providers/supply_item_provider.dart';
 import 'package:mona/services/preferences_service.dart';
 import '../data/model/medication_intake.dart';
 import '../data/providers/medication_intake_provider.dart';
 
 final Decimal microlitersToMilliliters = Decimal.parse('0.001');
+
+/// Planned (date, time) slots of [scheduling] from [from] to [to]. Intervals
+/// are counted from [from], and only daily schedules have a time.
+List<(Date, TimeOfDay?)> plannedSlotsBetween(
+    SchedulingStrategy scheduling, Date from, Date to) {
+  final slots = <(Date, TimeOfDay?)>[];
+  for (var date = from;
+      !date.isAfter(to);
+      date = date.add(const Duration(days: 1))) {
+    final days = date.differenceInDays(from);
+    final months = (date.year - from.year) * 12 + date.month - from.month;
+    final isPlanned = switch (scheduling) {
+      DailySchedule() => true,
+      WeeklySchedule s => s.daysOfWeek.contains(date.weekday),
+      IntervalDaysSchedule s => days % s.intervalDays == 0,
+      DynamicIntervalSchedule s => days % s.intervalDays == 0,
+      MonthlySchedule s =>
+        date.day == s.dayOfMonth && months % s.intervalMonths == 0,
+      AsNeededSchedule() => false,
+    };
+    if (!isPlanned) continue;
+
+    if (scheduling is DailySchedule) {
+      slots.addAll(scheduling.intakeTimes.map((time) => (date, time)));
+    } else {
+      slots.add((date, null));
+    }
+  }
+  return slots;
+}
 
 class MedicationIntakeManager {
   final MedicationIntakeProvider _medicationIntakeProvider;
@@ -90,6 +122,43 @@ class MedicationIntakeManager {
       }
       await itemManager.useDose(medicationItem, takenDose);
     }
+  }
+
+  /// Logs the planned intakes of [schedule] from [from] to [to] that aren't
+  /// logged yet. Supplies aren't touched since these intakes are from before.
+  Future<List<MedicationIntake>> addPastIntakes(MedicationSchedule schedule,
+      {required Date from, required Date to}) async {
+    final timezone = await FlutterTimezone.getLocalTimezone();
+    final intakes = <MedicationIntake>[];
+
+    for (final (date, time)
+        in plannedSlotsBetween(schedule.scheduling, from, to)) {
+      final isLogged = _medicationIntakeProvider
+          .getIntakesForSchedulePlannedOn(schedule.id, date)
+          .any((intake) => intake.scheduledTime == time);
+      if (isLogged) continue;
+
+      final takenDateTime = date
+          .toDateTimeAt(time ?? const TimeOfDay(hour: 12, minute: 0))
+          .toUtc();
+      intakes.add(MedicationIntake(
+        // as if logged when taken, since the default id would clash
+        id: takenDateTime.millisecondsSinceEpoch,
+        takenDose: schedule.dose,
+        scheduledDate: date,
+        scheduledTime: time,
+        takenDateTime: takenDateTime,
+        takenTimeZone: timezone.identifier,
+        scheduleId: schedule.id,
+        molecule: schedule.molecule,
+        administrationRoute: schedule.administrationRoute,
+        ester: schedule.ester,
+        dosingBasis: schedule.dosingBasis,
+      ));
+    }
+
+    await _medicationIntakeProvider.addAll(intakes);
+    return intakes;
   }
 
   Future<void> deleteIntake(MedicationIntake intake) async {
