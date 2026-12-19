@@ -102,6 +102,10 @@ Take control of your hormonal health with Mona, the fully local, open-source app
 
 - For users on estradiol monotherapy, visualize simulated hormone levels over time
 
+The testosterone injection model and its parameters come from
+[HRT-Recorder-PKcomponent-Test](https://github.com/LaoZhong-Mihari/HRT-Recorder-PKcomponent-Test)
+by Mihari ([@LaoZhong-Mihari](https://github.com/LaoZhong-Mihari)), used with her permission.
+
 # Contributing
 
 We welcome pull requests from external contributors! The app is currently under development and any help is appreciated.
