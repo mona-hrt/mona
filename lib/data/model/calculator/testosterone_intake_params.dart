@@ -46,7 +46,8 @@ class TestosteroneIntakeParams {
 // https://github.com/LaoZhong-Mihari/HRT-Recorder-PKcomponent-Test
 const double _testosteroneMw = 288.42;
 
-const Map<Ester, TestosteroneIntakeParams> defaultInjectionParams = {
+const Map<Ester, TestosteroneIntakeParams> defaultTestosteroneInjectionParams =
+    {
   Ester.cypionate: TestosteroneIntakeParams(
     estherMw: 412.61,
     formationFraction: 0.06775603562678995,

@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:collection/collection.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
+import 'package:mona/data/model/calculator/testosterone_intake_params.dart';
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/hormone.dart';
@@ -17,16 +18,27 @@ import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/util/fractional_days.dart';
 
-bool isSimulated(MedicationIntake intake) {
-  if (!intake.isTaken ||
-      intake.molecule != KnownMolecules.estradiol ||
-      !(_isEsterInjection(intake) || _isReleaseRatePatch(intake))) {
-    return false;
-  }
+bool _isEstradiolInjection(MedicationIntake intake) =>
+    intake.molecule == KnownMolecules.estradiol && _isEsterInjection(intake);
 
+bool _isTestosteroneInjection(MedicationIntake intake) =>
+    intake.molecule == KnownMolecules.testosterone &&
+    _isEsterInjection(intake) &&
+    defaultTestosteroneInjectionParams.containsKey(intake.ester);
+
+Hormone? simulatedHormone(MedicationIntake intake) {
+  if (!intake.isTaken) return null;
   final dose = intake.takenDose.toDouble();
-  return dose > 0 && dose.isFinite;
+  if (dose <= 0 || !dose.isFinite) return null;
+
+  if (_isEstradiolInjection(intake) || _isReleaseRatePatch(intake)) {
+    return Hormone.estradiol;
+  }
+  if (_isTestosteroneInjection(intake)) return Hormone.testosterone;
+  return null;
 }
+
+bool isSimulated(MedicationIntake intake) => simulatedHormone(intake) != null;
 
 bool _isEsterInjection(MedicationIntake intake) =>
     intake.administrationRoute == AdministrationRoute.injection &&
@@ -34,7 +46,8 @@ bool _isEsterInjection(MedicationIntake intake) =>
 
 bool _isReleaseRatePatch(MedicationIntake intake) =>
     intake.administrationRoute == AdministrationRoute.patch &&
-    intake.dosingBasis == DosingBasis.releaseRate;
+    intake.dosingBasis == DosingBasis.releaseRate &&
+    intake.molecule == KnownMolecules.estradiol;
 
 final double _inactiveDecay = math.log(1e6);
 const double _equalRatesThreshold = 1e-8;
@@ -142,8 +155,12 @@ class HormoneSimulation {
   final Map<Hormone, List<_SimulationIntake>> _intakes;
 
   HormoneSimulation(
-      List<MedicationIntake> intakes, Map<Ester, IntakeParams> params)
-      : _intakes = {
+    List<MedicationIntake> intakes,
+    Map<Ester, IntakeParams> params, {
+    required double bodyWeight,
+    Map<Ester, TestosteroneIntakeParams> testosteroneParams =
+        defaultTestosteroneInjectionParams,
+  }) : _intakes = {
           Hormone.estradiol: [
             for (final intake in intakes)
               if (isSimulated(intake) && _isEsterInjection(intake))
@@ -157,6 +174,18 @@ class HormoneSimulation {
               for (final intake in intakes)
                 if (isSimulated(intake) && _isReleaseRatePatch(intake)) intake,
             ]),
+          ],
+          Hormone.testosterone: [
+            for (final intake in intakes)
+              if (simulatedHormone(intake) == Hormone.testosterone)
+                for (final depot
+                    in testosteroneParams[intake.ester!]!.depots(bodyWeight))
+                  (
+                    params: depot,
+                    dose: intake.takenDose.toDouble(),
+                    time: intake.takenDateTime!,
+                    daysWorn: null,
+                  ),
           ],
         };
 
