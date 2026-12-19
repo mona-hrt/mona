@@ -261,6 +261,79 @@ void main() {
     });
   });
 
+  group('singleTestosteroneIntakeConcentration', () {
+    final cases = [
+      (
+        ester: Ester.cypionate,
+        dose: 100,
+        day: 1,
+        weight: 70,
+        level: 177.721619
+      ),
+      (
+        ester: Ester.cypionate,
+        dose: 100,
+        day: 7,
+        weight: 70,
+        level: 213.154377
+      ),
+      (ester: Ester.cypionate, dose: 200, day: 3, weight: 70, level: 758),
+      (
+        ester: Ester.enanthate,
+        dose: 100,
+        day: 1,
+        weight: 70,
+        level: 529.622647
+      ),
+      (
+        ester: Ester.enanthate,
+        dose: 100,
+        day: 7,
+        weight: 70,
+        level: 355.191534
+      ),
+      (
+        ester: Ester.enanthate,
+        dose: 100,
+        day: 1,
+        weight: 50,
+        level: 741.471705
+      ),
+      (
+        ester: Ester.undecylate,
+        dose: 1000,
+        day: 7,
+        weight: 70,
+        level: 2757.295200
+      ),
+      (
+        ester: Ester.undecylate,
+        dose: 1000,
+        day: 70,
+        weight: 70,
+        level: 260.710111
+      )
+    ];
+    for (final c in cases) {
+      test(
+          '${c.dose} mg ${c.ester.name} at ${c.weight} kg '
+          'is ${c.level} ng/dL on day ${c.day}', () {
+        // Arrange
+        final intakes = [
+          aSimulatedTestosteroneInjection(
+              ester: c.ester, dose: Decimal.fromInt(c.dose)),
+        ];
+
+        // Act
+        final level = HormoneSimulation(intakes, defaultInjectionParams,
+                bodyWeight: c.weight.toDouble())
+            .levelAt(Hormone.testosterone, simulationDay(c.day.toDouble()));
+
+        // Assert
+        expect(level, closeTo(c.level, 1e-3));
+      });
+    }
+  });
   group('patchConcentration', () {
     // Reference values from estrannaise.js e2Patch3C, 100 µg/day.
     final cases = [
