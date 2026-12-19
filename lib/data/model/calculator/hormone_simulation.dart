@@ -52,7 +52,7 @@ bool _isReleaseRatePatch(MedicationIntake intake) =>
 final double _inactiveDecay = math.log(1e6);
 const double _equalRatesThreshold = 1e-8;
 
-/// Level in pg/mL, [elapsed] days after one injection of [dose] mg.
+/// Level in pg/mL or ng/dL, [elapsed] days after one injection of [dose] mg.
 double singleIntakeConcentration(
     IntakeParams params, double dose, double elapsed) {
   final IntakeParams(:f, :auc, :k1, :k2, :k3) = params;
