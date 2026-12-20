@@ -1,0 +1,22 @@
+Ta kontroll över din hormonhälsa med Mona, en app med öppen källkod som körs helt lokalt och hjälper dig att följa, förstå och hantera din hormonbehandling.
+
+Det här skiljer Mona från andra appar
+
+- Helt privat: Alla dina data stannar på din enhet. Inget skickas till servrar.
+- Öppen källkod: Appens källkod är helt öppen, vilket ger största möjliga insyn och möjlighet för gemenskapen att bidra.
+- Gratis för alltid: Inga prenumerationer eller premiumfunktioner. Mona är gratis för alla.
+
+Läkemedelspåminnelser:
+
+- Lägg till dina läkemedelsscheman
+- Få detaljerad information om varje kommande dos (mängd, datum, sida, missade doser)
+- Få aviseringar så att du inte missar någon dos
+
+Hantera ditt läkemedelslager effektivt:
+
+- Håll reda på lagret av varje läkemedel
+- Mängderna uppdateras automatiskt vid varje intag
+
+Diagram över hormonnivåer:
+
+- Om du använder enbart estradiol kan du visa simulerade hormonnivåer över tid
