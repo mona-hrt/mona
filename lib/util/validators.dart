@@ -23,6 +23,15 @@ String? positiveDecimal(String? value) {
       : null;
 }
 
+String? validateBodyWeight(String? value) {
+  final weight = value.toDecimalOrNull;
+  if (weight == null) return t.requiredField;
+  if (weight < Decimal.fromInt(10) || weight > Decimal.fromInt(700)) {
+    return t.bodyWeightRange(min: '10', max: '700');
+  }
+  return null;
+}
+
 String? strictlyPositiveInt(String? value) {
   if (value.isEmpty) return null;
 

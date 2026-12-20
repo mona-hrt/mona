@@ -6,6 +6,7 @@
 
 import 'dart:io';
 
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -25,8 +26,10 @@ import 'package:mona/ui/views/home/settings/secret_settings_page.dart';
 import 'package:mona/ui/views/home/settings/theme_page.dart';
 import 'package:mona/ui/views/home/settings/time_on_hrt_page.dart';
 import 'package:mona/ui/views/home/settings/units_page.dart';
+import 'package:mona/ui/widgets/number_input_dialog.dart';
 import 'package:mona/ui/widgets/switch_tile.dart';
 import 'package:mona/ui/widgets/tappable_list_tile.dart';
+import 'package:mona/util/validators.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
@@ -283,6 +286,35 @@ class _SettingsPageState extends State<SettingsPage>
                 onTap: () {
                   Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (context) => UnitsPage()));
+                },
+              ),
+              TappableListTile(
+                title: t.bodyWeight,
+                subtitle: preferencesService.bodyWeight == null
+                    ? t.bodyWeightNotSet(weight: '70')
+                    : '${Decimal.parse('${preferencesService.bodyWeight}')} ${t.unitKilogram}',
+                trailing: preferencesService.bodyWeight == null
+                    ? const Icon(Symbols.edit_rounded)
+                    : IconButton(
+                        icon: const Icon(Symbols.close_rounded),
+                        tooltip: t.clear,
+                        onPressed: () => preferencesService.setBodyWeight(null),
+                      ),
+                onTap: () async {
+                  final value = await showDialog<Decimal>(
+                    context: context,
+                    builder: (_) => NumberInputDialog(
+                      title: t.bodyWeight,
+                      suffix: t.unitKilogram,
+                      initialValue: preferencesService.bodyWeight == null
+                          ? null
+                          : Decimal.parse('${preferencesService.bodyWeight}'),
+                      validator: validateBodyWeight,
+                    ),
+                  );
+                  if (value != null) {
+                    await preferencesService.setBodyWeight(value.toDouble());
+                  }
                 },
               ),
               TappableListTile(
