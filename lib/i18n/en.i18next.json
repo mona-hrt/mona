@@ -208,7 +208,7 @@
   "concentration": "Concentration",
   "bodyWeight": "Body weight",
   "bodyWeightNotSet": "Not set. Testosterone levels calculator will use {{weight}} kg by default.",
-  "bodyWeightRange": "Enter your weight from {{min}} to {{max}} kg",
+  "bodyWeightRange": "Enter your weight. ({{min}} to {{max}} kg)",
   "dosePerUnitLabel": "Dose per {{unit}}",
   "editItem": "Edit item",
   "usedAmount": "Used amount",
