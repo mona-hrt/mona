@@ -26,25 +26,29 @@ extension BloodTestLookup on List<BloodTest> {
 }
 
 class GraphCalculator {
-  double totalConcentrationAtTime(
-      DateTime t, List<MedicationIntake> intakes, EstradiolUnit unit,
+  double totalConcentrationAtTime(DateTime t, List<MedicationIntake> intakes,
+      EstradiolUnit unit, Decimal bodyWeight,
       {double factor = 1.0}) {
     if (intakes.isEmpty) return 0.0;
 
     return _levelAt(
-            HormoneSimulation(intakes, defaultInjectionParams), t, unit) *
+            HormoneSimulation(intakes, defaultInjectionParams,
+                bodyWeight: bodyWeight),
+            t,
+            unit) *
         factor;
   }
 
   List<FlSpot> generateLevelsSpots(
-      List<MedicationIntake> intakes, EstradiolUnit unit,
+      List<MedicationIntake> intakes, EstradiolUnit unit, Decimal bodyWeight,
       {double factor = 1.0,
       required DateTime tMin,
       required DateTime tMax,
       int numPoints = 1000}) {
     if (intakes.isEmpty) return <FlSpot>[];
 
-    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
+    final simulation = HormoneSimulation(intakes, defaultInjectionParams,
+        bodyWeight: bodyWeight);
     final List<math.Point> points = [];
 
     for (int i = 0; i <= numPoints; i++) {
