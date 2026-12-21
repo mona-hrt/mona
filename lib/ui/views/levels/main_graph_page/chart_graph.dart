@@ -12,6 +12,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/hormone.dart';
+import 'package:mona/data/model/level_unit.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
@@ -43,12 +45,13 @@ class MainGraph extends StatefulWidget {
   final DateTime startDate;
   final DateTime endDate;
   final bool isPanning;
+  final Hormone hormone;
 
-  MainGraph({
-    required this.startDate,
-    required this.endDate,
-    this.isPanning = false,
-  });
+  MainGraph(
+      {required this.startDate,
+      required this.endDate,
+      this.isPanning = false,
+      required this.hormone});
 
   @override
   State<MainGraph> createState() => _MainGraphState();
@@ -57,6 +60,7 @@ class MainGraph extends StatefulWidget {
 class _MainGraphState extends State<MainGraph> {
   double? _lastMaxY;
   double? _lastMinY;
+  Hormone get hormone => widget.hormone;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +69,7 @@ class _MainGraphState extends State<MainGraph> {
     final doCalibration = preferencesProvider.calibrationEnabled;
     final bloodTestProvider = context.watch<BloodTestProvider>();
     final theme = Theme.of(context);
-    final unit = preferencesProvider.estradiolUnit;
+    final unit = levelUnit(hormone, preferencesProvider);
 
     if (medicationIntakeProvider.plottableIntakes.isEmpty) {
       return SizedBox.shrink();
@@ -76,17 +80,24 @@ class _MainGraphState extends State<MainGraph> {
     final double tMin = chartX(widget.startDate);
     final double tMax = chartX(widget.endDate);
 
+    final bodyWeight = preferencesProvider.bodyWeight;
+
     final intakes = medicationIntakeProvider.intakes;
     List<BloodTest> bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
-    final factor = calculateFactor(bloodTests, intakes, doCalibration);
-    final List<FlSpot> spots = GraphCalculator().generateLevelsSpots(
+    final factor = calculateFactor(bloodTests, intakes, hormone,
+        doCalibration: doCalibration, bodyWeight: bodyWeight!);
+    final List<FlSpot> spots =
+        GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+            .generateLevelsSpots(
       intakes,
       unit,
       factor: factor,
       tMin: widget.startDate,
       tMax: widget.endDate,
     );
-    final List<FlSpot> bloodSpots = GraphCalculator().generateBloodSpots(
+    final List<FlSpot> bloodSpots =
+        GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+            .generateBloodSpots(
       bloodTests,
       unit,
       tMin: widget.startDate,
@@ -95,8 +106,10 @@ class _MainGraphState extends State<MainGraph> {
     FlSpot? todaySpot;
 
     if (tNow >= tMin && tNow <= tMax) {
-      final todayConcentration = GraphCalculator()
-          .totalConcentrationAtTime(now, intakes, unit, factor: factor);
+      final todayConcentration =
+          GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+              .totalConcentrationAtTime(now, intakes, unit, bodyWeight,
+                  factor: factor);
       todaySpot = FlSpot(tNow, todayConcentration);
     }
 
@@ -260,7 +273,7 @@ class _MainGraphState extends State<MainGraph> {
               text =
                   '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(unit.decimalsToDisplay + 1))} ${unit.localizedName}';
             } else {
-              final comparison = bloodTests.comparisonAt(spot.x);
+              final comparison = bloodTests.comparisonAt(spot.x, hormone);
               text =
                   '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(unit.decimalsToDisplay + 1)}')} ${unit.localizedName}';
             }

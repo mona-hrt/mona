@@ -6,6 +6,8 @@ import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/hormone.dart';
+import 'package:mona/data/model/level_unit.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
@@ -14,8 +16,9 @@ import 'package:mona/ui/views/levels/graph_calculator.dart';
 import '../../../fixtures.dart';
 
 void main() {
-  final calculator = GraphCalculator();
-  const unit = EstradiolUnit.pg_mL;
+  final LevelUnit pgPerMl = (name: 'pg/mL', decimals: 0, fromModel: (v) => v);
+  final calculator = GraphCalculator(Hormone.estradiol, pgPerMl,
+      bodyWeight: Decimal.parse("70.0"));
 
   MedicationIntake intakeAt(double day) =>
       aSimulatedInjection(day: day, dose: Decimal.fromInt(5));
@@ -24,7 +27,7 @@ void main() {
     test('is zero before the injection', () {
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(-1.0), [intakeAt(0.0)], unit);
+          simulationDay(-1.0), [intakeAt(0.0)], pgPerMl);
 
       // Assert
       expect(concentration, 0.0);
@@ -42,7 +45,10 @@ void main() {
     test('sums the contribution of multiple injections', () {
       // Act
       final single = calculator.totalConcentrationAtTime(
-          simulationDay(2.0), [intakeAt(0.0)], unit);
+        simulationDay(2.0),
+        [intakeAt(0.0)],
+        unit,
+      );
       final two = calculator.totalConcentrationAtTime(
           simulationDay(2.0), [intakeAt(0.0), intakeAt(0.0)], unit);
 

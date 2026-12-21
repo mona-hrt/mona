@@ -8,7 +8,6 @@
 import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
-import 'package:decimal/decimal.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/intake_params.dart';
 import 'package:mona/data/model/calculator/testosterone_intake_params.dart';
@@ -158,7 +157,7 @@ class HormoneSimulation {
   HormoneSimulation(
     List<MedicationIntake> intakes,
     Map<Ester, IntakeParams> params, {
-    required Decimal bodyWeight,
+    required double bodyWeight,
     Map<Ester, TestosteroneIntakeParams> testosteroneParams =
         defaultTestosteroneInjectionParams,
   }) : _intakes = {
