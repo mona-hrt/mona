@@ -18,3 +18,8 @@ double calculateFactor(
           minModel: 10.0)
       .factor;
 }
+
+double minModel(Hormone hormone) => switch (hormone) {
+      Hormone.estradiol => 10.0, // pg/mL
+      Hormone.testosterone => 20.0, // ng/dL
+    };
