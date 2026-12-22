@@ -4,6 +4,7 @@
 
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/ester_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -35,6 +36,11 @@ String localizedUnitString(String unit) {
       return unit;
   }
 }
+
+String levelsTitle(Hormone hormone) => switch (hormone) {
+      Hormone.estradiol => t.estradiolLevelsTitle,
+      Hormone.testosterone => t.testosteroneLevelsTitle,
+    };
 
 String? _compoundMedicationDisplayName(Molecule molecule, Ester ester) {
   if (molecule == KnownMolecules.estradiol) {
