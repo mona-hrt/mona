@@ -7,22 +7,18 @@
 import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
-import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:mona/data/model/blood_test.dart';
 import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/level_unit.dart';
-import 'package:mona/data/model/units.dart';
 import 'package:mona/data/providers/blood_test_provider.dart';
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/build_context_extensions.dart';
-import 'package:mona/i18n/helpers/units_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/constants/dimensions.dart';
-import 'package:mona/ui/extensions/estradiol_unit_precision.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
 import 'package:mona/ui/views/levels/graph_calculator.dart';
 import 'package:mona/ui/views/levels/level_calibration.dart';
@@ -30,7 +26,8 @@ import 'package:provider/provider.dart';
 
 class _ChartConstants {
   static const double maxYPadding = 1.1;
-  static const int maxYClampPgMl = 50;
+  static const int maxYClampPgMlE = 50;
+  static const int maxYClampPgMlT = 100;
   static const double labelFontSize = 12;
   static const double titleFontSize = 14;
   static const double axesPadding = 8.0;
@@ -87,16 +84,17 @@ class _MainGraphState extends State<MainGraph> {
     final factor = calculateFactor(bloodTests, intakes, hormone,
         doCalibration: doCalibration, bodyWeight: bodyWeight!);
     final List<FlSpot> spots =
-        GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+        GraphCalculator(hormone, unit, bodyWeight: bodyWeight)
             .generateLevelsSpots(
       intakes,
       unit,
+      bodyWeight,
       factor: factor,
       tMin: widget.startDate,
       tMax: widget.endDate,
     );
     final List<FlSpot> bloodSpots =
-        GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+        GraphCalculator(hormone, unit, bodyWeight: bodyWeight)
             .generateBloodSpots(
       bloodTests,
       unit,
@@ -107,7 +105,7 @@ class _MainGraphState extends State<MainGraph> {
 
     if (tNow >= tMin && tNow <= tMax) {
       final todayConcentration =
-          GraphCalculator(hormone, unit, bodyWeight: bodyWeight!)
+          GraphCalculator(hormone, unit, bodyWeight: bodyWeight)
               .totalConcentrationAtTime(now, intakes, unit, bodyWeight,
                   factor: factor);
       todaySpot = FlSpot(tNow, todayConcentration);
@@ -119,9 +117,9 @@ class _MainGraphState extends State<MainGraph> {
     final double dataMinY = [...spots, ...bloodSpots]
         .map((s) => s.y)
         .fold(double.infinity, math.min);
-    final double maxYClamp = EstradiolUnit.pg_mL
-        .convert(Decimal.fromInt(_ChartConstants.maxYClampPgMl), unit)
-        .toDouble();
+    final double maxYClamp = hormone == Hormone.estradiol
+        ? unit.fromModel(_ChartConstants.maxYClampPgMlE.toDouble())
+        : unit.fromModel(_ChartConstants.maxYClampPgMlT.toDouble());
     final double computedMaxY = math.max(dataMaxY, maxYClamp);
     final double maxY =
         widget.isPanning ? (_lastMaxY ?? computedMaxY) : computedMaxY;
@@ -138,7 +136,7 @@ class _MainGraphState extends State<MainGraph> {
               right: _ChartConstants.axesPadding, left: 2),
           child: RotatedBox(
             quarterTurns: -1,
-            child: Text('${t.concentration} (${unit.localizedName})',
+            child: Text('${t.concentration} (${unit.name})',
                 style:
                     const TextStyle(fontSize: _ChartConstants.titleFontSize)),
           ),
@@ -193,11 +191,11 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   ExtraLinesData? _buildTodayVerticalLine(ThemeData theme, FlSpot? todaySpot,
-      double nowX, EstradiolUnit unit, TextDirection textDirection) {
+      double nowX, LevelUnit unit, TextDirection textDirection) {
     if (todaySpot == null) return null;
 
     final nowLabel =
-        '${t.chartNowConcentration(value: todaySpot.y.toStringAsFixed(unit.decimalsToDisplay))} ${unit.localizedName}';
+        '${t.chartNowConcentration(value: todaySpot.y.toStringAsFixed(unit.decimals))} ${unit.name}';
 
     return ExtraLinesData(
       verticalLines: [
@@ -245,7 +243,7 @@ class _MainGraphState extends State<MainGraph> {
   }
 
   LineTouchData _buildLineTouchData(BuildContext context, ThemeData theme,
-      EstradiolUnit unit, List<BloodTest> bloodTests) {
+      LevelUnit unit, List<BloodTest> bloodTests) {
     return LineTouchData(
       getTouchedSpotIndicator: (barData, spotIndexes) {
         return spotIndexes.map((index) {
@@ -271,11 +269,11 @@ class _MainGraphState extends State<MainGraph> {
             String text;
             if (spot.barIndex == 0) {
               text =
-                  '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(unit.decimalsToDisplay + 1))} ${unit.localizedName}';
+                  '${t.chartLevelTooltip(date: _getDateLabel(spot.x, context), level: spot.y.toStringAsFixed(unit.decimals + 1))} ${unit.name}';
             } else {
               final comparison = bloodTests.comparisonAt(spot.x, hormone);
               text =
-                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(unit.decimalsToDisplay + 1)}')} ${unit.localizedName}';
+                  '${t.chartBloodTestLevelTooltip(date: _getDateLabel(spot.x, context), level: '${comparison.prefix}${spot.y.toStringAsFixed(unit.decimals + 1)}')} ${unit.name}';
             }
             return LineTooltipItem(
               text,
@@ -290,7 +288,7 @@ class _MainGraphState extends State<MainGraph> {
     );
   }
 
-  FlTitlesData _buildTitlesData(BuildContext context, EstradiolUnit unit) {
+  FlTitlesData _buildTitlesData(BuildContext context, LevelUnit unit) {
     return FlTitlesData(
       show: true,
       bottomTitles: AxisTitles(
@@ -319,7 +317,7 @@ class _MainGraphState extends State<MainGraph> {
           showTitles: true,
           reservedSize: _ChartConstants.leftReservedSize,
           getTitlesWidget: (value, meta) {
-            return Text(value.toStringAsFixed(unit.decimalsToDisplay),
+            return Text(value.toStringAsFixed(unit.decimals),
                 style:
                     const TextStyle(fontSize: _ChartConstants.labelFontSize));
           },
