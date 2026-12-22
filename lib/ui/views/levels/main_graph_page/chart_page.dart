@@ -5,6 +5,7 @@
 
 import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
+import 'package:mona/data/model/hormone.dart';
 
 import 'package:mona/data/providers/medication_intake_provider.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -19,6 +20,9 @@ import 'package:mona/ui/widgets/minute_ticker.dart';
 import 'package:provider/provider.dart';
 
 class ChartPage extends StatefulWidget {
+  final Hormone hormone;
+  ChartPage({required this.hormone});
+
   @override
   State<ChartPage> createState() => _ChartPageState();
 }
@@ -77,6 +81,7 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
                             startDate: dayBoundaries.$1,
                             endDate: dayBoundaries.$2,
                             isPanning: _isPanning,
+                            hormone: widget.hormone,
                           ),
                         );
                       },
