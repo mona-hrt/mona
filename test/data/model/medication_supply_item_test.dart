@@ -10,6 +10,7 @@ import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/i18n/translations.g.dart';
 
 MedicationSupplyItem makeMed({
   int id = 1,
@@ -321,6 +322,18 @@ void main() {
             'route': AdministrationRoute.oral,
             'value': null,
             'expected': isNull,
+          },
+          {
+            'molecule': KnownMolecules.testosterone,
+            'route': AdministrationRoute.injection,
+            'value': null,
+            'expected': t.requiredField,
+          },
+          {
+            'molecule': KnownMolecules.testosterone,
+            'route': AdministrationRoute.gel,
+            'value': null,
+            'expected': null,
           },
         ];
 

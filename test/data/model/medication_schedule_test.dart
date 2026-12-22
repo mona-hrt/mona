@@ -7,6 +7,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/molecule.dart';
+import 'package:mona/i18n/translations.g.dart';
 
 void main() {
   group('MedicationSchedule', () {
@@ -41,6 +42,18 @@ void main() {
           'route': AdministrationRoute.oral,
           'value': null,
           'expected': isNull,
+        },
+        {
+          'molecule': KnownMolecules.testosterone,
+          'route': AdministrationRoute.injection,
+          'value': null,
+          'expected': t.requiredField,
+        },
+        {
+          'molecule': KnownMolecules.testosterone,
+          'route': AdministrationRoute.gel,
+          'value': null,
+          'expected': null,
         },
       ];
 
