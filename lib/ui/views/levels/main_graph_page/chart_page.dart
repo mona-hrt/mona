@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/hormone.dart';
 
 import 'package:mona/data/providers/medication_intake_provider.dart';
-import 'package:mona/i18n/translations.g.dart';
+import 'package:mona/i18n/helpers/molecule_l10n.dart';
 import 'package:mona/ui/constants/dimensions.dart';
 
 import 'package:mona/ui/views/levels/main_graph_page/chart_date_buttons.dart';
@@ -31,14 +31,13 @@ class _ChartPageState extends State<ChartPage> with MinuteTicker {
   LevelDuration _duration = LevelDuration.twoWeeks;
   DateTime targetDate = clock.now().subtract(const Duration(days: 2));
   bool _isPanning = false;
-
   @override
   Widget build(BuildContext context) {
     final dayBoundaries = _dayBoundaries();
-
+    final hormone = widget.hormone;
     return LiquidGlassBottomClamp(
       child: Scaffold(
-        appBar: AppBar(title: Text(t.estradiolLevelsTitle)),
+        appBar: AppBar(title: Text(levelsTitle(hormone))),
         body: Consumer<MedicationIntakeProvider>(
             builder: (context, medicationIntakeProvider, child) {
           return SafeArea(
