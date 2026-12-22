@@ -33,6 +33,11 @@ class BloodTestProvider extends ChangeNotifier {
   List<BloodTest> get testosteroneTestsSortedDesc =>
       _bloodTestsSortedDesc.where((t) => t.testosteroneLevels != null).toList();
 
+  List<BloodTest> testSortedDesc(Hormone hormone) =>
+      hormone == Hormone.estradiol
+          ? estradiolTestsSortedDesc
+          : testosteroneTestsSortedDesc;
+
   UnitValue<EstradiolUnit>? latestEstradiolLevel(EstradiolUnit unit) {
     final latest = _bloodTestsSortedDesc
         .firstWhereOrNull((t) => t.estradiolLevels != null)

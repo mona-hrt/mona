@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/calculator/hormone_simulation.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/services/repository.dart';
 
@@ -40,6 +41,12 @@ class MedicationIntakeProvider extends ChangeNotifier {
 
   List<MedicationIntake> get plottableIntakes =>
       _intakes.where(isSimulated).toList();
+
+  List<Hormone> get plottableHormones => [
+        for (final hormone in Hormone.values)
+          if (_intakes.any((intake) => simulatedHormone(intake) == hormone))
+            hormone,
+      ];
 
   Future<void> _init() async {
     _intakes = await repository.getAll();
