@@ -198,12 +198,12 @@ mixin PresetPlacementMappable {
   }
 
   PresetPlacementCopyWith<PresetPlacement, PresetPlacement, PresetPlacement>
-      get copyWith =>
-          _PresetPlacementCopyWithImpl<PresetPlacement, PresetPlacement>(
-            this as PresetPlacement,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _PresetPlacementCopyWithImpl<PresetPlacement, PresetPlacement>(
+        this as PresetPlacement,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return PresetPlacementMapper.ensureInitialized().stringifyValue(
@@ -260,8 +260,7 @@ class _PresetPlacementCopyWithImpl<$R, $Out>
   @override
   PresetPlacementCopyWith<$R2, PresetPlacement, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _PresetPlacementCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _PresetPlacementCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class CustomPlacementMapper extends SubClassMapperBase<CustomPlacement> {
@@ -324,12 +323,12 @@ mixin CustomPlacementMappable {
   }
 
   CustomPlacementCopyWith<CustomPlacement, CustomPlacement, CustomPlacement>
-      get copyWith =>
-          _CustomPlacementCopyWithImpl<CustomPlacement, CustomPlacement>(
-            this as CustomPlacement,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _CustomPlacementCopyWithImpl<CustomPlacement, CustomPlacement>(
+        this as CustomPlacement,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return CustomPlacementMapper.ensureInitialized().stringifyValue(
@@ -386,6 +385,6 @@ class _CustomPlacementCopyWithImpl<$R, $Out>
   @override
   CustomPlacementCopyWith<$R2, CustomPlacement, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _CustomPlacementCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _CustomPlacementCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

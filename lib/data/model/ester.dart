@@ -16,4 +16,5 @@ enum Ester {
   undecylate,
   benzoate,
   cypionateSuspension,
+  proprionate,
 }

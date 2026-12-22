@@ -227,14 +227,20 @@ class ConsumableSupplyItemMapper
 mixin ConsumableSupplyItemMappable {
   String toJson();
   Map<String, dynamic> toMap();
-  ConsumableSupplyItemCopyWith<ConsumableSupplyItem, ConsumableSupplyItem,
-      ConsumableSupplyItem> get copyWith;
+  ConsumableSupplyItemCopyWith<
+    ConsumableSupplyItem,
+    ConsumableSupplyItem,
+    ConsumableSupplyItem
+  >
+  get copyWith;
 }
 
 abstract class ConsumableSupplyItemCopyWith<
-    $R,
-    $In extends ConsumableSupplyItem,
-    $Out> implements SupplyItemCopyWith<$R, $In, $Out> {
+  $R,
+  $In extends ConsumableSupplyItem,
+  $Out
+>
+    implements SupplyItemCopyWith<$R, $In, $Out> {
   @override
   $R call({int? id, String? name, int? amount});
   ConsumableSupplyItemCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(
@@ -372,22 +378,21 @@ class _SyringeCopyWithImpl<$R, $Out>
     String? name,
     int? amount,
     Object? syringeType = $none,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (name != null) #name: name,
-          if (amount != null) #amount: amount,
-          if (syringeType != $none) #syringeType: syringeType,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (name != null) #name: name,
+      if (amount != null) #amount: amount,
+      if (syringeType != $none) #syringeType: syringeType,
+    }),
+  );
   @override
   Syringe $make(CopyWithData data) => Syringe(
-        id: data.get(#id, or: $value.id),
-        name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
-        syringeType: data.get(#syringeType, or: $value.syringeType),
-      );
+    id: data.get(#id, or: $value.id),
+    name: data.get(#name, or: $value.name),
+    amount: data.get(#amount, or: $value.amount),
+    syringeType: data.get(#syringeType, or: $value.syringeType),
+  );
 
   @override
   SyringeCopyWith<$R2, Syringe, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
@@ -511,22 +516,21 @@ class _NeedleCopyWithImpl<$R, $Out> extends ClassCopyWithBase<$R, Needle, $Out>
     String? name,
     int? amount,
     Object? needleType = $none,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (name != null) #name: name,
-          if (amount != null) #amount: amount,
-          if (needleType != $none) #needleType: needleType,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (name != null) #name: name,
+      if (amount != null) #amount: amount,
+      if (needleType != $none) #needleType: needleType,
+    }),
+  );
   @override
   Needle $make(CopyWithData data) => Needle(
-        id: data.get(#id, or: $value.id),
-        name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
-        needleType: data.get(#needleType, or: $value.needleType),
-      );
+    id: data.get(#id, or: $value.id),
+    name: data.get(#name, or: $value.name),
+    amount: data.get(#amount, or: $value.amount),
+    needleType: data.get(#needleType, or: $value.needleType),
+  );
 
   @override
   NeedleCopyWith<$R2, Needle, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t) =>
@@ -613,12 +617,12 @@ mixin OtherSupplyItemMappable {
   }
 
   OtherSupplyItemCopyWith<OtherSupplyItem, OtherSupplyItem, OtherSupplyItem>
-      get copyWith =>
-          _OtherSupplyItemCopyWithImpl<OtherSupplyItem, OtherSupplyItem>(
-            this as OtherSupplyItem,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _OtherSupplyItemCopyWithImpl<OtherSupplyItem, OtherSupplyItem>(
+        this as OtherSupplyItem,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return OtherSupplyItemMapper.ensureInitialized().stringifyValue(
@@ -676,26 +680,25 @@ class _OtherSupplyItemCopyWithImpl<$R, $Out>
     String? name,
     int? amount,
     OtherSupplyType? otherSupplyType,
-  }) =>
-      $apply(
-        FieldCopyWithData({
-          if (id != $none) #id: id,
-          if (name != null) #name: name,
-          if (amount != null) #amount: amount,
-          if (otherSupplyType != null) #otherSupplyType: otherSupplyType,
-        }),
-      );
+  }) => $apply(
+    FieldCopyWithData({
+      if (id != $none) #id: id,
+      if (name != null) #name: name,
+      if (amount != null) #amount: amount,
+      if (otherSupplyType != null) #otherSupplyType: otherSupplyType,
+    }),
+  );
   @override
   OtherSupplyItem $make(CopyWithData data) => OtherSupplyItem(
-        id: data.get(#id, or: $value.id),
-        name: data.get(#name, or: $value.name),
-        amount: data.get(#amount, or: $value.amount),
-        otherSupplyType: data.get(#otherSupplyType, or: $value.otherSupplyType),
-      );
+    id: data.get(#id, or: $value.id),
+    name: data.get(#name, or: $value.name),
+    amount: data.get(#amount, or: $value.amount),
+    otherSupplyType: data.get(#otherSupplyType, or: $value.otherSupplyType),
+  );
 
   @override
   OtherSupplyItemCopyWith<$R2, OtherSupplyItem, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _OtherSupplyItemCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _OtherSupplyItemCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

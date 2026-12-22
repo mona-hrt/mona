@@ -122,22 +122,22 @@ class _MoleculeCopyWithImpl<$R, $Out>
       MoleculeMapper.ensureInitialized();
   @override
   $R call({String? name, String? massUnit, Object? rateUnit = $none}) => $apply(
-        FieldCopyWithData({
-          if (name != null) #name: name,
-          if (massUnit != null) #massUnit: massUnit,
-          if (rateUnit != $none) #rateUnit: rateUnit,
-        }),
-      );
+    FieldCopyWithData({
+      if (name != null) #name: name,
+      if (massUnit != null) #massUnit: massUnit,
+      if (rateUnit != $none) #rateUnit: rateUnit,
+    }),
+  );
   @override
   Molecule $make(CopyWithData data) => Molecule(
-        name: data.get(#name, or: $value.name),
-        massUnit: data.get(#massUnit, or: $value.massUnit),
-        rateUnit: data.get(#rateUnit, or: $value.rateUnit),
-      );
+    name: data.get(#name, or: $value.name),
+    massUnit: data.get(#massUnit, or: $value.massUnit),
+    rateUnit: data.get(#rateUnit, or: $value.rateUnit),
+  );
 
   @override
   MoleculeCopyWith<$R2, Molecule, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _MoleculeCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _MoleculeCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+

@@ -183,7 +183,8 @@ class UnitValueMapper extends ClassMapperBase<UnitValue> {
   @override
   final String id = 'UnitValue';
   @override
-  Function get typeFactory => <U extends Unit<dynamic>>(f) => f<UnitValue<U>>();
+  Function get typeFactory =>
+      <U extends Unit<dynamic>>(f) => f<UnitValue<U>>();
 
   static Decimal _$value(UnitValue v) => v.value;
   static const Field<UnitValue, Decimal> _f$value = Field('value', _$value);
@@ -277,8 +278,13 @@ extension UnitValueValueCopy<$R, $Out, U extends Unit<dynamic>>
       $base.as((v, t, t2) => _UnitValueCopyWithImpl<$R, $Out, U>(v, t, t2));
 }
 
-abstract class UnitValueCopyWith<$R, $In extends UnitValue<U>, $Out,
-    U extends Unit<dynamic>> implements ClassCopyWith<$R, $In, $Out> {
+abstract class UnitValueCopyWith<
+  $R,
+  $In extends UnitValue<U>,
+  $Out,
+  U extends Unit<dynamic>
+>
+    implements ClassCopyWith<$R, $In, $Out> {
   $R call({Decimal? value, U? unit, ValueComparison? comparison});
   UnitValueCopyWith<$R2, $In, $Out2, U> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
@@ -293,22 +299,22 @@ class _UnitValueCopyWithImpl<$R, $Out, U extends Unit<dynamic>>
       UnitValueMapper.ensureInitialized();
   @override
   $R call({Decimal? value, U? unit, ValueComparison? comparison}) => $apply(
-        FieldCopyWithData({
-          if (value != null) #value: value,
-          if (unit != null) #unit: unit,
-          if (comparison != null) #comparison: comparison,
-        }),
-      );
+    FieldCopyWithData({
+      if (value != null) #value: value,
+      if (unit != null) #unit: unit,
+      if (comparison != null) #comparison: comparison,
+    }),
+  );
   @override
   UnitValue<U> $make(CopyWithData data) => UnitValue(
-        data.get(#value, or: $value.value),
-        data.get(#unit, or: $value.unit),
-        comparison: data.get(#comparison, or: $value.comparison),
-      );
+    data.get(#value, or: $value.value),
+    data.get(#unit, or: $value.unit),
+    comparison: data.get(#comparison, or: $value.comparison),
+  );
 
   @override
   UnitValueCopyWith<$R2, UnitValue<U>, $Out2, U> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _UnitValueCopyWithImpl<$R2, $Out2, U>($value, $cast, t);
+  ) => _UnitValueCopyWithImpl<$R2, $Out2, U>($value, $cast, t);
 }
+

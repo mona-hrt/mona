@@ -174,12 +174,12 @@ mixin PresetDeadSpaceMappable {
   }
 
   PresetDeadSpaceCopyWith<PresetDeadSpace, PresetDeadSpace, PresetDeadSpace>
-      get copyWith =>
-          _PresetDeadSpaceCopyWithImpl<PresetDeadSpace, PresetDeadSpace>(
-            this as PresetDeadSpace,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _PresetDeadSpaceCopyWithImpl<PresetDeadSpace, PresetDeadSpace>(
+        this as PresetDeadSpace,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return PresetDeadSpaceMapper.ensureInitialized().stringifyValue(
@@ -236,8 +236,7 @@ class _PresetDeadSpaceCopyWithImpl<$R, $Out>
   @override
   PresetDeadSpaceCopyWith<$R2, PresetDeadSpace, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _PresetDeadSpaceCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _PresetDeadSpaceCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
 
 class CustomDeadSpaceMapper extends SubClassMapperBase<CustomDeadSpace> {
@@ -301,12 +300,12 @@ mixin CustomDeadSpaceMappable {
   }
 
   CustomDeadSpaceCopyWith<CustomDeadSpace, CustomDeadSpace, CustomDeadSpace>
-      get copyWith =>
-          _CustomDeadSpaceCopyWithImpl<CustomDeadSpace, CustomDeadSpace>(
-            this as CustomDeadSpace,
-            $identity,
-            $identity,
-          );
+  get copyWith =>
+      _CustomDeadSpaceCopyWithImpl<CustomDeadSpace, CustomDeadSpace>(
+        this as CustomDeadSpace,
+        $identity,
+        $identity,
+      );
   @override
   String toString() {
     return CustomDeadSpaceMapper.ensureInitialized().stringifyValue(
@@ -363,6 +362,6 @@ class _CustomDeadSpaceCopyWithImpl<$R, $Out>
   @override
   CustomDeadSpaceCopyWith<$R2, CustomDeadSpace, $Out2> $chain<$R2, $Out2>(
     Then<$Out2, $R2> t,
-  ) =>
-      _CustomDeadSpaceCopyWithImpl<$R2, $Out2>($value, $cast, t);
+  ) => _CustomDeadSpaceCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
+
