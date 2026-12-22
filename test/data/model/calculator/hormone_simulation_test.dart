@@ -33,9 +33,8 @@ void main() {
       };
 
       // Act
-      final level =
-          HormoneSimulation(intakes, params, bodyWeight: Decimal.parse('70.0'))
-              .levelAt(Hormone.estradiol, simulationDay(1.6922));
+      final level = HormoneSimulation(intakes, params, bodyWeight: 70.0)
+          .levelAt(Hormone.estradiol, simulationDay(1.6922));
 
       // Assert
       expect(level, closeTo(2 * 73.509, 1e-3));
@@ -52,9 +51,9 @@ void main() {
       ];
 
       // Act
-      final level = HormoneSimulation(intakes, defaultInjectionParams,
-              bodyWeight: Decimal.parse('70.0'))
-          .levelAt(Hormone.estradiol, simulationDay(1.6922));
+      final level =
+          HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0)
+              .levelAt(Hormone.estradiol, simulationDay(1.6922));
 
       // Assert
       expect(level, closeTo(73.509, 1e-3));
@@ -65,9 +64,9 @@ void main() {
       final intakes = [aSimulatedPatch(day: 0.0), aSimulatedPatch(day: 3.5)];
 
       // Act
-      final level = HormoneSimulation(intakes, defaultInjectionParams,
-              bodyWeight: Decimal.parse('70.0'))
-          .levelAt(Hormone.estradiol, simulationDay(4.0));
+      final level =
+          HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0)
+              .levelAt(Hormone.estradiol, simulationDay(4.0));
 
       // Assert
       expect(
@@ -86,9 +85,9 @@ void main() {
       ];
 
       // Act
-      final level = HormoneSimulation(intakes, defaultInjectionParams,
-              bodyWeight: Decimal.parse('70.0'))
-          .levelAt(Hormone.estradiol, simulationDay(2.0));
+      final level =
+          HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0)
+              .levelAt(Hormone.estradiol, simulationDay(2.0));
 
       // Assert
       expect(
@@ -108,9 +107,9 @@ void main() {
       ];
 
       // Act
-      final level = HormoneSimulation(intakes, defaultInjectionParams,
-              bodyWeight: Decimal.parse('70.0'))
-          .levelAt(Hormone.estradiol, simulationDay(22.0));
+      final level =
+          HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0)
+              .levelAt(Hormone.estradiol, simulationDay(22.0));
 
       // Assert
       expect(
@@ -127,9 +126,9 @@ void main() {
       final intakes = [aSimulatedInjection(ester: Ester.valerate)];
 
       // Act
-      final level = HormoneSimulation(intakes, defaultInjectionParams,
-              bodyWeight: Decimal.parse('70.0'))
-          .levelAt(Hormone.testosterone, simulationDay(1.6922));
+      final level =
+          HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0)
+              .levelAt(Hormone.testosterone, simulationDay(1.6922));
 
       // Assert
       expect(level, 0.0);
@@ -332,7 +331,7 @@ void main() {
 
         // Act
         final level = HormoneSimulation(intakes, defaultInjectionParams,
-                bodyWeight: c.weight.toDecimal())
+                bodyWeight: c.weight.toDouble())
             .levelAt(Hormone.testosterone, simulationDay(c.day.toDouble()));
 
         // Assert
