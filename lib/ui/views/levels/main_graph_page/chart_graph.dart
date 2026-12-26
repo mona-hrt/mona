@@ -77,7 +77,7 @@ class _MainGraphState extends State<MainGraph> {
     final double tMin = chartX(widget.startDate);
     final double tMax = chartX(widget.endDate);
 
-    final bodyWeight = preferencesProvider.bodyWeight;
+    final bodyWeight = preferencesProvider.simulationBodyWeight;
 
     final intakes = medicationIntakeProvider.intakes;
     List<BloodTest> bloodTests = bloodTestProvider.estradiolTestsSortedDesc;

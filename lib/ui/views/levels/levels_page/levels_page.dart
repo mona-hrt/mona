@@ -149,9 +149,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
     final intakes = intakeProvider.intakes;
     final bloodTests = bloodTestProvider.estradiolTestsSortedDesc;
     final now = clock.now();
-    final bodyWeight = preferencesProvider.bodyWeight;
+    final bodyWeight = preferencesProvider.simulationBodyWeight;
     final factor = calculateFactor(bloodTests, intakes, hormone,
-        doCalibration: doCalibration, bodyWeight: bodyWeight!);
+        doCalibration: doCalibration, bodyWeight: bodyWeight);
     final lastWeekSpots = GraphCalculator(hormone, unit, bodyWeight: bodyWeight)
         .generateLevelsSpots(intakes, unit, bodyWeight,
             factor: factor,
@@ -177,7 +177,9 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  hormone == Hormone.estradiol ? t.estradiolLevelsTitle : t.testosteroneLevelsTitle,
+                  hormone == Hormone.estradiol
+                      ? t.estradiolLevelsTitle
+                      : t.testosteroneLevelsTitle,
                   style: theme.textTheme.titleMedium,
                 ),
               ),
