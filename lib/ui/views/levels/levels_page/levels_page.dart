@@ -177,7 +177,7 @@ class _GraphTileState extends State<_GraphTile> with MinuteTicker {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  t.estradiolLevelsTitle,
+                  hormone == Hormone.estradiol ? t.estradiolLevelsTitle : t.testosteroneLevelsTitle,
                   style: theme.textTheme.titleMedium,
                 ),
               ),
