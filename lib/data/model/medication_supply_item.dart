@@ -98,13 +98,10 @@ class MedicationSupplyItem extends SupplyItem
 
   static String? Function(Ester?) esterValidator(
       Molecule? molecule, AdministrationRoute? administrationRoute) {
-    return (Ester? value) {
-      return (molecule == KnownMolecules.estradiol &&
-              administrationRoute == AdministrationRoute.injection &&
-              value == null)
-          ? t.requiredField
-          : null;
-    };
+    return (Ester? value) =>
+        requiresEster(molecule, administrationRoute) && value == null
+            ? t.requiredField
+            : null;
   }
 
   // coverage:ignore-start

@@ -13,6 +13,7 @@ import 'package:mona/controllers/medication_intake_manager.dart';
 import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -26,7 +27,9 @@ import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/services/preferences_service.dart';
 import 'package:mona/ui/widgets/dead_space_picker.dart';
 import 'package:mona/ui/widgets/dialogs.dart';
+import 'package:mona/ui/widgets/dropdowns/ester_dropdown.dart';
 import 'package:mona/ui/widgets/forms/form_datetime_field.dart';
+import 'package:mona/ui/widgets/forms/form_dropdown_field.dart';
 import 'package:mona/ui/widgets/forms/form_info_text.dart';
 import 'package:mona/ui/widgets/forms/form_spacer.dart';
 import 'package:mona/ui/widgets/forms/form_text_field.dart';
@@ -55,6 +58,7 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late Decimal _takenDose;
   late Decimal _wastedAmount; // in mL
   DeadSpace? _deadSpace;
+  Ester? _ester;
   List<Placement> _selectedPlacements = [];
   bool _hasInitializedSide = false;
   SupplyItem? _selectedSupplyItem;
@@ -63,10 +67,16 @@ class _EditIntakePageState extends State<EditIntakePage> {
   late TextEditingController _notesController;
   InjectionType? _injectionType;
 
+  bool get _useEsterField =>
+      requiresEster(widget.intake.molecule, widget.intake.administrationRoute);
+
   String? get _takenDoseError =>
       MedicationIntake.validateDose(_takenDoseController.text);
 
-  bool get _isFormValid => _takenDoseError == null;
+  String? get _esterError => MedicationIntake.esterValidator(
+      widget.intake.molecule, widget.intake.administrationRoute)(_ester);
+
+  bool get _isFormValid => _takenDoseError == null && _esterError == null;
 
   bool get _isInjection =>
       widget.intake.administrationRoute == AdministrationRoute.injection;
@@ -140,6 +150,16 @@ class _EditIntakePageState extends State<EditIntakePage> {
     });
   }
 
+  void _onEsterChanged(Ester? ester) {
+    if (ester != null) {
+      setState(() {
+        _ester = injectionEsters(widget.intake.molecule).contains(ester)
+            ? ester
+            : null;
+      });
+    }
+  }
+
   void _onTakenDoseChanged() {
     final takenDose = _takenDoseController.text.toDecimalOrNull;
 
@@ -194,6 +214,10 @@ class _EditIntakePageState extends State<EditIntakePage> {
     _injectionType = widget.intake.injectionType;
     _takenDoseController = TextEditingController(text: _takenDose.toString());
     _notesController = TextEditingController(text: widget.intake.notes ?? '');
+    _ester =
+        injectionEsters(widget.intake.molecule).contains(widget.intake.ester)
+            ? widget.intake.ester
+            : null;
   }
 
   @override
@@ -264,6 +288,13 @@ class _EditIntakePageState extends State<EditIntakePage> {
               datetime: _takenDate,
               onChanged: _onTakenDateChanged,
             ),
+            if (_useEsterField)
+              FormDropdownField<Ester>(
+                value: _ester,
+                items: esterDropdownMenuItems(widget.intake.molecule),
+                onChanged: _onEsterChanged,
+                label: t.ester,
+              ),
             FormTextField(
               controller: _takenDoseController,
               label: t.takenAmount,

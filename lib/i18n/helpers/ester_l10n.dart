@@ -13,6 +13,6 @@ extension EsterL10n on Ester {
         Ester.undecylate => t.undecylate,
         Ester.benzoate => t.benzoate,
         Ester.cypionateSuspension => t.cypionateSuspension,
-        Ester.proprionate => t.propionate,
+        Ester.propionate => t.propionate,
       };
 }

@@ -90,9 +90,7 @@ class _EditItemPageState extends State<EditItemPage> {
       _administrationRouteError == null &&
       _esterError == null;
 
-  bool get _useEsterField =>
-      _molecule == KnownMolecules.estradiol &&
-      _administrationRoute == AdministrationRoute.injection;
+  bool get _useEsterField => requiresEster(_molecule, _administrationRoute);
 
   bool get _supportsReleaseRate =>
       supportsReleaseRate(_molecule, _administrationRoute);
@@ -146,7 +144,9 @@ class _EditItemPageState extends State<EditItemPage> {
   void _onEsterChanged(Ester? ester) {
     if (ester != null) {
       setState(() {
-        _ester = ester;
+        _ester = injectionEsters(widget.item.molecule).contains(ester)
+            ? ester
+            : null;
       });
     }
   }
@@ -274,8 +274,9 @@ class _EditItemPageState extends State<EditItemPage> {
           ),
         if (_useEsterField)
           FormDropdownField<Ester>(
+            key: ValueKey(_molecule),
             value: _ester,
-            items: esterDropdownMenuItems(),
+            items: esterDropdownMenuItems(_molecule),
             onChanged: _onEsterChanged,
             label: t.ester,
           ),

@@ -5,6 +5,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:dart_mappable/dart_mappable.dart';
+import 'package:mona/data/model/administration_route.dart';
+import 'package:mona/data/model/molecule.dart';
 
 part 'ester.mapper.dart';
 
@@ -16,5 +18,10 @@ enum Ester {
   undecylate,
   benzoate,
   cypionateSuspension,
-  proprionate,
+  propionate,
 }
+
+bool requiresEster(Molecule? molecule, AdministrationRoute? route) =>
+    route == AdministrationRoute.injection &&
+    (molecule == KnownMolecules.estradiol ||
+        molecule == KnownMolecules.testosterone);

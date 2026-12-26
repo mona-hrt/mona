@@ -18,6 +18,7 @@ import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/mapping_hooks.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/data/model/placement.dart';
+import 'package:mona/i18n/translations.g.dart';
 import 'package:mona/util/timezone_location.dart';
 import 'package:mona/util/validators.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -94,6 +95,14 @@ class MedicationIntake with MedicationIntakeMappable {
 
   Date? get takenLocalDate {
     return takenLocalDateTime?.toDate;
+  }
+
+  static String? Function(Ester?) esterValidator(
+      Molecule? molecule, AdministrationRoute? administrationRoute) {
+    return (Ester? value) =>
+        requiresEster(molecule, administrationRoute) && value == null
+            ? t.requiredField
+            : null;
   }
 
   // coverage:ignore-start

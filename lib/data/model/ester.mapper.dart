@@ -40,7 +40,7 @@ class EsterMapper extends EnumMapper<Ester> {
       case r'cypionateSuspension':
         return Ester.cypionateSuspension;
       case r'proprionate':
-        return Ester.proprionate;
+        return Ester.propionate;
       default:
         throw MapperException.unknownEnumValue(value);
     }
@@ -61,8 +61,8 @@ class EsterMapper extends EnumMapper<Ester> {
         return r'benzoate';
       case Ester.cypionateSuspension:
         return r'cypionateSuspension';
-      case Ester.proprionate:
-        return r'proprionate';
+      case Ester.propionate:
+        return r'propionate';
     }
   }
 }
@@ -73,4 +73,3 @@ extension EsterMapperExtension on Ester {
     return MapperContainer.globals.toValue<Ester>(this) as String;
   }
 }
-

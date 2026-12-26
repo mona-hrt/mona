@@ -14,6 +14,7 @@ import 'package:mona/data/model/administration_route.dart';
 import 'package:mona/data/model/consumable_supply_item.dart';
 import 'package:mona/data/model/date.dart';
 import 'package:mona/data/model/dead_space.dart';
+import 'package:mona/data/model/ester.dart';
 import 'package:mona/data/model/injection_type.dart';
 import 'package:mona/data/model/medication_schedule.dart';
 import 'package:mona/data/model/medication_supply_item.dart';
@@ -117,6 +118,7 @@ class MedicationIntakeManager {
 
   Future<void> editIntake(
     MedicationIntake intake, {
+    Ester? ester,
     required Decimal takenDose,
     Decimal? wastedAmount,
     DeadSpace? deadSpace,
@@ -182,6 +184,7 @@ class MedicationIntakeManager {
     );
 
     await _medicationIntakeProvider.updateIntake(intake.copyWith(
+      ester: ester,
       takenDateTime: takenDateTime,
       takenTimeZone: takenTimeZone,
       takenDose: takenDose,

@@ -45,6 +45,7 @@ class _NewMedicationItemSpecificsPageState
   late TextEditingController _dosePerUnitController;
   Molecule? _molecule;
   AdministrationRoute? _administrationRoute;
+
   Ester? _ester;
   DeliveryForm? _deliveryForm;
   DosingBasis _dosingBasis = DosingBasis.mass;
@@ -83,9 +84,7 @@ class _NewMedicationItemSpecificsPageState
       _administrationRouteError == null &&
       _esterError == null;
 
-  bool get _useEsterField =>
-      _molecule == KnownMolecules.estradiol &&
-      _administrationRoute == AdministrationRoute.injection;
+  bool get _useEsterField => requiresEster(_molecule, _administrationRoute);
 
   bool get _supportsReleaseRate {
     final molecule = _molecule;
@@ -230,8 +229,9 @@ class _NewMedicationItemSpecificsPageState
           ),
         if (_useEsterField)
           FormDropdownField<Ester>(
+            key: ValueKey(_molecule),
             value: _ester,
-            items: esterDropdownMenuItems(),
+            items: esterDropdownMenuItems(_molecule),
             onChanged: _onEsterChanged,
             label: t.ester,
           ),

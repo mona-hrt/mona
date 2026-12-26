@@ -76,9 +76,7 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
       _esterError == null &&
       _startDateError == null;
 
-  bool get _useEsterField =>
-      _molecule == KnownMolecules.estradiol &&
-      _administrationRoute == AdministrationRoute.injection;
+  bool get _useEsterField => requiresEster(_molecule, _administrationRoute);
 
   bool get _supportsReleaseRate =>
       supportsReleaseRate(_molecule, _administrationRoute);
@@ -118,7 +116,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
   void _onEsterChanged(Ester? ester) {
     if (ester != null) {
       setState(() {
-        _ester = ester;
+        _ester = injectionEsters(widget.schedule.molecule).contains(ester)
+            ? ester
+            : null;
       });
     }
   }
@@ -230,8 +230,9 @@ class _EditScheduleMainInfoPageState extends State<EditScheduleMainInfoPage> {
         ),
         if (_useEsterField)
           FormDropdownField<Ester>(
+            key: ValueKey(_molecule),
             value: _ester,
-            items: esterDropdownMenuItems(),
+            items: esterDropdownMenuItems(_molecule),
             onChanged: _onEsterChanged,
             label: t.ester,
           ),
