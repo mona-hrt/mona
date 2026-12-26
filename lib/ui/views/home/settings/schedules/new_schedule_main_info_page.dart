@@ -70,9 +70,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
       _esterError == null &&
       _startDateError == null;
 
-  bool get _useEsterField =>
-      _molecule == KnownMolecules.estradiol &&
-      _administrationRoute == AdministrationRoute.injection;
+  bool get _useEsterField => requiresEster(_molecule, _administrationRoute);
 
   bool get _supportsReleaseRate {
     final molecule = _molecule;
@@ -199,8 +197,9 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
         ),
         if (_useEsterField)
           FormDropdownField<Ester>(
+            key: ValueKey(_molecule),
             value: _ester,
-            items: esterDropdownMenuItems(),
+            items: esterDropdownMenuItems(_molecule),
             onChanged: _onEsterChanged,
             label: t.ester,
           ),

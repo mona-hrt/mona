@@ -5,6 +5,7 @@
 
 import 'dart:math' as math;
 import 'package:mona/data/model/blood_test.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/units.dart';
 
 enum LabExclusion { notExact, notPositive, lowModel }
@@ -17,7 +18,9 @@ class RatioCalibration {
 }
 
 RatioCalibration fitRatio(
-    List<BloodTest> bloodTests, double Function(DateTime t) level, // pg/mL
+    List<BloodTest> bloodTests,
+    double Function(DateTime t) level, // pg/mL
+    Hormone hormone,
     {required double minModel,
     double lambda = 0.2}) {
   final used = <BloodTest>[];
@@ -25,13 +28,16 @@ RatioCalibration fitRatio(
   var rSum = 0.0;
 
   for (final lab in bloodTests) {
-    final estradiol = lab.estradiolLevels;
-    if (estradiol == null) continue;
+    final labLevel = lab.levelOf(hormone);
+    if (labLevel == null) continue;
 
-    final value = estradiol.inUnit(EstradiolUnit.pg_mL).toDouble();
+    final dynamic level = labLevel;
+    final value = hormone == Hormone.estradiol
+        ? level.inUnit(EstradiolUnit.pg_mL).toDouble()
+        : level.inUnit(TestosteroneUnit.ng_dL).toDouble();
     final model = level(lab.dateTime);
 
-    final exclusion = _exclusion(estradiol.comparison, value, model, minModel);
+    final exclusion = _exclusion(labLevel.comparison, value, model, minModel);
     if (exclusion != null) {
       excluded.add((lab, exclusion));
       continue;

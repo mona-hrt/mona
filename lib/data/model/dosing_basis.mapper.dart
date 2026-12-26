@@ -53,3 +53,4 @@ extension DosingBasisMapperExtension on DosingBasis {
     return MapperContainer.globals.toValue<DosingBasis>(this) as String;
   }
 }
+

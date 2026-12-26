@@ -111,6 +111,9 @@ class TranslationsFr extends Translations
   @override
   String get scheduleFrequencyAsNeededDescription => 'Pas de programme fixe';
   @override
+  String get scheduleNeedsEster =>
+      'Ajoutez un ester pour enregistrer cette planning. Modifiez le pour en ajouter un.';
+  @override
   String get newUpdateAvailable => 'Une nouvelle mise à jour est disponible !';
   @override
   String get goToSettings => 'Aller aux paramètres';
@@ -402,12 +405,16 @@ class TranslationsFr extends Translations
   @override
   String get milliliters => 'mL';
   @override
+  String get unitKilogram => 'kg';
+  @override
   String get empty_levels =>
       'Ajoutez une prise de sang ou enregistrez une injection d\'estradiol pour commencer';
   @override
   String get bloodTestsTitle => 'Prises de sang';
   @override
   String get estradiolLevelsTitle => 'Taux d\'estradiol';
+  @override
+  String get testosteroneLevelsTitle => 'Taux de testostérone';
   @override
   String get week => 'S';
   @override
@@ -458,6 +465,14 @@ class TranslationsFr extends Translations
   String get totalAmount => 'Quantité totale';
   @override
   String get concentration => 'Concentration';
+  @override
+  String get bodyWeight => 'Poids';
+  @override
+  String bodyWeightNotSet({required Object weight}) =>
+      'Undéfini, le calculateur de niveau de testostérone utilisera ${weight} kg par défaut.';
+  @override
+  String bodyWeightRange({required Object min, required Object max}) =>
+      'Ajoutez votre poids (de ${min} à ${max} kg).';
   @override
   String dosePerUnitLabel({required Object unit}) => 'Dose par ${unit}';
   @override
@@ -590,7 +605,7 @@ class TranslationsFr extends Translations
   @override
   String get medicationTestosteroneCypionate => 'Cypionate de testostérone';
   @override
-  String get medicationTestosteroneUndecylate => 'Undécylate de testostérone';
+  String get medicationTestosteroneUndecylate => 'Undécanoate de testostérone';
   @override
   String get medicationTestosteroneBenzoate => 'Benzoate de testostérone';
   @override
@@ -943,6 +958,8 @@ extension on TranslationsFr {
       'scheduleFrequencyMonthlyDescription' => 'Le même jour chaque mois',
       'scheduleFrequencyAsNeeded' => 'Au besoin',
       'scheduleFrequencyAsNeededDescription' => 'Pas de programme fixe',
+      'scheduleNeedsEster' =>
+        'Ajoutez un ester pour enregistrer cette planning. Modifiez le pour en ajouter un.',
       'newUpdateAvailable' => 'Une nouvelle mise à jour est disponible !',
       'goToSettings' => 'Aller aux paramètres',
       'settingsTitle' => 'Paramètres',
@@ -1102,10 +1119,12 @@ extension on TranslationsFr {
       'subcutaneous' => 'Sous-cutanée',
       'microliters' => 'μL',
       'milliliters' => 'mL',
+      'unitKilogram' => 'kg',
       'empty_levels' =>
         'Ajoutez une prise de sang ou enregistrez une injection d\'estradiol pour commencer',
       'bloodTestsTitle' => 'Prises de sang',
       'estradiolLevelsTitle' => 'Taux d\'estradiol',
+      'testosteroneLevelsTitle' => 'Taux de testostérone',
       'week' => 'S',
       'twoWeeks' => '2 S',
       'threeMonths' => '3 M',
@@ -1133,6 +1152,11 @@ extension on TranslationsFr {
       'adminRoute' => 'Voie d\'administration',
       'totalAmount' => 'Quantité totale',
       'concentration' => 'Concentration',
+      'bodyWeight' => 'Poids',
+      'bodyWeightNotSet' => ({required Object weight}) =>
+          'Undéfini, le calculateur de niveau de testostérone utilisera ${weight} kg par défaut.',
+      'bodyWeightRange' => ({required Object min, required Object max}) =>
+          'Ajoutez votre poids (de ${min} à ${max} kg).',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dose par ${unit}',
       'editItem' => 'Modifier l\'élément',
       'usedAmount' => 'Quantité utilisée',
@@ -1199,7 +1223,7 @@ extension on TranslationsFr {
       'medicationTestosteroneEnanthate' => 'Énanthate de testostérone',
       'medicationTestosteroneValerate' => 'Valérate de testostérone',
       'medicationTestosteroneCypionate' => 'Cypionate de testostérone',
-      'medicationTestosteroneUndecylate' => 'Undécylate de testostérone',
+      'medicationTestosteroneUndecylate' => 'Undécanoate de testostérone',
       'medicationTestosteroneBenzoate' => 'Benzoate de testostérone',
       'medicationTestosteroneCypionateSuspension' =>
         'Suspension de cypionate de testostérone',

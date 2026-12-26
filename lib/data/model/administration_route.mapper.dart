@@ -81,3 +81,4 @@ extension AdministrationRouteMapperExtension on AdministrationRoute {
     return MapperContainer.globals.toValue<AdministrationRoute>(this) as String;
   }
 }
+

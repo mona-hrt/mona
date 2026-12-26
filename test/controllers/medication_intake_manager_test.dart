@@ -890,6 +890,63 @@ void main() {
         );
       });
 
+      test('editIntake with an ester saves that ester', () async {
+        late MedicationIntake updatedIntake;
+        final intake = aMedicationIntake(
+          id: 1,
+          dose: Decimal.parse('2'),
+          medicationSupplyItemId: null,
+          wastedAmount: null,
+          deadSpace: null,
+          injectionType: InjectionType.subcutaneous,
+          ester: Ester.undecylate,
+        );
+        final newDose = Decimal.parse('3');
+        final newWasted = Decimal.parse('0.2');
+        final newDeadSpace = CustomDeadSpace(Decimal.parse('50'));
+        final newTimezone = 'Europe/Paris';
+        final newNotes = 'edited';
+        final newType = InjectionType.intramuscular;
+
+        when(mockMedicationIntakeProvider.updateIntake(any))
+            .thenAnswer((inv) async {
+          updatedIntake = inv.positionalArguments.first as MedicationIntake;
+        });
+
+        // Act
+        await manager.editIntake(
+          intake,
+          takenDose: newDose,
+          wastedAmount: newWasted,
+          deadSpace: newDeadSpace,
+          takenDateTime: takenDate,
+          takenTimeZone: newTimezone,
+          placements: [aCustomPlacement('belly')],
+          medicationItem: null,
+          notes: newNotes,
+          injectionType: newType,
+        );
+
+        // Assert
+        expect(
+          updatedIntake,
+          isA<MedicationIntake>()
+              .having((i) => i.id, 'id', intake.id)
+              .having((i) => i.takenDose, 'takenDose', newDose)
+              .having((i) => i.wastedAmount, 'wastedAmount', newWasted)
+              .having((i) => i.deadSpace, 'deadSpace', newDeadSpace)
+              .having((i) => i.takenDateTime, 'takenDateTime', takenDate)
+              .having((i) => i.takenTimeZone, 'takenTimeZone', newTimezone)
+              .having((i) => i.placements, 'placements',
+                  [aCustomPlacement('belly')])
+              .having((i) => i.notes, 'notes', newNotes)
+              .having((i) => i.medicationSupplyItemId, 'medicationSupplyItemId',
+                  isNull)
+              .having((i) => i.injectionType, 'injectionType', newType)
+              .having((i) => i.ester, 'ester', Ester.undecylate),
+        );
+      });
+
       test('clears deadSpace when null is given', () async {
         // Arrange
         late MedicationIntake updatedIntake;

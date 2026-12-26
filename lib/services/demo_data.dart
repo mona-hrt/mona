@@ -430,7 +430,8 @@ class DemoData {
   }
 
   void _addBloodTests(List<MedicationIntake> intakes) {
-    final simulation = HormoneSimulation(intakes, defaultInjectionParams);
+    final simulation =
+        HormoneSimulation(intakes, defaultInjectionParams, bodyWeight: 70.0);
     const labScale = 1.6; // simulate labs being higher than model predictions
 
     const plan = [

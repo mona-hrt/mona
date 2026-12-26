@@ -133,6 +133,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'No fixed schedule'
   String get scheduleFrequencyAsNeededDescription => 'No fixed schedule';
 
+  /// en: 'You need an ester to log this schedule. Edit it to add one.'
+  String get scheduleNeedsEster =>
+      'You need an ester to log this schedule. Edit it to add one.';
+
   /// en: 'A new update is available!'
   String get newUpdateAvailable => 'A new update is available!';
 
@@ -549,6 +553,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'mL'
   String get milliliters => 'mL';
 
+  /// en: 'kg'
+  String get unitKilogram => 'kg';
+
   /// en: 'Add a blood test or log an estradiol injection to get started'
   String get empty_levels =>
       'Add a blood test or log an estradiol injection to get started';
@@ -558,6 +565,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Estradiol levels'
   String get estradiolLevelsTitle => 'Estradiol levels';
+
+  /// en: 'Testosterone levels'
+  String get testosteroneLevelsTitle => 'Testosterone levels';
 
   /// en: 'W'
   String get week => 'W';
@@ -628,6 +638,17 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   /// en: 'Concentration'
   String get concentration => 'Concentration';
+
+  /// en: 'Body weight'
+  String get bodyWeight => 'Body weight';
+
+  /// en: 'Not set. Testosterone levels calculator will use {weight} kg by default.'
+  String bodyWeightNotSet({required Object weight}) =>
+      'Not set. Testosterone levels calculator will use ${weight} kg by default.';
+
+  /// en: 'Enter your weight. ({min} to {max} kg)'
+  String bodyWeightRange({required Object min, required Object max}) =>
+      'Enter your weight. (${min} to ${max} kg)';
 
   /// en: 'Dose per {unit}'
   String dosePerUnitLabel({required Object unit}) => 'Dose per ${unit}';
@@ -794,6 +815,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Benzoate'
   String get benzoate => 'Benzoate';
 
+  /// en: 'Undecanoate'
+  String get undecanoate => 'Undecanoate';
+
+  /// en: 'Propionate'
+  String get propionate => 'Propionate';
+
   /// en: 'Cypionate suspension'
   String get cypionateSuspension => 'Cypionate suspension';
 
@@ -825,11 +852,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   /// en: 'Testosterone cypionate'
   String get medicationTestosteroneCypionate => 'Testosterone cypionate';
 
-  /// en: 'Testosterone undecylate'
-  String get medicationTestosteroneUndecylate => 'Testosterone undecylate';
+  /// en: 'Testosterone undecanoate'
+  String get medicationTestosteroneUndecylate => 'Testosterone undecanoate';
 
   /// en: 'Testosterone benzoate'
   String get medicationTestosteroneBenzoate => 'Testosterone benzoate';
+
+  /// en: 'Testosterone propionate'
+  String get medicationTestosteronePropionate => 'Testosterone propionate';
 
   /// en: 'Testosterone cypionate suspension'
   String get medicationTestosteroneCypionateSuspension =>
@@ -1231,6 +1261,8 @@ extension on Translations {
       'scheduleFrequencyMonthlyDescription' => 'The same day every month',
       'scheduleFrequencyAsNeeded' => 'As needed',
       'scheduleFrequencyAsNeededDescription' => 'No fixed schedule',
+      'scheduleNeedsEster' =>
+        'You need an ester to log this schedule. Edit it to add one.',
       'newUpdateAvailable' => 'A new update is available!',
       'goToSettings' => 'Go to Settings',
       'settingsTitle' => 'Settings',
@@ -1384,10 +1416,12 @@ extension on Translations {
       'subcutaneous' => 'Subcutaneous',
       'microliters' => 'μL',
       'milliliters' => 'mL',
+      'unitKilogram' => 'kg',
       'empty_levels' =>
         'Add a blood test or log an estradiol injection to get started',
       'bloodTestsTitle' => 'Blood Tests',
       'estradiolLevelsTitle' => 'Estradiol levels',
+      'testosteroneLevelsTitle' => 'Testosterone levels',
       'week' => 'W',
       'twoWeeks' => '2 W',
       'threeMonths' => '3 M',
@@ -1413,6 +1447,11 @@ extension on Translations {
       'adminRoute' => 'Administration route',
       'totalAmount' => 'Total amount',
       'concentration' => 'Concentration',
+      'bodyWeight' => 'Body weight',
+      'bodyWeightNotSet' => ({required Object weight}) =>
+          'Not set. Testosterone levels calculator will use ${weight} kg by default.',
+      'bodyWeightRange' => ({required Object min, required Object max}) =>
+          'Enter your weight. (${min} to ${max} kg)',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dose per ${unit}',
       'editItem' => 'Edit item',
       'usedAmount' => 'Used amount',
@@ -1468,6 +1507,8 @@ extension on Translations {
       'cypionate' => 'Cypionate',
       'undecylate' => 'Undecylate',
       'benzoate' => 'Benzoate',
+      'undecanoate' => 'Undecanoate',
+      'propionate' => 'Propionate',
       'cypionateSuspension' => 'Cypionate suspension',
       'medicationEstradiolEnanthate' => 'Estradiol enanthate',
       'medicationEstradiolValerate' => 'Estradiol valerate',
@@ -1479,8 +1520,9 @@ extension on Translations {
       'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
       'medicationTestosteroneValerate' => 'Testosterone valerate',
       'medicationTestosteroneCypionate' => 'Testosterone cypionate',
-      'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
+      'medicationTestosteroneUndecylate' => 'Testosterone undecanoate',
       'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
+      'medicationTestosteronePropionate' => 'Testosterone propionate',
       'medicationTestosteroneCypionateSuspension' =>
         'Testosterone cypionate suspension',
       'injection' => 'Injection',

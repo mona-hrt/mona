@@ -170,7 +170,7 @@ MedicationIntake aMedicationIntake({
   );
 }
 
-/// An estradiol injection intake (the only kind plotted on the graph),
+/// An estradiol injection intake,
 /// pinned to an exact UTC [takenDateTime].
 MedicationIntake anInjection({
   int? id,
@@ -180,6 +180,7 @@ MedicationIntake anInjection({
   Ester ester = Ester.valerate,
   List<Placement> placements = const [],
   DosingBasis dosingBasis = DosingBasis.mass,
+  Molecule molecule = KnownMolecules.estradiol,
 }) =>
     MedicationIntake(
       id: id ?? _generateId(),
@@ -192,6 +193,19 @@ MedicationIntake anInjection({
       ester: ester,
       placements: placements,
       dosingBasis: dosingBasis,
+    );
+
+/// An testosterone injection intake.
+MedicationIntake aSimulatedTestosteroneInjection({
+  double day = 0.0,
+  Decimal? dose,
+  Ester ester = Ester.enanthate,
+}) =>
+    anInjection(
+      takenDateTime: simulationDay(day),
+      dose: dose ?? Decimal.one,
+      ester: ester,
+      molecule: KnownMolecules.testosterone,
     );
 
 final simulationOrigin = DateTime.utc(2025, 6, 1);
