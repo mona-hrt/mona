@@ -31,10 +31,12 @@ RatioCalibration fitRatio(
     final labLevel = lab.levelOf(hormone);
     if (labLevel == null) continue;
 
-    final dynamic level = labLevel;
-    final value = hormone == Hormone.estradiol
-        ? level.inUnit(EstradiolUnit.pg_mL).toDouble()
-        : level.inUnit(TestosteroneUnit.ng_dL).toDouble();
+    final value = switch (hormone) {
+      Hormone.estradiol =>
+        lab.estradiolLevels!.inUnit(EstradiolUnit.pg_mL).toDouble(),
+      Hormone.testosterone =>
+        lab.testosteroneLevels!.inUnit(TestosteroneUnit.ng_dL).toDouble(),
+    };
     final model = level(lab.dateTime);
 
     final exclusion = _exclusion(labLevel.comparison, value, model, minModel);
