@@ -27,7 +27,7 @@ import 'package:provider/provider.dart';
 class _ChartConstants {
   static const double maxYPadding = 1.1;
   static const int maxYClampPgMlE = 50;
-  static const int maxYClampPgMlT = 100;
+  static const int maxYClampPgMlT = 10;
   static const double labelFontSize = 12;
   static const double titleFontSize = 14;
   static const double axesPadding = 8.0;

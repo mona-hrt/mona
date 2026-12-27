@@ -77,8 +77,8 @@ class GraphCalculator {
         .where((bloodTest) =>
             !bloodTest.dateTime.isBefore(tMin) &&
             !bloodTest.dateTime.isAfter(tMax))
-        .map((bloodTest) => FlSpot(
-            chartX(bloodTest.dateTime), bloodTest.levelOf(hormone)!.value))
+        .map((bloodTest) => FlSpot(chartX(bloodTest.dateTime),
+            unit.fromModel(bloodTest.levelOf(hormone)!.value)))
         .toList();
   }
 }
