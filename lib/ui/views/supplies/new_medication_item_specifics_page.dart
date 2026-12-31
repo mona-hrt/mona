@@ -46,7 +46,6 @@ class _NewMedicationItemSpecificsPageState
   late TextEditingController _dosePerUnitController;
   Molecule? _molecule;
   AdministrationRoute? _administrationRoute;
-
   Ester? _ester;
   DeliveryForm? _deliveryForm;
   DosingBasis _dosingBasis = DosingBasis.mass;
