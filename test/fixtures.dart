@@ -196,7 +196,7 @@ MedicationIntake anInjection({
       dosingBasis: dosingBasis,
     );
 
-/// An testosterone injection intake.
+/// A testosterone injection intake.
 MedicationIntake aSimulatedTestosteroneInjection({
   double day = 0.0,
   Decimal? dose,
