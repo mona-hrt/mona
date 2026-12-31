@@ -104,20 +104,22 @@ class _EditIntakePageState extends State<EditIntakePage> {
 
     await MedicationIntakeManager(
             medicationIntakeProvider, supplyItemProvider, preferencesService)
-        .editIntake(intake,
-            takenDose: _takenDose,
-            wastedAmount: _wastedAmount,
-            deadSpace: _deadSpace,
-            takenDateTime: _takenDate.toUtc(),
-            takenTimeZone: timezoneIdentifier,
-            placements: _selectedPlacements,
-            medicationItem: _selectedSupplyItem is MedicationSupplyItem
-                ? _selectedSupplyItem as MedicationSupplyItem
-                : null,
-            consumableItems: _selectedConsumables,
-            injectionType: _injectionType,
-            notes: notes,
-            ester: _ester);
+        .editIntake(
+      intake,
+      takenDose: _takenDose,
+      wastedAmount: _wastedAmount,
+      deadSpace: _deadSpace,
+      takenDateTime: _takenDate.toUtc(),
+      takenTimeZone: timezoneIdentifier,
+      placements: _selectedPlacements,
+      medicationItem: _selectedSupplyItem is MedicationSupplyItem
+          ? _selectedSupplyItem as MedicationSupplyItem
+          : null,
+      consumableItems: _selectedConsumables,
+      injectionType: _injectionType,
+      notes: notes,
+      ester: _ester,
+    );
 
     if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
     Navigator.of(context).pop();
