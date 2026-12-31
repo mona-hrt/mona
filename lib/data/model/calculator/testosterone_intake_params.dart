@@ -46,7 +46,6 @@ class TestosteroneIntakeParams {
 // SPDX-SnippetComment: Used with the permission of the author.
 //
 // T injection values from HRT-Recorder-PKcomponent-Test by Mihari,
-// PKSharedCatalog.json at commit 6136f48. Rates there are per hour.
 // https://github.com/LaoZhong-Mihari/HRT-Recorder-PKcomponent-Test
 const double _testosteroneMw = 288.42;
 
