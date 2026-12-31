@@ -80,9 +80,9 @@ class _MainGraphState extends State<MainGraph> {
     final bodyWeight = preferencesProvider.simulationBodyWeight;
 
     final intakes = medicationIntakeProvider.intakes;
-    List<BloodTest> bloodTests = bloodTestProvider.testSortedDesc(hormone);
+    List<BloodTest> bloodTests = bloodTestProvider.testsSortedDescFor(hormone);
     final factor = calculateFactor(bloodTests, intakes, hormone,
-        doCalibration: doCalibration, bodyWeight: bodyWeight!);
+        doCalibration: doCalibration, bodyWeight: bodyWeight);
     final List<FlSpot> spots =
         GraphCalculator(hormone, unit, bodyWeight: bodyWeight)
             .generateLevelsSpots(
