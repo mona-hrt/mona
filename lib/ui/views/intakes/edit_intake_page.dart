@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas "Seremptos"
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileContributor: Frozzie "Frozzie89"
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 

@@ -57,4 +57,3 @@ extension DeliveryFormMapperExtension on DeliveryForm {
     return MapperContainer.globals.toValue<DeliveryForm>(this) as String;
   }
 }
-

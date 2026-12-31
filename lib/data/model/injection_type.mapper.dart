@@ -53,4 +53,3 @@ extension InjectionTypeMapperExtension on InjectionType {
     return MapperContainer.globals.toValue<InjectionType>(this) as String;
   }
 }
-
