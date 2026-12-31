@@ -39,7 +39,7 @@ class EsterMapper extends EnumMapper<Ester> {
         return Ester.benzoate;
       case r'cypionateSuspension':
         return Ester.cypionateSuspension;
-      case r'proprionate':
+      case r'propionate':
         return Ester.propionate;
       default:
         throw MapperException.unknownEnumValue(value);
