@@ -10,11 +10,18 @@ import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/medication_intake.dart';
 
 double calculateFactor(
-    List<BloodTest> labs, List<MedicationIntake> intakes, bool doCalibration) {
+    List<BloodTest> labs, List<MedicationIntake> intakes, Hormone hormone,
+    {required double bodyWeight, required bool doCalibration}) {
   if (labs.isEmpty || !doCalibration) return 1.0;
 
-  final simulation = HormoneSimulation(intakes, defaultInjectionParams);
-  return fitRatio(labs, (t) => simulation.levelAt(Hormone.estradiol, t),
-          minModel: 10.0)
+  final simulation = HormoneSimulation(intakes, defaultInjectionParams,
+      bodyWeight: bodyWeight);
+  return fitRatio(labs, (t) => simulation.levelAt(hormone, t), hormone,
+          minModel: minModel(hormone))
       .factor;
 }
+
+double minModel(Hormone hormone) => switch (hormone) {
+      Hormone.estradiol => 10.0, // pg/mL
+      Hormone.testosterone => 20.0, // ng/dL
+    };

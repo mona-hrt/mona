@@ -844,6 +844,7 @@ void main() {
           wastedAmount: null,
           deadSpace: null,
           injectionType: InjectionType.subcutaneous,
+          ester: Ester.undecylate,
         );
         final newDose = Decimal.parse('3');
         final newWasted = Decimal.parse('0.2');
@@ -851,6 +852,7 @@ void main() {
         final newTimezone = 'Europe/Paris';
         final newNotes = 'edited';
         final newType = InjectionType.intramuscular;
+        final newEster = Ester.valerate;
 
         when(mockMedicationIntakeProvider.updateIntake(any))
             .thenAnswer((inv) async {
@@ -869,6 +871,7 @@ void main() {
           medicationItem: null,
           notes: newNotes,
           injectionType: newType,
+          ester: newEster,
         );
 
         // Assert
@@ -886,7 +889,8 @@ void main() {
               .having((i) => i.notes, 'notes', newNotes)
               .having((i) => i.medicationSupplyItemId, 'medicationSupplyItemId',
                   isNull)
-              .having((i) => i.injectionType, 'injectionType', newType),
+              .having((i) => i.injectionType, 'injectionType', newType)
+              .having((i) => i.ester, 'ester', newEster),
         );
       });
 

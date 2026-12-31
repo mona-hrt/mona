@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -21,6 +22,15 @@ String? positiveDecimal(String? value) {
   return (!value.isDecimal || value.toDecimalOrZero < Decimal.zero)
       ? t.mustBePositiveNumber
       : null;
+}
+
+String? validateBodyWeight(String? value) {
+  final weight = value.toDecimalOrNull;
+  if (weight == null) return t.requiredField;
+  if (weight < Decimal.fromInt(10) || weight > Decimal.fromInt(700)) {
+    return t.bodyWeightRange(min: '10', max: '700');
+  }
+  return null;
 }
 
 String? strictlyPositiveInt(String? value) {

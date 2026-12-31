@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -53,13 +54,10 @@ class MedicationSchedule with MedicationScheduleMappable {
 
   static String? Function(Ester?) esterValidator(
       Molecule? molecule, AdministrationRoute? administrationRoute) {
-    return (Ester? value) {
-      return (molecule == KnownMolecules.estradiol &&
-              administrationRoute == AdministrationRoute.injection &&
-              value == null)
-          ? t.requiredField
-          : null;
-    };
+    return (Ester? value) =>
+        requiresEster(molecule, administrationRoute) && value == null
+            ? t.requiredField
+            : null;
   }
 
   // coverage:ignore-start

@@ -109,6 +109,9 @@ class TranslationsEnGb extends Translations
   @override
   String get scheduleFrequencyAsNeededDescription => 'No fixed schedule';
   @override
+  String get scheduleNeedsEster =>
+      'You need an ester to log this schedule. Edit it to add one.';
+  @override
   String get newUpdateAvailable => 'A new update is available!';
   @override
   String get goToSettings => 'Go to Settings';
@@ -393,12 +396,16 @@ class TranslationsEnGb extends Translations
   @override
   String get milliliters => 'mL';
   @override
+  String get unitKilogram => 'kg';
+  @override
   String get empty_levels =>
       'Add a blood test or log an estradiol injection to get started';
   @override
   String get bloodTestsTitle => 'Blood Tests';
   @override
   String get estradiolLevelsTitle => 'Estradiol levels';
+  @override
+  String get testosteroneLevelsTitle => 'Testosterone levels';
   @override
   String get week => 'W';
   @override
@@ -447,6 +454,14 @@ class TranslationsEnGb extends Translations
   String get totalAmount => 'Total amount';
   @override
   String get concentration => 'Concentration';
+  @override
+  String get bodyWeight => 'Body weight';
+  @override
+  String bodyWeightNotSet({required Object weight}) =>
+      'Not set. Testosterone levels calculator will use ${weight} kg by default.';
+  @override
+  String bodyWeightRange({required Object min, required Object max}) =>
+      'Enter your weight. (${min} to ${max} kg)';
   @override
   String dosePerUnitLabel({required Object unit}) => 'Dose per ${unit}';
   @override
@@ -579,7 +594,7 @@ class TranslationsEnGb extends Translations
   @override
   String get medicationTestosteroneCypionate => 'Testosterone cypionate';
   @override
-  String get medicationTestosteroneUndecylate => 'Testosterone undecylate';
+  String get medicationTestosteroneUndecylate => 'Testosterone undecanoate';
   @override
   String get medicationTestosteroneBenzoate => 'Testosterone benzoate';
   @override
@@ -905,6 +920,8 @@ extension on TranslationsEnGb {
       'scheduleFrequencyMonthlyDescription' => 'The same day every month',
       'scheduleFrequencyAsNeeded' => 'As needed',
       'scheduleFrequencyAsNeededDescription' => 'No fixed schedule',
+      'scheduleNeedsEster' =>
+        'You need an ester to log this schedule. Edit it to add one.',
       'newUpdateAvailable' => 'A new update is available!',
       'goToSettings' => 'Go to Settings',
       'settingsTitle' => 'Settings',
@@ -1058,10 +1075,12 @@ extension on TranslationsEnGb {
       'subcutaneous' => 'Subcutaneous',
       'microliters' => 'μL',
       'milliliters' => 'mL',
+      'unitKilogram' => 'kg',
       'empty_levels' =>
         'Add a blood test or log an estradiol injection to get started',
       'bloodTestsTitle' => 'Blood Tests',
       'estradiolLevelsTitle' => 'Estradiol levels',
+      'testosteroneLevelsTitle' => 'Testosterone levels',
       'week' => 'W',
       'twoWeeks' => '2 W',
       'threeMonths' => '3 M',
@@ -1087,6 +1106,11 @@ extension on TranslationsEnGb {
       'adminRoute' => 'Administration route',
       'totalAmount' => 'Total amount',
       'concentration' => 'Concentration',
+      'bodyWeight' => 'Body weight',
+      'bodyWeightNotSet' => ({required Object weight}) =>
+          'Not set. Testosterone levels calculator will use ${weight} kg by default.',
+      'bodyWeightRange' => ({required Object min, required Object max}) =>
+          'Enter your weight. (${min} to ${max} kg)',
       'dosePerUnitLabel' => ({required Object unit}) => 'Dose per ${unit}',
       'editItem' => 'Edit item',
       'usedAmount' => 'Used amount',
@@ -1153,7 +1177,7 @@ extension on TranslationsEnGb {
       'medicationTestosteroneEnanthate' => 'Testosterone enanthate',
       'medicationTestosteroneValerate' => 'Testosterone valerate',
       'medicationTestosteroneCypionate' => 'Testosterone cypionate',
-      'medicationTestosteroneUndecylate' => 'Testosterone undecylate',
+      'medicationTestosteroneUndecylate' => 'Testosterone undecanoate',
       'medicationTestosteroneBenzoate' => 'Testosterone benzoate',
       'medicationTestosteroneCypionateSuspension' =>
         'Testosterone cypionate suspension',

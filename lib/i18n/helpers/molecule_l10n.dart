@@ -1,9 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
 import 'package:mona/data/model/dosing_basis.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/molecule.dart';
 import 'package:mona/i18n/helpers/ester_l10n.dart';
 import 'package:mona/i18n/translations.g.dart';
@@ -36,6 +38,11 @@ String localizedUnitString(String unit) {
   }
 }
 
+String levelsTitle(Hormone hormone) => switch (hormone) {
+      Hormone.estradiol => t.estradiolLevelsTitle,
+      Hormone.testosterone => t.testosteroneLevelsTitle,
+    };
+
 String? _compoundMedicationDisplayName(Molecule molecule, Ester ester) {
   if (molecule == KnownMolecules.estradiol) {
     switch (ester.name) {
@@ -51,6 +58,8 @@ String? _compoundMedicationDisplayName(Molecule molecule, Ester ester) {
         return t.medicationEstradiolBenzoate;
       case 'cypionateSuspension':
         return t.medicationEstradiolCypionateSuspension;
+      case 'propionate':
+        return t.medicationTestosteronePropionate;
       default:
         return null;
     }

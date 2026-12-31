@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -6,6 +7,8 @@ import 'package:decimal/decimal.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mona/data/model/ester.dart';
+import 'package:mona/data/model/hormone.dart';
+import 'package:mona/data/model/level_unit.dart';
 import 'package:mona/data/model/medication_intake.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/ui/views/levels/chart_time_axis.dart';
@@ -14,8 +17,16 @@ import 'package:mona/ui/views/levels/graph_calculator.dart';
 import '../../../fixtures.dart';
 
 void main() {
-  final calculator = GraphCalculator();
-  const unit = EstradiolUnit.pg_mL;
+  final LevelUnit pgPerMl = (name: 'pg/mL', decimals: 0, fromModel: (v) => v);
+  final LevelUnit pmolPerL = (
+    name: 'pmol/L',
+    decimals: 0,
+    fromModel: (v) => EstradiolUnit.pg_mL
+        .convert(Decimal.parse('$v'), EstradiolUnit.pmol_L)
+        .toDouble(),
+  );
+  final calculator =
+      GraphCalculator(Hormone.estradiol, pgPerMl, bodyWeight: 70.0);
 
   MedicationIntake intakeAt(double day) =>
       aSimulatedInjection(day: day, dose: Decimal.fromInt(5));
@@ -24,7 +35,7 @@ void main() {
     test('is zero before the injection', () {
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(-1.0), [intakeAt(0.0)], unit);
+          simulationDay(-1.0), [intakeAt(0.0)], pgPerMl, 70.0);
 
       // Assert
       expect(concentration, 0.0);
@@ -32,8 +43,8 @@ void main() {
 
     test('returns zero for an empty intake list', () {
       // Act
-      final concentration =
-          calculator.totalConcentrationAtTime(simulationDay(2.0), [], unit);
+      final concentration = calculator.totalConcentrationAtTime(
+          simulationDay(2.0), [], pgPerMl, 70.0);
 
       // Assert
       expect(concentration, 0.0);
@@ -42,9 +53,13 @@ void main() {
     test('sums the contribution of multiple injections', () {
       // Act
       final single = calculator.totalConcentrationAtTime(
-          simulationDay(2.0), [intakeAt(0.0)], unit);
+        simulationDay(2.0),
+        [intakeAt(0.0)],
+        pgPerMl,
+        70.0,
+      );
       final two = calculator.totalConcentrationAtTime(
-          simulationDay(2.0), [intakeAt(0.0), intakeAt(0.0)], unit);
+          simulationDay(2.0), [intakeAt(0.0), intakeAt(0.0)], pgPerMl, 70.0);
 
       // Assert
       expect(two, closeTo(2 * single, 1e-6));
@@ -75,7 +90,7 @@ void main() {
 
         // Act
         final concentration = calculator.totalConcentrationAtTime(
-            simulationDay(c.day), [intake], unit);
+            simulationDay(c.day), [intake], pgPerMl, 70.0);
 
         // Assert
         expect(concentration, closeTo(c.level, 1e-3));
@@ -88,7 +103,7 @@ void main() {
 
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(1.6922), [intake], EstradiolUnit.pmol_L);
+          simulationDay(1.6922), [intake], pmolPerL, 70.0);
 
       // Assert
       expect(concentration, closeTo(269.852, 1e-3));
@@ -98,7 +113,7 @@ void main() {
   group('generateLevelsSpots', () {
     test('returns an empty list for no intakes', () {
       // Act
-      final spots = calculator.generateLevelsSpots([], unit,
+      final spots = calculator.generateLevelsSpots([], pgPerMl, 70.0,
           tMin: simulationDay(0.0), tMax: simulationDay(10.0));
 
       // Assert
@@ -107,7 +122,8 @@ void main() {
 
     test('produces numPoints + 1 spots', () {
       // Act
-      final spots = calculator.generateLevelsSpots([intakeAt(0.0)], unit,
+      final spots = calculator.generateLevelsSpots(
+          [intakeAt(0.0)], pgPerMl, 70.0,
           tMin: simulationDay(0.0), tMax: simulationDay(10.0), numPoints: 10);
 
       // Assert
@@ -116,7 +132,8 @@ void main() {
 
     test('ends sampling at tMax', () {
       // Act
-      final spots = calculator.generateLevelsSpots([intakeAt(0.0)], unit,
+      final spots = calculator.generateLevelsSpots(
+          [intakeAt(0.0)], pgPerMl, 70.0,
           tMin: simulationDay(0.0), tMax: simulationDay(10.0), numPoints: 10);
 
       // Assert
@@ -125,7 +142,8 @@ void main() {
 
     test('starts sampling at tMin', () {
       // Act
-      final spots = calculator.generateLevelsSpots([intakeAt(0.0)], unit,
+      final spots = calculator.generateLevelsSpots(
+          [intakeAt(0.0)], pgPerMl, 70.0,
           tMin: simulationDay(5.0), tMax: simulationDay(10.0), numPoints: 10);
 
       // Assert
@@ -139,7 +157,7 @@ void main() {
       ];
 
       // Act
-      final spots = calculator.generateLevelsSpots(intakes, unit,
+      final spots = calculator.generateLevelsSpots(intakes, pgPerMl, 70.0,
           tMin: simulationDay(5.0), tMax: simulationDay(10.0), numPoints: 10);
 
       // Assert
@@ -153,7 +171,7 @@ void main() {
       final spots = calculator.generateBloodSpots([
         aBloodTest(
             dateTime: simulationDay(1.5), estradiolLevel: Decimal.parse('120'))
-      ], unit, tMin: simulationDay(0.0), tMax: simulationDay(10.0));
+      ], pgPerMl, tMin: simulationDay(0.0), tMax: simulationDay(10.0));
 
       // Assert
       expect(
@@ -175,7 +193,7 @@ void main() {
       ];
 
       // Act
-      final spots = calculator.generateBloodSpots(tests, unit,
+      final spots = calculator.generateBloodSpots(tests, pgPerMl,
           tMin: simulationDay(2.0), tMax: simulationDay(8.0));
 
       // Assert
@@ -192,7 +210,7 @@ void main() {
       ];
 
       // Act
-      final spots = calculator.generateBloodSpots(tests, unit,
+      final spots = calculator.generateBloodSpots(tests, pgPerMl,
           tMin: simulationDay(2.0), tMax: simulationDay(8.0));
 
       // Assert
@@ -218,8 +236,8 @@ void main() {
     for (final c in cases) {
       test('on day ${c.day} is ${c.expected.name}', () {
         // Act
-        final comparison =
-            bloodTests.comparisonAt(chartX(simulationDay(c.day)));
+        final comparison = bloodTests.comparisonAt(
+            chartX(simulationDay(c.day)), Hormone.estradiol);
 
         // Assert
         expect(comparison, c.expected);

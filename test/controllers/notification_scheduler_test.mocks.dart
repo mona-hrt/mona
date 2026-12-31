@@ -152,6 +152,13 @@ class MockPreferencesService extends _i1.Mock
       ) as List<_i8.Molecule>);
 
   @override
+  double get simulationBodyWeight => (super.noSuchMethod(
+        Invocation.getter(#simulationBodyWeight),
+        returnValue: 0.0,
+        returnValueForMissingStub: 0.0,
+      ) as double);
+
+  @override
   List<_i9.Placement> get placementsList => (super.noSuchMethod(
         Invocation.getter(#placementsList),
         returnValue: <_i9.Placement>[],
@@ -291,6 +298,16 @@ class MockPreferencesService extends _i1.Mock
         Invocation.method(
           #setTestosteroneUnit,
           [unit],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+
+  @override
+  _i10.Future<void> setBodyWeight(double? kg) => (super.noSuchMethod(
+        Invocation.method(
+          #setBodyWeight,
+          [kg],
         ),
         returnValue: _i10.Future<void>.value(),
         returnValueForMissingStub: _i10.Future<void>.value(),

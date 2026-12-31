@@ -7,6 +7,7 @@
 import 'package:clock/clock.dart';
 import 'package:dart_mappable/dart_mappable.dart';
 import 'package:mona/data/model/date.dart';
+import 'package:mona/data/model/hormone.dart';
 import 'package:mona/data/model/mapping_hooks.dart';
 import 'package:mona/data/model/units.dart';
 import 'package:mona/util/timezone_location.dart';
@@ -53,4 +54,25 @@ class BloodTest with BloodTestMappable {
 
   static String? validateLevel(String? value) => positiveDecimal(value);
   // coverage:ignore-end
+}
+
+extension BloodTestLevel on BloodTest {
+  ({double value, ValueComparison comparison})? levelOf(Hormone hormone) {
+    switch (hormone) {
+      case Hormone.estradiol:
+        final level = estradiolLevels;
+        if (level == null) return null;
+        return (
+          value: level.inUnit(EstradiolUnit.pg_mL).toDouble(),
+          comparison: level.comparison,
+        );
+      case Hormone.testosterone:
+        final level = testosteroneLevels;
+        if (level == null) return null;
+        return (
+          value: level.inUnit(TestosteroneUnit.ng_dL).toDouble(),
+          comparison: level.comparison,
+        );
+    }
+  }
 }

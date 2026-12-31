@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND LicenseRef-Proxy AND LicenseRef-Digital-storefront-exception-1.2
 
@@ -70,9 +71,7 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
       _esterError == null &&
       _startDateError == null;
 
-  bool get _useEsterField =>
-      _molecule == KnownMolecules.estradiol &&
-      _administrationRoute == AdministrationRoute.injection;
+  bool get _useEsterField => requiresEster(_molecule, _administrationRoute);
 
   bool get _supportsReleaseRate {
     final molecule = _molecule;
@@ -199,8 +198,9 @@ class _NewScheduleMainInfoPageState extends State<NewScheduleMainInfoPage> {
         ),
         if (_useEsterField)
           FormDropdownField<Ester>(
+            key: ValueKey(_molecule),
             value: _ester,
-            items: esterDropdownMenuItems(),
+            items: esterDropdownMenuItems(_molecule),
             onChanged: _onEsterChanged,
             label: t.ester,
           ),

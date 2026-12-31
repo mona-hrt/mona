@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Délia Cheminot <delia@cheminot.net>
 // SPDX-FileCopyrightText: 2026 Hexyliae
 // SPDX-FileContributor: minipps
+// SPDX-FileContributor: Alice Lorido "yakissa" <alice@lori.do>
 //
 // SPDX-License-Identifier: AGPL-3.0-only
 
@@ -31,6 +32,8 @@ class PreferencesService extends ChangeNotifier {
   static const _logicalDayStartMinutesKey = 'logical_day_start_minutes';
   static const _slimeModeEnabledKey = 'slime_mode_enabled';
   static const _calibrationEnabledKey = 'calibration_enabled';
+  static const _bodyWeightKey = 'body_weight_kg';
+  static const double defaultBodyWeight = 70.0;
 
   static const bool defaultNotificationsEnabled = false;
   static const EstradiolUnit defaultEstradiolUnit = EstradiolUnit.pg_mL;
@@ -153,6 +156,18 @@ class PreferencesService extends ChangeNotifier {
     }
 
     return map.values.toList();
+  }
+
+  double? get bodyWeight => _prefs.getDouble(_bodyWeightKey);
+  double get simulationBodyWeight => bodyWeight ?? defaultBodyWeight;
+
+  Future<void> setBodyWeight(double? kg) async {
+    if (kg == null) {
+      await _prefs.remove(_bodyWeightKey);
+    } else {
+      await _prefs.setDouble(_bodyWeightKey, kg);
+    }
+    notifyListeners();
   }
 
   Future<void> addCustomMolecule(Molecule molecule) async {
