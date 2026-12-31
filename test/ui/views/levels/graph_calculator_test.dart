@@ -18,6 +18,13 @@ import '../../../fixtures.dart';
 
 void main() {
   final LevelUnit pgPerMl = (name: 'pg/mL', decimals: 0, fromModel: (v) => v);
+  final LevelUnit pmolPerL = (
+    name: 'pmol/L',
+    decimals: 0,
+    fromModel: (v) => EstradiolUnit.pg_mL
+        .convert(Decimal.parse('$v'), EstradiolUnit.pmol_L)
+        .toDouble(),
+  );
   final calculator =
       GraphCalculator(Hormone.estradiol, pgPerMl, bodyWeight: 70.0);
 
@@ -96,7 +103,7 @@ void main() {
 
       // Act
       final concentration = calculator.totalConcentrationAtTime(
-          simulationDay(1.6922), [intake], pgPerMl, 70.0);
+          simulationDay(1.6922), [intake], pmolPerL, 70.0);
 
       // Assert
       expect(concentration, closeTo(269.852, 1e-3));

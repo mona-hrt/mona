@@ -189,7 +189,7 @@ MedicationIntake anInjection({
       takenDateTime: takenDateTime,
       takenTimeZone: 'Etc/UTC',
       scheduleId: scheduleId,
-      molecule: KnownMolecules.estradiol,
+      molecule: molecule,
       administrationRoute: AdministrationRoute.injection,
       ester: ester,
       placements: placements,

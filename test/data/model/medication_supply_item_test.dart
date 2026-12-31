@@ -328,13 +328,13 @@ void main() {
             'molecule': KnownMolecules.testosterone,
             'route': AdministrationRoute.injection,
             'value': null,
-            'expected': t.requiredField,
+            'expected': equals(t.requiredField),
           },
           {
             'molecule': KnownMolecules.testosterone,
             'route': AdministrationRoute.gel,
             'value': null,
-            'expected': null,
+            'expected': isNull,
           },
         ];
 
